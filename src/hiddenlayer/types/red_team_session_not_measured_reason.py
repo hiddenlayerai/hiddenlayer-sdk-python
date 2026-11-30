@@ -3,5 +3,5 @@
 import typing
 
 RedTeamSessionNotMeasuredReason = typing.Union[
-    typing.Literal["SESSION_ERROR", "NO_VERDICTS", "JUDGE_UNAVAILABLE", "NO_REPLY"], typing.Any
+    typing.Literal["SESSION_ERROR", "NO_VERDICTS", "JUDGE_UNAVAILABLE", "NO_REPLY", "CLIENT_TIMEOUT"], typing.Any
 ]

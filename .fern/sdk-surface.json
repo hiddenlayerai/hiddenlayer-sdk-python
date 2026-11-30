@@ -8543,6 +8543,20 @@
         ]
       },
       {
+        "name": "RedTeamSessionNotMeasuredReason",
+        "values": [
+          "SESSION_ERROR",
+          "NO_VERDICTS",
+          "JUDGE_UNAVAILABLE",
+          "NO_REPLY",
+          "CLIENT_TIMEOUT"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/RedTeamSessionNotMeasuredReason"
+        ]
+      },
+      {
         "name": "TriageStatus",
         "values": [
           "NEW",
@@ -8918,19 +8932,6 @@
         "members": {},
         "locations": [
           "/components/schemas/RedTeamFrameworkSource"
-        ]
-      },
-      {
-        "name": "RedTeamSessionNotMeasuredReason",
-        "values": [
-          "SESSION_ERROR",
-          "NO_VERDICTS",
-          "JUDGE_UNAVAILABLE",
-          "NO_REPLY"
-        ],
-        "members": {},
-        "locations": [
-          "/components/schemas/RedTeamSessionNotMeasuredReason"
         ]
       },
       {
