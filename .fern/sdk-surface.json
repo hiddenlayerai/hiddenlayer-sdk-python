@@ -1,7 +1,7 @@
 {
   "fern_cli": "5.191.2",
   "generator": "fernapi/fern-python-sdk",
-  "generator_version": "5.42.1",
+  "generator_version": "5.42.4",
   "surface": {
     "operations": [
       {
@@ -8077,6 +8077,21 @@
     ],
     "enums": [
       {
+        "values": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "none",
+          "unknown",
+          ""
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ModelCardV4/allOf/1/properties/model_scanner_severity"
+        ]
+      },
+      {
         "name": "RedTeamRuleFrameworkSource",
         "values": [
           "RUNTIME_SECURITY",
@@ -9350,21 +9365,6 @@
         "members": {},
         "locations": [
           "/components/schemas/LifecycleEvent/properties/event_type"
-        ]
-      },
-      {
-        "values": [
-          "not available",
-          "critical",
-          "high",
-          "medium",
-          "low",
-          "none",
-          "unknown"
-        ],
-        "members": {},
-        "locations": [
-          "/components/schemas/ModelCardV4/allOf/1/properties/model_scan_severity"
         ]
       },
       {

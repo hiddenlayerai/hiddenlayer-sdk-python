@@ -288,7 +288,7 @@ if typing.TYPE_CHECKING:
     from .model_card_v3 import ModelCardV3
     from .model_card_v3query_response import ModelCardV3QueryResponse
     from .model_card_v4 import ModelCardV4
-    from .model_card_v4model_scan_severity import ModelCardV4ModelScanSeverity
+    from .model_card_v4model_scanner_severity import ModelCardV4ModelScannerSeverity
     from .model_card_v4policy_status import ModelCardV4PolicyStatus
     from .model_card_v4query_response import ModelCardV4QueryResponse
     from .model_intelligence import ModelIntelligence
@@ -1018,7 +1018,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ModelCardV3": ".model_card_v3",
     "ModelCardV3QueryResponse": ".model_card_v3query_response",
     "ModelCardV4": ".model_card_v4",
-    "ModelCardV4ModelScanSeverity": ".model_card_v4model_scan_severity",
+    "ModelCardV4ModelScannerSeverity": ".model_card_v4model_scanner_severity",
     "ModelCardV4PolicyStatus": ".model_card_v4policy_status",
     "ModelCardV4QueryResponse": ".model_card_v4query_response",
     "ModelIntelligence": ".model_intelligence",
@@ -1762,7 +1762,7 @@ __all__ = [
     "ModelCardV3",
     "ModelCardV3QueryResponse",
     "ModelCardV4",
-    "ModelCardV4ModelScanSeverity",
+    "ModelCardV4ModelScannerSeverity",
     "ModelCardV4PolicyStatus",
     "ModelCardV4QueryResponse",
     "ModelIntelligence",
