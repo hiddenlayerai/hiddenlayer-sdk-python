@@ -156,7 +156,7 @@ class RawResultsClient:
         *,
         include_threat_types: typing.Optional[IncludeThreatTypes] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[str]:
+    ) -> HttpResponse[typing.Dict[str, typing.Any]]:
         """
         Parameters
         ----------
@@ -171,7 +171,7 @@ class RawResultsClient:
 
         Returns
         -------
-        HttpResponse[str]
+        HttpResponse[typing.Dict[str, typing.Any]]
             Successful response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -185,9 +185,9 @@ class RawResultsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    str,
+                    typing.Dict[str, typing.Any],
                     parse_obj_as(
-                        type_=str,  # type: ignore
+                        type_=typing.Dict[str, typing.Any],  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -457,7 +457,7 @@ class AsyncRawResultsClient:
         *,
         include_threat_types: typing.Optional[IncludeThreatTypes] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[str]:
+    ) -> AsyncHttpResponse[typing.Dict[str, typing.Any]]:
         """
         Parameters
         ----------
@@ -472,7 +472,7 @@ class AsyncRawResultsClient:
 
         Returns
         -------
-        AsyncHttpResponse[str]
+        AsyncHttpResponse[typing.Dict[str, typing.Any]]
             Successful response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -486,9 +486,9 @@ class AsyncRawResultsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    str,
+                    typing.Dict[str, typing.Any],
                     parse_obj_as(
-                        type_=str,  # type: ignore
+                        type_=typing.Dict[str, typing.Any],  # type: ignore
                         object_=_response.json(),
                     ),
                 )

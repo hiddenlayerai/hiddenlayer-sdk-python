@@ -109,7 +109,7 @@ class ResultsClient:
         *,
         include_threat_types: typing.Optional[IncludeThreatTypes] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> str:
+    ) -> typing.Dict[str, typing.Any]:
         """
         Parameters
         ----------
@@ -124,7 +124,7 @@ class ResultsClient:
 
         Returns
         -------
-        str
+        typing.Dict[str, typing.Any]
             Successful response
 
         Examples
@@ -294,7 +294,7 @@ class AsyncResultsClient:
         *,
         include_threat_types: typing.Optional[IncludeThreatTypes] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> str:
+    ) -> typing.Dict[str, typing.Any]:
         """
         Parameters
         ----------
@@ -309,7 +309,7 @@ class AsyncResultsClient:
 
         Returns
         -------
-        str
+        typing.Dict[str, typing.Any]
             Successful response
 
         Examples

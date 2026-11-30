@@ -27,9 +27,9 @@ class ScanFileResultV3(UniversalBaseModel):
     time the scan started
     """
 
-    end_time: dt.datetime = pydantic.Field()
+    end_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    time the scan ended
+    time the scan ended, absent while the file's scan has no end time, such as while it is pending or running
     """
 
     details: FileDetailsV3

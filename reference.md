@@ -18066,7 +18066,7 @@ An unknown sort field returns 422.
 </dl>
 </details>
 
-<details><summary><code>client.scans.results.<a href="src/hiddenlayer/scans/results/client.py#L106-L145">sarif</a>(...) -> str</code></summary>
+<details><summary><code>client.scans.results.<a href="src/hiddenlayer/scans/results/client.py#L106-L145">sarif</a>(...) -> typing.Dict[str, typing.Any]</code></summary>
 <dl>
 <dd>
 
