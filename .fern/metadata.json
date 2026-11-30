@@ -26,7 +26,7 @@
     "offset_semantics": "item-index",
     "encode_path_params": true
   },
-  "originGitCommit": "d593b5a75d126b33a403e0b048217d6e63e8f2a7",
+  "originGitCommit": "4099138bc53a5171005b77bb46edfbde68f246cc",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "requestedVersion": "4.0.0",

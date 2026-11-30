@@ -54,6 +54,11 @@ class RedTeamAttackerSessionResult(UniversalBaseModel):
     Error text when `error` is true, otherwise null
     """
 
+    error_reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why a session with `error` true is not measured. `client_timeout` means the client of a client-driven run sent no target reply in time. Absent when the error has no more specific reason.
+    """
+
     framework_entries: typing.Optional[typing.List[RedTeamFrameworkEntry]] = pydantic.Field(default=None)
     """
     Framework IDs this session tested, with the result for each. Absent when no objective or technique of the session maps to a framework.
