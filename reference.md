@@ -18482,7 +18482,7 @@ client.scans.reports.csv.get(
 </details>
 
 ## Scans Reports SupplyChain Csv
-<details><summary><code>client.scans.reports.supply_chain.csv.<a href="src/hiddenlayer/scans/reports/supply_chain/csv/client.py#L35-L220">create</a>(...) -> CreateCsvResponse</code></summary>
+<details><summary><code>client.scans.reports.supply_chain.csv.<a href="src/hiddenlayer/scans/reports/supply_chain/csv/client.py#L35-L221">create</a>(...) -> CreateCsvResponse</code></summary>
 <dl>
 <dd>
 
@@ -18498,7 +18498,8 @@ Asynchronously initiates generation of a supply chain CSV report containing scan
 Returns an ephemeral report ID that can be used to check the status of the export and download the file.
 File is stored for 30 days once generated.
 
-**Row Limit**: Returns up to 10,000 most recent scan results.
+**Row Limit**: Exports at most 10,000 rows, in `sort` order (most recent first by default). To export more,
+send further requests with `offset`.
 
 **Filtering**: Supports the same filtering parameters as the Query endpoint (GET /scan/v3/results).
 
@@ -18722,7 +18723,7 @@ Paired with `threat_type`, a scan matches when a listed threat type's highest se
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` — Maximum number of results to return
+**limit:** `typing.Optional[int]` — Maximum number of rows to export.
     
 </dd>
 </dl>
@@ -18730,7 +18731,7 @@ Paired with `threat_type`, a scan matches when a listed threat type's highest se
 <dl>
 <dd>
 
-**offset:** `typing.Optional[int]` — Number of results to skip for pagination
+**offset:** `typing.Optional[int]` — Number of rows to skip.
     
 </dd>
 </dl>
@@ -18765,7 +18766,7 @@ Note: If multiple sort parameters are provided, only the first one will be appli
 </dl>
 </details>
 
-<details><summary><code>client.scans.reports.supply_chain.csv.<a href="src/hiddenlayer/scans/reports/supply_chain/csv/client.py#L222-L253">get</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.scans.reports.supply_chain.csv.<a href="src/hiddenlayer/scans/reports/supply_chain/csv/client.py#L223-L254">get</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 

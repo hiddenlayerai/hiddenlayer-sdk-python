@@ -68,7 +68,8 @@ class CsvClient:
         Returns an ephemeral report ID that can be used to check the status of the export and download the file.
         File is stored for 30 days once generated.
 
-        **Row Limit**: Returns up to 10,000 most recent scan results.
+        **Row Limit**: Exports at most 10,000 rows, in `sort` order (most recent first by default). To export more,
+        send further requests with `offset`.
 
         **Filtering**: Supports the same filtering parameters as the Query endpoint (GET /scan/v3/results).
 
@@ -148,10 +149,10 @@ class CsvClient:
             Filter by model provider
 
         limit : typing.Optional[int]
-            Maximum number of results to return
+            Maximum number of rows to export.
 
         offset : typing.Optional[int]
-            Number of results to skip for pagination
+            Number of rows to skip.
 
         sort : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Sort results by specified field. Prefix with `+` for ascending order, `-` or no prefix for descending.
@@ -304,7 +305,8 @@ class AsyncCsvClient:
         Returns an ephemeral report ID that can be used to check the status of the export and download the file.
         File is stored for 30 days once generated.
 
-        **Row Limit**: Returns up to 10,000 most recent scan results.
+        **Row Limit**: Exports at most 10,000 rows, in `sort` order (most recent first by default). To export more,
+        send further requests with `offset`.
 
         **Filtering**: Supports the same filtering parameters as the Query endpoint (GET /scan/v3/results).
 
@@ -384,10 +386,10 @@ class AsyncCsvClient:
             Filter by model provider
 
         limit : typing.Optional[int]
-            Maximum number of results to return
+            Maximum number of rows to export.
 
         offset : typing.Optional[int]
-            Number of results to skip for pagination
+            Number of rows to skip.
 
         sort : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Sort results by specified field. Prefix with `+` for ascending order, `-` or no prefix for descending.
