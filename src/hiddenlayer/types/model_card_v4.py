@@ -5,7 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .model_card_base_response import ModelCardBaseResponse
-from .model_card_v4model_scan_severity import ModelCardV4ModelScanSeverity
+from .model_card_v4model_scanner_severity import ModelCardV4ModelScannerSeverity
 from .model_card_v4policy_status import ModelCardV4PolicyStatus
 
 
@@ -16,9 +16,9 @@ class ModelCardV4(ModelCardBaseResponse):
     A value of `true` indicates that one or more versions of this model have associated model genealogy information.
     """
 
-    model_scan_severity: ModelCardV4ModelScanSeverity = pydantic.Field()
+    model_scanner_severity: ModelCardV4ModelScannerSeverity = pydantic.Field()
     """
-    The severity of the model's latest scan
+    The severity of the model's latest scan. Empty when model scanning is off, the model has no scan, or the scan has no severity on this scale.
     """
 
     model_scan_has_error: typing.Optional[bool] = pydantic.Field(default=None)
