@@ -24,7 +24,7 @@ class ScanDetectionV3(UniversalBaseModel):
     unique identifier for the rule that sourced the detection
     """
 
-    risk: ScanDetectionV3Risk = pydantic.Field()
+    risk: typing.Optional[ScanDetectionV3Risk] = pydantic.Field(default=None)
     """
     Legacy risk classification. Use threat_type instead.
     """
@@ -39,12 +39,12 @@ class ScanDetectionV3(UniversalBaseModel):
     detection description
     """
 
-    likelihood: str = pydantic.Field()
+    likelihood: typing.Optional[str] = pydantic.Field(default=None)
     """
     detection likelihood
     """
 
-    impact: str = pydantic.Field()
+    impact: typing.Optional[str] = pydantic.Field(default=None)
     """
     detection impact
     """
@@ -53,16 +53,16 @@ class ScanDetectionV3(UniversalBaseModel):
     threat_type: typing.Optional[ScanThreatType] = None
     rule_details: typing.Optional[typing.List[ScanDetectionV3RuleDetailsItem]] = None
     mitre_atlas: typing.List[ScanDetectionV3MitreAtlasItem]
-    owasp: typing.List[str] = pydantic.Field()
+    owasp: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     Legacy OWASP identifiers. Use owasp_issues for identifiers and reference links.
     """
 
     owasp_issues: typing.Optional[ScanOwaspIssues] = None
     evidence: typing.Optional[ScanFindingEvidence] = None
-    cve: typing.List[str]
-    cwe: str
-    cwe_href: str = pydantic.Field()
+    cve: typing.Optional[typing.List[str]] = None
+    cwe: typing.Optional[str] = None
+    cwe_href: typing.Optional[str] = pydantic.Field(default=None)
     """
     CWE URL for the detection
     """
