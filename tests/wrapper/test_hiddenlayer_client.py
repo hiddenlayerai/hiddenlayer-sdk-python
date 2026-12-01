@@ -54,8 +54,12 @@ class RecordingApi:
         return httpx.Response(204)
 
     @property
+    def token_http_requests(self) -> List[httpx.Request]:
+        return [r for r in self.requests if r.url.path.endswith("/oauth2/token")]
+
+    @property
     def token_requests(self) -> List[Dict[str, List[str]]]:
-        return [parse_qs(r.content.decode()) for r in self.requests if r.url.path.endswith("/oauth2/token")]
+        return [parse_qs(r.content.decode()) for r in self.token_http_requests]
 
     @property
     def api_requests(self) -> List[httpx.Request]:
@@ -400,3 +404,99 @@ class TestAsyncCredentials:
             await async_client(api).models.delete(MODEL_ID)
 
         assert api.requests == []
+
+
+async def fetch_hl_token() -> str:
+    return "hl-token"
+
+
+CLIENT_CREDENTIALS = {"client_id": "client-1", "client_secret": "secret-1"}
+TOKEN_CALL = {"grant_type": "client_credentials", "client_id": "client-2", "client_secret": "secret-2"}
+TOKEN_CALL_REQUEST = {
+    "authorization": None,
+    "content-type": "application/x-www-form-urlencoded",
+    "form": {"grant_type": ["client_credentials"], "client_id": ["client-2"], "client_secret": ["secret-2"]},
+}
+
+
+def describe_token_request(request: httpx.Request) -> Dict[str, Any]:
+    return {
+        "authorization": request.headers.get("authorization"),
+        "content-type": request.headers.get("content-type"),
+        "form": parse_qs(request.content.decode()),
+    }
+
+
+class TestTokenOperation:
+    """oauth2.token never sends the client's own token: /oauth2/token accepts only Basic or no auth (PLT-1704)."""
+
+    @pytest.mark.parametrize(
+        "credentials", [CLIENT_CREDENTIALS, {"token": "hl-token"}], ids=["client-credentials", "token"]
+    )
+    def test_a_token_call_sends_no_authorization_header_and_returns_the_token(
+        self, credentials: Dict[str, Any]
+    ) -> None:
+        api = RecordingApi()
+
+        token = sync_client(api, **credentials).oauth2.token(**TOKEN_CALL)
+
+        assert (token.access_token, token.token_type, token.expires_in) == ("access-token-for-client-2", "Bearer", 3600)
+        assert [describe_token_request(r) for r in api.token_http_requests] == [TOKEN_CALL_REQUEST]
+
+    @pytest.mark.parametrize(
+        ("credentials", "authorization", "token_clients"),
+        [
+            (CLIENT_CREDENTIALS, "Bearer access-token-for-client-1", ["client-1", "client-2"]),
+            ({"token": "hl-token"}, "Bearer hl-token", ["client-2"]),
+        ],
+        ids=["client-credentials", "token"],
+    )
+    def test_other_requests_keep_the_clients_own_token(
+        self, credentials: Dict[str, Any], authorization: str, token_clients: List[str]
+    ) -> None:
+        api = RecordingApi()
+        client = sync_client(api, **credentials)
+
+        client.models.delete(MODEL_ID)
+        client.oauth2.token(**TOKEN_CALL)
+        client.models.delete(MODEL_ID)
+
+        assert [r.headers.get("authorization") for r in api.api_requests] == [authorization, authorization]
+        assert [form["client_id"][0] for form in api.token_requests] == token_clients
+
+    @pytest.mark.parametrize(
+        "credentials",
+        [CLIENT_CREDENTIALS, {"token": "hl-token"}, {"async_token": fetch_hl_token}],
+        ids=["client-credentials", "token", "async-token"],
+    )
+    async def test_an_async_token_call_sends_no_authorization_header_and_returns_the_token(
+        self, credentials: Dict[str, Any]
+    ) -> None:
+        api = RecordingApi()
+
+        token = await async_client(api, **credentials).oauth2.token(**TOKEN_CALL)
+
+        assert (token.access_token, token.token_type, token.expires_in) == ("access-token-for-client-2", "Bearer", 3600)
+        assert [describe_token_request(r) for r in api.token_http_requests] == [TOKEN_CALL_REQUEST]
+
+    @pytest.mark.parametrize(
+        ("credentials", "authorization", "token_clients"),
+        [
+            (CLIENT_CREDENTIALS, "Bearer access-token-for-client-1", ["client-1", "client-2"]),
+            ({"token": "hl-token"}, "Bearer hl-token", ["client-2"]),
+            ({"async_token": fetch_hl_token}, "Bearer hl-token", ["client-2"]),
+        ],
+        ids=["client-credentials", "token", "async-token"],
+    )
+    async def test_other_async_requests_keep_the_clients_own_token(
+        self, credentials: Dict[str, Any], authorization: str, token_clients: List[str]
+    ) -> None:
+        api = RecordingApi()
+        client = async_client(api, **credentials)
+
+        await client.models.delete(MODEL_ID)
+        await client.oauth2.token(**TOKEN_CALL)
+        await client.models.delete(MODEL_ID)
+
+        assert [r.headers.get("authorization") for r in api.api_requests] == [authorization, authorization]
+        assert [form["client_id"][0] for form in api.token_requests] == token_clients
