@@ -1,7 +1,7 @@
 {
   "cliVersion": "5.191.2",
   "generatorName": "fernapi/fern-python-sdk",
-  "generatorVersion": "5.42.4",
+  "generatorVersion": "5.42.6",
   "generatorConfig": {
     "client": {
       "class_name": "BaseClient",
@@ -24,9 +24,16 @@
     ],
     "pyproject_python_version": "^3.10",
     "offset_semantics": "item-index",
-    "encode_path_params": true
+    "encode_path_params": true,
+    "wire_tests": {
+      "enabled": true,
+      "exclusions": [
+        "scans.reports.csv.create",
+        "users.update"
+      ]
+    }
   },
-  "originGitCommit": "3ef463a02e5780c60679a1126b3481ec55e9f91e",
+  "originGitCommit": "37eb614f3b9483007a5a8b8102f97f805b0ae517",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "requestedVersion": "4.0.0",
