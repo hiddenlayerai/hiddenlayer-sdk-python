@@ -455,7 +455,7 @@ class TestAsyncCredentials:
 
 
 class TestTokenOperation:
-    """oauth2.token never sends the client's own token: /oauth2/token accepts only Basic or no auth (PLT-1704)."""
+    """oauth2.token never sends the client's own token: /oauth2/token accepts only Basic or no auth."""
 
     @pytest.mark.parametrize(
         "credentials",
