@@ -116,7 +116,8 @@ class HiddenLayer(BaseClient):
 
     A token or both client credentials given as arguments are used before any from the environment,
     and a token before client credentials. With no credentials at all the client can still be
-    constructed, and each request raises an ApiError that names what to set.
+    constructed: oauth2.token works, since it sends only the client ID and secret passed to it, and
+    every other request raises an ApiError that names what to set.
     """
 
     def __init__(
