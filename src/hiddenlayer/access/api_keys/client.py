@@ -77,10 +77,10 @@ class ApiKeysClient:
             limit=50,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(cursor=cursor, limit=limit, request_options=request_options)
 
@@ -274,11 +274,10 @@ class AsyncApiKeysClient:
                 limit=50,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

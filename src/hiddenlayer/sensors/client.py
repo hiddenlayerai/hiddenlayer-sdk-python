@@ -239,10 +239,10 @@ class SensorsClient:
         )
         response = client.sensors.query_legacy()
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.query_legacy(
             filter=filter,
@@ -296,10 +296,10 @@ class SensorsClient:
         )
         response = client.sensors.query()
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.query(
             filter=filter,
@@ -571,11 +571,10 @@ class AsyncSensorsClient:
         async def main() -> None:
             response = await client.sensors.query_legacy()
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
@@ -637,11 +636,10 @@ class AsyncSensorsClient:
         async def main() -> None:
             response = await client.sensors.query()
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

@@ -120,10 +120,10 @@ class CustomTagsClient:
             page_size=50,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.values_v1(
             tag_name, sort=sort, q=q, cursor=cursor, page_size=page_size, request_options=request_options
@@ -223,10 +223,10 @@ class CustomTagsClient:
             page_size=50,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.values(
             tag_name, sort=sort, q=q, cursor=cursor, page_size=page_size, request_options=request_options
@@ -351,11 +351,10 @@ class AsyncCustomTagsClient:
                 page_size=50,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
@@ -471,11 +470,10 @@ class AsyncCustomTagsClient:
                 page_size=50,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
