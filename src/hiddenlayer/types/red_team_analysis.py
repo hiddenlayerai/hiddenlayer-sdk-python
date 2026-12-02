@@ -5,12 +5,24 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .red_team_analysis_insight import RedTeamAnalysisInsight
+from .red_team_run_status import RedTeamRunStatus
 from .suggested_rule import SuggestedRule
 
 
 class RedTeamAnalysis(UniversalBaseModel):
     """
     Findings and suggested detection rules from the post-run analysis. An empty object when no analysis was computed.
+    """
+
+    status: typing.Optional[RedTeamRunStatus] = pydantic.Field(default=None)
+    """
+    `COMPLETED` when the analysis finished; empty `insights` then means it found nothing.
+    `FAILED` when the analysis could not finish; `error` says why.
+    """
+
+    error: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why the analysis failed. Present only when `status` is `FAILED`.
     """
 
     message: typing.Optional[str] = pydantic.Field(default=None)
