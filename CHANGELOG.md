@@ -1,5 +1,51 @@
 # Changelog
 
+## 5.0.0
+
+### Major Changes
+
+- [#301](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/301) [`ae95ce7`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/ae95ce7290fd86582366a19187f76f06c365071a) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Scan result types match what the API returns: the SARIF export is a dict, and detection and file result fields the API can leave out are optional
+  
+  - changed: `client.scans.results.sarif` returns the SARIF 2.1.0 log as `typing.Dict[str, typing.Any]` instead of `str`. It used to fail to parse the response.
+  - changed: the `ScanDetectionV3` fields `risk`, `likelihood`, `impact`, `owasp`, `cve`, `cwe` and `cwe_href` are `Optional` and default to `None`. Reading a scan whose detection left one out used to fail.
+  - changed: `ScanFileResultV3.end_time` is `Optional[datetime]`. It is `None` while a file's scan is pending or running.
+
+### Minor Changes
+
+- [#297](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/297) [`583d139`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/583d139905ec4a46d0275f8a91dddff9ac6f1862) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: client.compliance.projects.list query parameter detection_count_start_at
+
+- [#300](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/300) [`f42e10a`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/f42e10aabb4b20b94b451ef5c5fb0a3f15e9ec41) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: enum type RedTeamSessionNotMeasuredReason member CLIENT_TIMEOUT (beta)
+
+### Patch Changes
+
+- [#295](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/295) [`a49968c`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/a49968c9b3d2328e008851c984ed3bbbc4a264ef) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#296](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/296) [`ef859fc`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/ef859fc1112488c1b8857f62c422f33b27598f4b) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#298](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/298) [`1b60d52`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/1b60d5239b6d33d4ed860a79844251260ee1d3c9) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generator updates
+  
+  - generator: fernapi/fern-python-sdk 5.42.1 → 5.42.4
+
+- [#299](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/299) [`d72e776`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/d72e776339629f119290f62a2f6b4ea32589b3ac) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#310](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/310) [`95b717a`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/95b717a373e05d3306f83d679a8c064b6c7327c3) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generator updates
+  
+  - generator: fernapi/fern-python-sdk 5.42.4 → 5.42.6
+
+- [#312](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/312) [`f882843`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/f8828434cc13a6e7d3e12133b55656a22ec98d34) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#314](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/314) [`56ba466`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/56ba4665631ee24fbf0dd6ab0b0c3d8f50959b2a) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generator updates
+  
+  - generator: fernapi/fern-python-sdk 5.42.6 → 5.42.8
+
+- [#311](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/311) [`8a43d23`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/8a43d23513c81b3dd3bec9ba545aeb2920116517) Thanks [@hl-dbohling](https://github.com/hl-dbohling)! - `client.oauth2.token(...)` returns an access token whatever credentials the client was built with
+  
+  - fixed: `client.oauth2.token(...)` no longer sends the client's own token. On a client built with a client ID and secret it used to fail with 401 `invalid_client`. On a client built without credentials it used to raise an `ApiError`, and it now works too.
+
 ## 4.0.0
 
 ### Major Changes
