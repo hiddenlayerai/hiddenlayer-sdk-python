@@ -8622,6 +8622,7 @@
         ],
         "members": {},
         "locations": [
+          "/components/schemas/RedTeamAnalysis/properties/status",
           "/components/schemas/RedTeamRunOutcome/properties/run_status",
           "/components/schemas/RedTeamRunStatus"
         ]
