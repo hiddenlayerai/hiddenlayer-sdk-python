@@ -83,10 +83,10 @@ class ReportsClient:
             limit=5,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             page_size=page_size, limit=limit, cursor=cursor, time=time, request_options=request_options
@@ -180,11 +180,10 @@ class AsyncReportsClient:
                 limit=5,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

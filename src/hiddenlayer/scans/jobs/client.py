@@ -283,10 +283,10 @@ class JobsClient:
             detection_category="Embedded Payloads",
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             include_threat_types=include_threat_types,
@@ -591,11 +591,10 @@ class AsyncJobsClient:
                 detection_category="Embedded Payloads",
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
