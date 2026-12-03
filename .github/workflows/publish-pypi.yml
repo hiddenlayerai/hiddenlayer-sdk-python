@@ -137,7 +137,7 @@ jobs:
 
       - name: Setup uv
         if: steps.guard1.outputs.mode == 'release'
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Build the wheel and sdist
         if: steps.guard1.outputs.mode == 'release'
@@ -211,7 +211,7 @@ jobs:
           package-manager-cache: false
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: "Check the artifact: one wheel and one sdist, named and versioned as the tag"
         if: env.MODE == 'release'
@@ -246,7 +246,7 @@ jobs:
       - name: Mint HL-OpenSource-Exporter token
         id: app
         # app-token-action is private to hiddenlayer-engineering, so a hiddenlayerai repo can't use it.
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: Iv23liEbo0PaG2pWfdGX # HL-OpenSource-Exporter, from app-token-action's registry
           private-key: ${{ secrets.OS_EXPORTER_APP_PRIVATE_KEY }}
