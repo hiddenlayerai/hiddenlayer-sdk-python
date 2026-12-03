@@ -211,6 +211,7 @@ from hiddenlayer import AsyncHiddenLayer
 
 async def main() -> None:
     async with AsyncHiddenLayer(base_url=sys.argv[1], client_id="client-1", client_secret="secret-1") as client:
+        assert type(client._client_wrapper.httpx_client.httpx_client).__name__ == sys.argv[3]
         await client.models.delete("{MODEL_ID}")
 
 asyncio.run(main())
@@ -223,6 +224,7 @@ from hiddenlayer import AsyncHiddenLayer
 
 async def main() -> None:
     client = AsyncHiddenLayer(base_url=sys.argv[1], client_id="client-1", client_secret="secret-1")
+    assert type(client._client_wrapper.httpx_client.httpx_client).__name__ == sys.argv[3]
     await client.models.delete("{MODEL_ID}")
     await client.aclose()
     await client.aclose()
@@ -783,4 +785,6 @@ class TestAsyncClosing:
     def test_a_script_that_closes_the_client_leaves_nothing_open(
         self, async_transport: str, local_api_url: str, closing: str
     ) -> None:
-        assert left_open_by(CLOSING_SCRIPTS[closing], local_api_url, async_transport) == []
+        default_client = DEFAULT_ASYNC_CLIENT[async_transport]
+
+        assert left_open_by(CLOSING_SCRIPTS[closing], local_api_url, async_transport, default_client) == []

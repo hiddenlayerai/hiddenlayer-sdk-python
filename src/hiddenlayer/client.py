@@ -7,7 +7,6 @@ from functools import cached_property
 from types import TracebackType
 
 import httpx
-from ._default_clients import SDK_DEFAULT_TIMEOUT
 from .base_client import AsyncBaseClient, BaseClient, _make_default_async_client
 from .core.api_error import ApiError
 from .core.logging import LogConfig, Logger
@@ -19,6 +18,9 @@ from .lib.model_scan import AsyncModelScanner, ModelScanner
 from typing_extensions import Self
 
 EnvironmentName = typing.Literal["prod-us", "prod-eu"]
+
+# The base client's default. Not _default_clients.SDK_DEFAULT_TIMEOUT: importing that module imports aiohttp.
+_DEFAULT_TIMEOUT = 60
 
 MISSING_CREDENTIALS_MESSAGE = (
     "No HiddenLayer credentials: pass token, or client_id and client_secret, to the client, or set "
@@ -152,7 +154,7 @@ class HiddenLayer(BaseClient):
         if httpx_client is None:
             # Built here so close() has one client to close: the base client would build a second one
             # for token requests, out of reach. It defaults the timeout only of a client it builds.
-            timeout = SDK_DEFAULT_TIMEOUT if timeout is None else timeout
+            timeout = _DEFAULT_TIMEOUT if timeout is None else timeout
             httpx_client = self._owned_httpx_client = _default_httpx_client(timeout, follow_redirects)
         super().__init__(
             base_url=_base_url(base_url, environment),
@@ -170,9 +172,9 @@ class HiddenLayer(BaseClient):
         add_beta_warnings(self._client_wrapper.httpx_client.httpx_client, self._client_wrapper.get_base_url())
 
     def close(self) -> None:
-        """Closes the client's connections. It can't send requests afterwards.
+        """Closes the client's connections, after which it can't send requests.
 
-        An httpx_client passed to the constructor is left open.
+        Does nothing to an httpx_client passed to the constructor: it stays open, and the client usable.
         """
         if self._owned_httpx_client is not None:
             self._owned_httpx_client.close()
@@ -242,7 +244,7 @@ class AsyncHiddenLayer(AsyncBaseClient):
         self._owned_httpx_client: typing.Optional[httpx.AsyncClient] = None
         if httpx_client is None:
             # As in HiddenLayer: one client, built here, for token requests too.
-            timeout = SDK_DEFAULT_TIMEOUT if timeout is None else timeout
+            timeout = _DEFAULT_TIMEOUT if timeout is None else timeout
             httpx_client = self._owned_httpx_client = _make_default_async_client(timeout, follow_redirects)
         super().__init__(
             base_url=_base_url(base_url, environment),
@@ -260,9 +262,9 @@ class AsyncHiddenLayer(AsyncBaseClient):
         add_beta_warnings(self._client_wrapper.httpx_client.httpx_client, self._client_wrapper.get_base_url())
 
     async def aclose(self) -> None:
-        """Closes the client's connections. It can't send requests afterwards.
+        """Closes the client's connections, after which it can't send requests.
 
-        An httpx_client passed to the constructor is left open.
+        Does nothing to an httpx_client passed to the constructor: it stays open, and the client usable.
         """
         if self._owned_httpx_client is not None:
             await self._owned_httpx_client.aclose()

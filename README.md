@@ -58,11 +58,15 @@ with HiddenLayer() as client:
     ...
 
 client = AsyncHiddenLayer()
-...
-await client.aclose()
+try:
+    ...
+finally:
+    await client.aclose()
 ```
 
-With the `aiohttp` extra, close the async client before your program exits: aiohttp reports an `Unclosed client session` for one left open. An `httpx_client` you pass in is yours to close; the client leaves it open.
+With the `aiohttp` extra, close the async client before your program exits: aiohttp logs an `Unclosed client session` or `Unclosed connector` error for one left open.
+
+An `httpx_client` you pass in is yours to close; the client leaves it open. That includes `DefaultAioHttpClient()`: with the extra installed the client already uses aiohttp, so leave the argument out and the client closes what it opened.
 
 ### Credentials
 
