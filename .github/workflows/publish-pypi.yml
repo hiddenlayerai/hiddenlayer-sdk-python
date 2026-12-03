@@ -1,7 +1,7 @@
 # .github/workflows/publish-pypi.yml
 #
-# Release flow, copied from visiblelayer (PLT-1360) by hl-sdk-gen's SDK repo
-# template (PLT-1425): publishing the bot's draft release consumes the pending
+# Release flow, copied from visiblelayer by hl-sdk-gen's SDK repo
+# template: publishing the bot's draft release consumes the pending
 # changesets, publishes to PyPI, and commits the version bump to main as
 # HL-OpenSource-Exporter. Guards fail the run, before anything is published or
 # committed, when the release doesn't match the changeset state.
