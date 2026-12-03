@@ -81,7 +81,7 @@ A v3.x-only option raises `TypeError`, as any unexpected keyword argument does.
 These are removed:
 
 - `client.copy()` and `client.with_options()`: construct another client, or pass [`request_options`](#per-request-options-and-raw-responses) to one call.
-- `client.close()` and using the client as a context manager: to close connections yourself, pass an `httpx_client` and close that.
+- `client.close()` and using the client as a context manager: to close connections yourself, pass an `httpx_client` and close that. v5.1.0 brings both back: `with` and `client.close()` on `HiddenLayer`, and `async with` and `await client.aclose()`, v3.x's `await client.close()`, on `AsyncHiddenLayer`. They close the client the SDK creates, never an `httpx_client` you pass in.
 - `DefaultHttpxClient`: pass an `httpx.Client`. v4.0.0 gives its own client a 60-second timeout and has it follow redirects, as v3.x did; set both on a client you pass in.
 - `client.bearer_token`, `client.client_id`, `client.client_secret`, `client.base_url`, `client.timeout` and `client.max_retries`: the client no longer exposes its options.
 
@@ -326,7 +326,7 @@ The first call to a beta endpoint still emits a `BetaWarning`. Three things chan
 
 ## Removed
 
-- `client.copy()`, `client.with_options()`, `client.close()`, the context manager, `DefaultHttpxClient`, `default_query`, `HIDDENLAYER_LOG` and `HIDDENLAYER_CUSTOM_HEADERS`, covered above.
+- `client.copy()`, `client.with_options()`, `client.close()`, the context manager, `DefaultHttpxClient`, `default_query`, `HIDDENLAYER_LOG` and `HIDDENLAYER_CUSTOM_HEADERS`, covered above. `client.close()` and the context manager return in v5.1.0.
 - `with_streaming_response`, `client.get` and its siblings, and `page.next_page_info()`, covered above.
 - `file_from_path`: the API has no file-upload parameters; the model scanner uploads files itself.
 - `NOT_GIVEN`, `NotGiven`, `Omit`, `omit` and `not_given`: leave an optional argument out.
@@ -341,6 +341,7 @@ v4.0.0 covers every public operation in the specification, 207 in all, against 2
 
 - [ ] Run on Python 3.10 or later.
 - [ ] Rename `bearer_token`, `default_headers` and `http_client` to `token`, `headers` and `httpx_client`.
+- [ ] On v5.1.0 or later, keep `with`, `async with` and `client.close()`, and rename the async client's `await client.close()` to `await client.aclose()`. Before v5.1.0, pass an `httpx_client` and close that.
 - [ ] If a token and client credentials are both set, check that the token is the one to use.
 - [ ] Replace types imported from `hiddenlayer.types.*` with the v4.0.0 names, from `hiddenlayer`. `ScanReport` becomes `ScanReportOfRecordV3`; v4.0.0's `ScanReport` is another type.
 - [ ] Rename `x_requester_id`, and `body` on `runtime.evaluate_request` and `evaluate_response`; swap the arguments of `scans.upload.file.complete`.

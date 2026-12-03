@@ -6,7 +6,7 @@ import sys
 import threading
 import warnings
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional, Set, Union
+from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional, Sequence, Set, Type, Union
 from urllib.parse import parse_qs
 
 import httpx
@@ -185,14 +185,30 @@ class _LocalApiHandler(BaseHTTPRequestHandler):
         pass
 
 
-@pytest.fixture
-def local_api_url() -> Iterator[str]:
-    """An API on a real socket, for clients in another process: it answers as RecordingApi does."""
-    server = ThreadingHTTPServer(("127.0.0.1", 0), _LocalApiHandler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+class _HangingUpApiHandler(_LocalApiHandler):
+    # HTTP/1.0: the server closes each connection, so an unclosed client holds no socket for Python to report.
+    protocol_version = "HTTP/1.0"
+
+
+def _serve(handler: Type[BaseHTTPRequestHandler]) -> Iterator[str]:
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    # A short poll, so shutdown() returns at once instead of after serve_forever's default half second.
+    threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
     yield f"http://127.0.0.1:{server.server_port}"
     server.shutdown()
     server.server_close()
+
+
+@pytest.fixture
+def local_api_url() -> Iterator[str]:
+    """An API on a real socket, for clients in another process: it answers as RecordingApi does."""
+    yield from _serve(_LocalApiHandler)
+
+
+@pytest.fixture
+def hanging_up_api_url() -> Iterator[str]:
+    """The same API, closing each connection once it has answered."""
+    yield from _serve(_HangingUpApiHandler)
 
 
 CLOSING_SCRIPTS = {
@@ -234,14 +250,43 @@ asyncio.run(main())
 }
 
 
+# BetaWarning aside: a regeneration can mark any endpoint beta.
+NEVER_CLOSING_SCRIPTS = {
+    "sync": f"""
+import sys, warnings
+from hiddenlayer import BetaWarning, HiddenLayer
+
+warnings.simplefilter("ignore", BetaWarning)
+client = HiddenLayer(base_url=sys.argv[1], client_id="client-1", client_secret="secret-1")
+client.models.delete("{MODEL_ID}")
+print("done")
+""",
+    "async": f"""
+import asyncio, sys, warnings
+sys.modules["httpx_aiohttp"] = None
+from hiddenlayer import AsyncHiddenLayer, BetaWarning
+
+warnings.simplefilter("ignore", BetaWarning)
+
+async def main() -> None:
+    client = AsyncHiddenLayer(base_url=sys.argv[1], client_id="client-1", client_secret="secret-1")
+    await client.models.delete("{MODEL_ID}")
+    print("done")
+
+asyncio.run(main())
+""",
+}
+
+
+def run_script(script: str, *arguments: str, flags: Sequence[str]) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, *flags, "-c", script, *arguments], capture_output=True, text=True, timeout=60
+    )
+
+
 def left_open_by(script: str, *arguments: str) -> List[str]:
     """Runs a script as `python -X dev` and returns what it reports as still open when it exits."""
-    result = subprocess.run(
-        [sys.executable, "-X", "dev", "-W", "error::ResourceWarning", "-c", script, *arguments],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
+    result = run_script(script, *arguments, flags=("-X", "dev", "-W", "error::ResourceWarning"))
     assert result.returncode == 0, result.stderr
     # Python's ResourceWarnings say "unclosed", aiohttp's log records "Unclosed".
     return [line for line in result.stderr.splitlines() if "ResourceWarning" in line or "nclosed" in line]
@@ -788,3 +833,15 @@ class TestAsyncClosing:
         default_client = DEFAULT_ASYNC_CLIENT[async_transport]
 
         assert left_open_by(CLOSING_SCRIPTS[closing], local_api_url, async_transport, default_client) == []
+
+
+class TestNeverClosing:
+    """Without the aiohttp extra. With it, aiohttp reports the session a client leaves open."""
+
+    @pytest.mark.parametrize("client", ["sync", "async"])
+    def test_a_script_that_never_closes_its_client_ends_without_a_warning_or_an_error(
+        self, hanging_up_api_url: str, client: str
+    ) -> None:
+        result = run_script(NEVER_CLOSING_SCRIPTS[client], hanging_up_api_url, flags=("-W", "error::ResourceWarning"))
+
+        assert (result.returncode, result.stdout, result.stderr) == (0, "done\n", "")
