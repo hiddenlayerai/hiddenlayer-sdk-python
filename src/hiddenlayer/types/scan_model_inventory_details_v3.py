@@ -24,9 +24,10 @@ class ScanModelInventoryDetailsV3(UniversalBaseModel):
     source (provider) info
     """
 
-    requested_scan_location: str = pydantic.Field()
+    requested_scan_location: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Location to be scanned
+    Location that was scanned. Absent when the scan has no files, as for a model
+    hosted by a provider, which `provider_details` identifies instead.
     """
 
     file_location: typing.Optional[str] = pydantic.Field(default=None)
