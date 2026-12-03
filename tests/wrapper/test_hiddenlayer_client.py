@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import warnings
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 from urllib.parse import parse_qs
 
 import httpx
@@ -111,6 +111,11 @@ def beta_request() -> httpx.Request:
     method, pattern = BETA_ENDPOINTS[0]
     path = "/".join("abc123" if part.startswith("{") else part for part in pattern.split("/"))
     return httpx.Request(method, f"{PROD_US}{path}")
+
+
+def beta_warnings(caught: Iterable[warnings.WarningMessage]) -> List[str]:
+    """The beta warnings only: the GC can finalize a socket another test leaked and add a ResourceWarning."""
+    return [str(w.message).split(":")[0] for w in caught if issubclass(w.category, BetaWarning)]
 
 
 @pytest.fixture(autouse=True)
@@ -350,8 +355,8 @@ class TestBetaWarnings:
             warnings.simplefilter("always")
             low_level.request(request.url.path, method=request.method)
 
-        assert [str(w.message).split(":")[0] for w in caught] == [f"[BETA] {' '.join(BETA_ENDPOINTS[0])}"]
-        assert [w for w in later if issubclass(w.category, BetaWarning)] == []
+        assert beta_warnings(caught) == [f"[BETA] {' '.join(BETA_ENDPOINTS[0])}"]
+        assert beta_warnings(later) == []
         assert len(api.api_requests) == 2
 
     def test_clients_that_share_an_httpx_client_share_one_hook_for_each_base_url(self) -> None:
@@ -375,7 +380,7 @@ class TestBetaWarnings:
             await low_level.request(request.url.path, method=request.method)
             await low_level.request(request.url.path, method=request.method)
 
-        assert len(caught) == 1
+        assert beta_warnings(caught) == [f"[BETA] {' '.join(BETA_ENDPOINTS[0])}"]
         assert [type(hook) for hook in client._client_wrapper.httpx_client.httpx_client.event_hooks["request"]] == [
             AsyncBetaWarningHook
         ]
