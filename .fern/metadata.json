@@ -1,7 +1,7 @@
 {
   "cliVersion": "5.191.2",
   "generatorName": "fernapi/fern-python-sdk",
-  "generatorVersion": "5.42.6",
+  "generatorVersion": "5.42.8",
   "generatorConfig": {
     "client": {
       "class_name": "BaseClient",
@@ -33,7 +33,7 @@
       ]
     }
   },
-  "originGitCommit": "c0c69beec61df35c6d32dff05812402ac895d448",
+  "originGitCommit": "7f6fe1e4320c14e08789152bef247c5c7e5a5067",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "requestedVersion": "4.0.0",

@@ -146,10 +146,10 @@ class RedTeamClient:
         )
         response = client.evaluations.red_team.list()
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             target_model=target_model,
@@ -872,11 +872,10 @@ class AsyncRedTeamClient:
         async def main() -> None:
             response = await client.evaluations.red_team.list()
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
