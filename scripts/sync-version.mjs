@@ -23,12 +23,13 @@ export const TARGETS = {
   python: [
     { file: "pyproject.toml", pattern: /^version = "([^"]+)"$/m },
     { file: "src/hiddenlayer/core/client_wrapper.py", pattern: /"X-Fern-SDK-Version": "([^"]+)"/ },
-    // Fern writes this header only for a generator with an output block, which the internal one lacks.
+    // Fern writes this header only for a generator with an output block, and only once it has a version: from --version, or the registry.
     { file: "src/hiddenlayer/core/client_wrapper.py", pattern: /"User-Agent": "[^"]*\/([^"]+)"/ },
   ],
   "python-internal": [
     { file: "pyproject.toml", pattern: /^version = "([^"]+)"$/m },
     { file: "src/hiddenlayer_internal/core/client_wrapper.py", pattern: /"X-Fern-SDK-Version": "([^"]+)"/ },
+    { file: "src/hiddenlayer_internal/core/client_wrapper.py", pattern: /"User-Agent": "[^"]*\/([^"]+)"/ },
   ],
   java: [
     // Fern writes no version into build.gradle without an output block, so the repo owns gradle.properties.

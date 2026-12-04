@@ -1,7 +1,7 @@
 # .github/workflows/draft-release.yml
 #
-# Draft-release maintenance, copied from visiblelayer (PLT-1361) by hl-sdk-gen's
-# SDK repo template (PLT-1425): on every push to main, compute the next version
+# Draft-release maintenance, copied from visiblelayer by hl-sdk-gen's
+# SDK repo template: on every push to main, compute the next version
 # from pending changesets and keep exactly one bot-owned draft release carrying
 # that tag and a changelog preview. Publishing the draft fires the publish
 # workflow.
