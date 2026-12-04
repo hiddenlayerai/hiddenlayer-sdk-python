@@ -1,12 +1,13 @@
 """The HiddenLayer clients: the generated clients plus credentials and the base URL from the environment,
-the model and community scanners, red team sessions and beta warnings."""
+the model and community scanners, red team sessions, beta warnings and a way to close them."""
 
 import os
 import typing
 from functools import cached_property
+from types import TracebackType
 
 import httpx
-from .base_client import AsyncBaseClient, BaseClient
+from .base_client import AsyncBaseClient, BaseClient, _make_default_async_client
 from .core.api_error import ApiError
 from .core.logging import LogConfig, Logger
 from .environment import HiddenLayerEnvironment
@@ -14,8 +15,12 @@ from .lib._beta import add_beta_warnings
 from .lib.community_scan import AsyncCommunityScanner, CommunityScanner
 from .lib.evaluation_sessions import AsyncEvaluationSessionsResource, EvaluationSessionsResource
 from .lib.model_scan import AsyncModelScanner, ModelScanner
+from typing_extensions import Self
 
 EnvironmentName = typing.Literal["prod-us", "prod-eu"]
+
+# The base client's default. Not _default_clients.SDK_DEFAULT_TIMEOUT: importing that module imports aiohttp.
+_DEFAULT_TIMEOUT = 60
 
 MISSING_CREDENTIALS_MESSAGE = (
     "No HiddenLayer credentials: pass token, or client_id and client_secret, to the client, or set "
@@ -94,6 +99,12 @@ def _base_url(
     return _read_env("HIDDENLAYER_BASE_URL")
 
 
+def _default_httpx_client(timeout: float, follow_redirects: typing.Optional[bool]) -> httpx.Client:
+    if follow_redirects is None:
+        return httpx.Client(timeout=timeout)
+    return httpx.Client(timeout=timeout, follow_redirects=follow_redirects)
+
+
 class HiddenLayer(BaseClient):
     """The HiddenLayer API client.
 
@@ -112,12 +123,14 @@ class HiddenLayer(BaseClient):
         max_retries: Retries of a failed request. Defaults to 2.
         follow_redirects: Whether the default httpx client follows redirects.
         httpx_client: The httpx client to send requests with. The client adds a request hook to it,
-            for beta warnings.
+            for beta warnings, and never closes it.
 
     A token or both client credentials given as arguments are used before any from the environment,
     and a token before client credentials. With no credentials at all the client can still be
     constructed: oauth2.token works, since it sends only the client ID and secret passed to it, and
     every other request raises an ApiError that names what to set.
+
+    Use the client as a context manager, or call close(), to close its connections when done.
     """
 
     def __init__(
@@ -137,6 +150,12 @@ class HiddenLayer(BaseClient):
         httpx_client: typing.Optional[httpx.Client] = None,
         logging: typing.Optional[typing.Union[LogConfig, Logger]] = None,
     ) -> None:
+        self._owned_httpx_client: typing.Optional[httpx.Client] = None
+        if httpx_client is None:
+            # Built here so close() has one client to close: the base client would build a second one
+            # for token requests, out of reach. It defaults the timeout only of a client it builds.
+            timeout = _DEFAULT_TIMEOUT if timeout is None else timeout
+            httpx_client = self._owned_httpx_client = _default_httpx_client(timeout, follow_redirects)
         super().__init__(
             base_url=_base_url(base_url, environment),
             environment=_environment(environment),
@@ -151,6 +170,25 @@ class HiddenLayer(BaseClient):
             **_credentials(token, client_id, client_secret),
         )
         add_beta_warnings(self._client_wrapper.httpx_client.httpx_client, self._client_wrapper.get_base_url())
+
+    def close(self) -> None:
+        """Closes the client's connections, after which it can't send requests.
+
+        Does nothing to an httpx_client passed to the constructor: it stays open, and the client usable.
+        """
+        if self._owned_httpx_client is not None:
+            self._owned_httpx_client.close()
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: typing.Optional[typing.Type[BaseException]],
+        exc: typing.Optional[BaseException],
+        traceback: typing.Optional[TracebackType],
+    ) -> None:
+        self.close()
 
     @cached_property
     def model_scanner(self) -> ModelScanner:
@@ -176,6 +214,8 @@ class AsyncHiddenLayer(AsyncBaseClient):
     Args:
         async_token: An async function that returns a bearer token, awaited for every request. Used
             before any other credential.
+
+    Use the client as an async context manager, or await aclose(), to close its connections when done.
     """
 
     def __init__(
@@ -201,6 +241,11 @@ class AsyncHiddenLayer(AsyncBaseClient):
             if async_token is None
             else {"async_token": async_token, "client_id": None, "client_secret": None}
         )
+        self._owned_httpx_client: typing.Optional[httpx.AsyncClient] = None
+        if httpx_client is None:
+            # As in HiddenLayer: one client, built here, for token requests too.
+            timeout = _DEFAULT_TIMEOUT if timeout is None else timeout
+            httpx_client = self._owned_httpx_client = _make_default_async_client(timeout, follow_redirects)
         super().__init__(
             base_url=_base_url(base_url, environment),
             environment=_environment(environment),
@@ -215,6 +260,25 @@ class AsyncHiddenLayer(AsyncBaseClient):
             **credentials,
         )
         add_beta_warnings(self._client_wrapper.httpx_client.httpx_client, self._client_wrapper.get_base_url())
+
+    async def aclose(self) -> None:
+        """Closes the client's connections, after which it can't send requests.
+
+        Does nothing to an httpx_client passed to the constructor: it stays open, and the client usable.
+        """
+        if self._owned_httpx_client is not None:
+            await self._owned_httpx_client.aclose()
+
+    async def __aenter__(self) -> Self:
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: typing.Optional[typing.Type[BaseException]],
+        exc: typing.Optional[BaseException],
+        traceback: typing.Optional[TracebackType],
+    ) -> None:
+        await self.aclose()
 
     @cached_property
     def model_scanner(self) -> AsyncModelScanner:
