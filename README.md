@@ -37,17 +37,36 @@ from hiddenlayer import AsyncHiddenLayer, InteractionsMetadata
 
 
 async def main() -> None:
-    client = AsyncHiddenLayer()
-    response = await client.interactions.analyze(
-        metadata=InteractionsMetadata(model="gpt-5", requester_id="user-1234"),
-    )
-    print(response.analysis)
+    async with AsyncHiddenLayer() as client:
+        response = await client.interactions.analyze(
+            metadata=InteractionsMetadata(model="gpt-5", requester_id="user-1234"),
+        )
+        print(response.analysis)
 
 
 asyncio.run(main())
 ```
 
 With the `aiohttp` extra installed, `pip install hiddenlayer-sdk[aiohttp]`, the async client sends its requests with aiohttp instead of httpx's own transport.
+
+### Closing the client
+
+Both clients are context managers that close their connections on exit. Without one, call `close()`, or `aclose()` on the async client:
+
+```python
+with HiddenLayer() as client:
+    ...
+
+client = AsyncHiddenLayer()
+try:
+    ...
+finally:
+    await client.aclose()
+```
+
+With the `aiohttp` extra, close the async client before your program exits: aiohttp logs an `Unclosed client session` or `Unclosed connector` error for one left open.
+
+An `httpx_client` you pass in is yours to close; the client leaves it open. That includes `DefaultAioHttpClient()`: with the extra installed the client already uses aiohttp, so leave the argument out and the client closes what it opened.
 
 ### Credentials
 
@@ -106,14 +125,14 @@ async def handler(prompt, history, session_id, target_system_prompt) -> str:
 
 
 async def main() -> None:
-    client = AsyncHiddenLayer()
-    session = await client.evaluation_sessions.red_team.start_session(
-        name="my-evaluation",
-        target_model="my-target-model",
-    )
-    await session.run_with_callback_parallel(handler=handler)
-    results = await client.evaluations.red_team.retrieve_evaluation_results(session.workflow_id)
-    print(results.status)
+    async with AsyncHiddenLayer() as client:
+        session = await client.evaluation_sessions.red_team.start_session(
+            name="my-evaluation",
+            target_model="my-target-model",
+        )
+        await session.run_with_callback_parallel(handler=handler)
+        results = await client.evaluations.red_team.retrieve_evaluation_results(session.workflow_id)
+        print(results.status)
 
 
 asyncio.run(main())
