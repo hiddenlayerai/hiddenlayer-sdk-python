@@ -326,7 +326,7 @@ The first call to a beta endpoint still emits a `BetaWarning`. Three things chan
 
 ## Removed
 
-- `client.copy()`, `client.with_options()`, `client.close()`, the context manager, `DefaultHttpxClient`, `default_query`, `HIDDENLAYER_LOG` and `HIDDENLAYER_CUSTOM_HEADERS`, covered above. `client.close()` and the context manager return in v5.1.0.
+- `client.copy()`, `client.with_options()`, `client.close()`, the context manager, `DefaultHttpxClient`, `default_query`, `HIDDENLAYER_LOG` and `HIDDENLAYER_CUSTOM_HEADERS`, covered above. `client.close()` and the context manager return in v6.0.0.
 - `with_streaming_response`, `client.get` and its siblings, and `page.next_page_info()`, covered above.
 - `file_from_path`: the API has no file-upload parameters; the model scanner uploads files itself.
 - `NOT_GIVEN`, `NotGiven`, `Omit`, `omit` and `not_given`: leave an optional argument out.
