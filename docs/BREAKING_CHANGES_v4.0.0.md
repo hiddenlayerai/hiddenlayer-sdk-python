@@ -341,7 +341,7 @@ v4.0.0 covers every public operation in the specification, 207 in all, against 2
 
 - [ ] Run on Python 3.10 or later.
 - [ ] Rename `bearer_token`, `default_headers` and `http_client` to `token`, `headers` and `httpx_client`.
-- [ ] On v5.1.0 or later, keep `with`, `async with` and `client.close()`, and rename the async client's `await client.close()` to `await client.aclose()`. Before v5.1.0, pass an `httpx_client` and close that.
+- [ ] On v6.0.0 or later, keep `with`, `async with` and `client.close()`, and rename the async client's `await client.close()` to `await client.aclose()`. Before v6.0.0, pass an `httpx_client` and close that.
 - [ ] If a token and client credentials are both set, check that the token is the one to use.
 - [ ] Replace types imported from `hiddenlayer.types.*` with the v4.0.0 names, from `hiddenlayer`. `ScanReport` becomes `ScanReportOfRecordV3`; v4.0.0's `ScanReport` is another type.
 - [ ] Rename `x_requester_id`, and `body` on `runtime.evaluate_request` and `evaluate_response`; swap the arguments of `scans.upload.file.complete`.
