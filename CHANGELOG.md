@@ -1,5 +1,21 @@
 # Changelog
 
+## 6.0.0
+
+### Major Changes
+
+- [#318](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/318) [`bc89738`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/bc89738e87f641631855803c90c148183dc1ceef) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - changed: response type ScanModelInventoryDetailsV3 field requested_scan_location type `string` → `optional<string>`, returned by client.scans.jobs.list and 2 more
+
+### Minor Changes
+
+- [#317](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/317) [`a3ff257`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/a3ff257879731e4b01caf2ec69b67a9b8b63a54d) Thanks [@hl-dbohling](https://github.com/hl-dbohling)! - The clients can be closed again: use one as a context manager, or call `close()` or `aclose()`
+  
+  - added: `HiddenLayer.close()` and `with HiddenLayer() as client:`, and `AsyncHiddenLayer.aclose()` and `async with AsyncHiddenLayer() as client:`. Each closes the client's connections. An `httpx_client` you passed in stays open.
+  - fixed: with the `aiohttp` extra, a program that closes its `AsyncHiddenLayer` no longer ends with aiohttp's `Unclosed client session` and `Unclosed connector` errors. Since 4.0.0 that took passing in, and closing, your own `httpx_client`.
+  - changed: a client given a client ID and secret fetches its access tokens over the same connections as its other requests, where it used to open separate ones. With the `aiohttp` extra, aiohttp now sends those requests too, so one that can't connect fails as the client's other requests already do with the extra: at once with `httpx.ConnectTimeout`, where it used to raise `httpx.ConnectError` after two retries.
+
 ## 5.0.0
 
 ### Major Changes
