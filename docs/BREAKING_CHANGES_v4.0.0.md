@@ -81,7 +81,7 @@ A v3.x-only option raises `TypeError`, as any unexpected keyword argument does.
 These are removed:
 
 - `client.copy()` and `client.with_options()`: construct another client, or pass [`request_options`](#per-request-options-and-raw-responses) to one call.
-- `client.close()` and using the client as a context manager: to close connections yourself, pass an `httpx_client` and close that. v5.1.0 brings both back: `with` and `client.close()` on `HiddenLayer`, and `async with` and `await client.aclose()`, v3.x's `await client.close()`, on `AsyncHiddenLayer`. They close the client the SDK creates, never an `httpx_client` you pass in.
+- `client.close()` and using the client as a context manager: to close connections yourself, pass an `httpx_client` and close that. v6.0.0 brings both back: `with` and `client.close()` on `HiddenLayer`, and `async with` and `await client.aclose()` on `AsyncHiddenLayer`, where v3.x had `await client.close()`. They close the HTTP client the SDK creates, never an `httpx_client` you pass in.
 - `DefaultHttpxClient`: pass an `httpx.Client`. v4.0.0 gives its own client a 60-second timeout and has it follow redirects, as v3.x did; set both on a client you pass in.
 - `client.bearer_token`, `client.client_id`, `client.client_secret`, `client.base_url`, `client.timeout` and `client.max_retries`: the client no longer exposes its options.
 
