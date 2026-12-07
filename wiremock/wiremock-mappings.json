@@ -38679,6 +38679,41 @@
       "postServeActions": []
     },
     {
+      "id": "9f741710-cb45-419f-8f45-47a02414020a",
+      "name": "List Model Cards - default - models.cards.list_v3.2",
+      "request": {
+        "urlPathTemplate": "/models/v3/cards",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "models.cards.list_v3.2"
+          }
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9f741710-cb45-419f-8f45-47a02414020a",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
       "id": "4846aa76-da69-496b-b3d4-ede568773744",
       "name": "List Model Cards - default",
       "request": {
@@ -38778,6 +38813,41 @@
         }
       },
       "uuid": "0e76ea04-d073-4c2a-8e73-2dac949a9924",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "1bad72d2-1ac6-43bf-affe-e8fd1ec0048a",
+      "name": "List Model Cards - default - models.cards.list_.2",
+      "request": {
+        "urlPathTemplate": "/models/v4/cards",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "models.cards.list_.2"
+          }
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1bad72d2-1ac6-43bf-affe-e8fd1ec0048a",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -44893,6 +44963,6 @@
     }
   ],
   "meta": {
-    "total": 1199
+    "total": 1201
   }
 }
