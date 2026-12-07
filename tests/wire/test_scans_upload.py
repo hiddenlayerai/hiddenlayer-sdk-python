@@ -10,8 +10,6 @@ def test_scans_upload_start() -> None:
     test_id = "scans.upload.start.0"
     client = get_client(test_id)
     client.scans.upload.start(
-        model_version="model_version",
-        model_name="model_name",
         requesting_entity="requesting_entity",
     )
     verify_request_count(test_id, "POST", "/scan/v3/upload", None, 1)
@@ -23,8 +21,6 @@ def test_scans_upload_start_throws_bad_request_error() -> None:
     client = get_client(test_id)
     with pytest.raises(BadRequestError) as exc_info:
         client.scans.upload.start(
-            model_version="model_version",
-            model_name="model_name",
             requesting_entity="requesting_entity",
         )
     assert exc_info.value.status_code == 400
@@ -38,8 +34,6 @@ def test_scans_upload_start_throws_unprocessable_entity_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.scans.upload.start(
-            model_version="model_version",
-            model_name="model_name",
             requesting_entity="requesting_entity",
         )
     assert exc_info.value.status_code == 422
