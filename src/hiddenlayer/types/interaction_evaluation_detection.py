@@ -10,10 +10,9 @@ from .triage_severity import TriageSeverity
 class InteractionEvaluationDetection(UniversalBaseModel):
     """
     A security detection from policy evaluation with risk assessment.
-    Detections are composite results produced by detection rules running against
-    the evaluation context (`evaluated_interaction`). Supporting evidence is not
-    duplicated on the detection itself — it is observable in `evaluated_interaction`
-    via the signals and findings that the rule matched.
+    Detections are composite results produced by detection rules. Supporting
+    evidence is not duplicated on the detection itself — it is observable in
+    `evaluated_interaction` via the signals and findings that the rule matched.
     """
 
     rule_id: typing.Optional[str] = pydantic.Field(default=None)

@@ -1640,7 +1640,7 @@ field accepts either:
   - [TypeSafe System One](https://api.typesafe.ai/openapi.json), as JSON
   - [OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions)
 
-Returns the evaluation context (`evaluated_interaction`): the canonicalized messages
+Returns the canonicalized interaction (`evaluated_interaction`): its messages
 with per-message signals and findings attached. Also returns the policy
 outcome, which carries the enforcement action, threat level, any detections,
 and the effective payload the caller should forward (`outcome.effective_interaction`).

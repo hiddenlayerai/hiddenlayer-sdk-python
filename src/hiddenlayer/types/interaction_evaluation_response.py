@@ -12,16 +12,16 @@ from .interaction_payload import InteractionPayload
 class InteractionEvaluationResponse(UniversalBaseModel):
     """
     Response payload from synchronous evaluation of an LLM interaction.
-    Contains metadata about the call, the evaluation context
-    (`evaluated_interaction`) that detection rules ran against, and the
-    policy outcome — which carries the enforcement action, threat level,
-    detections, and the effective payload the caller should forward
+    Contains metadata about the call, the canonicalized interaction with its
+    signals and findings (`evaluated_interaction`), and the policy outcome —
+    which carries the enforcement action, threat level, detections, and the
+    effective payload the caller should forward
     (`outcome.effective_interaction`).
 
     `evaluated_interaction` is always the canonicalized form of the request,
-    enriched per-message with signals and findings from signal extraction —
-    a uniform shape that detection rules target regardless of which form
-    the request supplied. `outcome.effective_interaction` mirrors the shape
+    in the same shape as a canonical `interaction`, with each message's
+    signals and findings from signal extraction added — regardless of which
+    form the request supplied. `outcome.effective_interaction` mirrors the shape
     of the request's `interaction` field — canonical or provider-native —
     with any redactions, substitutions, or tool modifications from the
     outcome's action applied in place.
