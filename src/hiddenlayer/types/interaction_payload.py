@@ -12,10 +12,10 @@ class InteractionPayload(UniversalBaseModel):
     """
     The canonicalized interaction as seen by the evaluator — messages and
     tool catalog — annotated per-message with signals and their findings.
-    Used for `evaluated_interaction` regardless of which form the request
-    supplied: when the request used a native provider payload, the
-    evaluator canonicalizes it into this shape so detection rules can
-    target a uniform structure.
+    Messages and their content parts have the same shape as a canonical
+    request `interaction`; only `analysis` is added. Used for
+    `evaluated_interaction` regardless of which form the request supplied:
+    a native provider payload is canonicalized into this shape.
     """
 
     messages: typing.List[InteractionPayloadMessage] = pydantic.Field()
