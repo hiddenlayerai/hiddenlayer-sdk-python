@@ -26,6 +26,17 @@ def test_models_cards_list_v3_throws_bad_request_error() -> None:
     verify_request_count(test_id, "GET", "/models/v3/cards", None, 1)
 
 
+def test_models_cards_list_v3_throws_unprocessable_entity_error() -> None:
+    """Test list_v3 endpoint error response (UnprocessableEntityError) with WireMock"""
+    test_id = "models.cards.list_v3.2"
+    client = get_client(test_id)
+    with pytest.raises(UnprocessableEntityError) as exc_info:
+        client.models.cards.list_v3()
+    assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/models/v3/cards", None, 1)
+
+
 def test_models_cards_list_() -> None:
     """Test list endpoint with WireMock"""
     test_id = "models.cards.list_.0"
@@ -43,6 +54,17 @@ def test_models_cards_list__throws_bad_request_error() -> None:
     with pytest.raises(BadRequestError) as exc_info:
         client.models.cards.list()
     assert exc_info.value.status_code == 400
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/models/v4/cards", None, 1)
+
+
+def test_models_cards_list__throws_unprocessable_entity_error() -> None:
+    """Test list endpoint error response (UnprocessableEntityError) with WireMock"""
+    test_id = "models.cards.list_.2"
+    client = get_client(test_id)
+    with pytest.raises(UnprocessableEntityError) as exc_info:
+        client.models.cards.list()
+    assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/models/v4/cards", None, 1)
 
