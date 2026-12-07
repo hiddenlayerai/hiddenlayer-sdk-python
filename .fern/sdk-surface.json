@@ -7228,13 +7228,13 @@
           {
             "name": "model_name",
             "in": "body",
-            "required": true,
+            "required": false,
             "type": "string"
           },
           {
             "name": "model_version",
             "in": "body",
-            "required": true,
+            "required": false,
             "type": "string"
           },
           {

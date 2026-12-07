@@ -17780,7 +17780,7 @@ allow sorting by model name, status, severity, scan start time, asset region, mo
 </details>
 
 ## Scans Upload
-<details><summary><code>client.scans.upload.<a href="src/hiddenlayer/scans/upload/client.py#L37-L99">start</a>(...) -> StartUploadResponse</code></summary>
+<details><summary><code>client.scans.upload.<a href="src/hiddenlayer/scans/upload/client.py#L37-L97">start</a>(...) -> StartUploadResponse</code></summary>
 <dl>
 <dd>
 
@@ -17803,8 +17803,6 @@ client = HiddenLayer(
 )
 
 client.scans.upload.start(
-    model_version="model_version",
-    model_name="model_name",
     requesting_entity="requesting_entity",
 )
 
@@ -17822,23 +17820,23 @@ client.scans.upload.start(
 <dl>
 <dd>
 
-**model_version:** `str` — Model version
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_name:** `str` — Model name
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
 **requesting_entity:** `str` — Requesting entity
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_version:** `typing.Optional[str]` — Model version. When omitted or empty, the current Unix time in nanoseconds is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_name:** `typing.Optional[str]` — Model name. When omitted or empty, a name of the form `model-<uuid>` is generated.
     
 </dd>
 </dl>
@@ -17882,7 +17880,7 @@ client.scans.upload.start(
 </dl>
 </details>
 
-<details><summary><code>client.scans.upload.<a href="src/hiddenlayer/scans/upload/client.py#L101-L131">complete_all</a>(...) -> CompleteAllUploadResponse</code></summary>
+<details><summary><code>client.scans.upload.<a href="src/hiddenlayer/scans/upload/client.py#L99-L129">complete_all</a>(...) -> CompleteAllUploadResponse</code></summary>
 <dl>
 <dd>
 

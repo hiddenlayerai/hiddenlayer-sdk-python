@@ -37,9 +37,9 @@ class UploadClient:
     def start(
         self,
         *,
-        model_version: str,
-        model_name: str,
         requesting_entity: str,
+        model_version: typing.Optional[str] = OMIT,
+        model_name: typing.Optional[str] = OMIT,
         location_alias: typing.Optional[str] = OMIT,
         request_source: typing.Optional[ScanJobRequestSource] = OMIT,
         origin: typing.Optional[str] = OMIT,
@@ -48,14 +48,14 @@ class UploadClient:
         """
         Parameters
         ----------
-        model_version : str
-            Model version
-
-        model_name : str
-            Model name
-
         requesting_entity : str
             Requesting entity
+
+        model_version : typing.Optional[str]
+            Model version. When omitted or empty, the current Unix time in nanoseconds is used.
+
+        model_name : typing.Optional[str]
+            Model name. When omitted or empty, a name of the form `model-<uuid>` is generated.
 
         location_alias : typing.Optional[str]
             Requested location alias
@@ -82,15 +82,13 @@ class UploadClient:
             client_secret="YOUR_CLIENT_SECRET",
         )
         client.scans.upload.start(
-            model_version="model_version",
-            model_name="model_name",
             requesting_entity="requesting_entity",
         )
         """
         _response = self._raw_client.start(
+            requesting_entity=requesting_entity,
             model_version=model_version,
             model_name=model_name,
-            requesting_entity=requesting_entity,
             location_alias=location_alias,
             request_source=request_source,
             origin=origin,
@@ -159,9 +157,9 @@ class AsyncUploadClient:
     async def start(
         self,
         *,
-        model_version: str,
-        model_name: str,
         requesting_entity: str,
+        model_version: typing.Optional[str] = OMIT,
+        model_name: typing.Optional[str] = OMIT,
         location_alias: typing.Optional[str] = OMIT,
         request_source: typing.Optional[ScanJobRequestSource] = OMIT,
         origin: typing.Optional[str] = OMIT,
@@ -170,14 +168,14 @@ class AsyncUploadClient:
         """
         Parameters
         ----------
-        model_version : str
-            Model version
-
-        model_name : str
-            Model name
-
         requesting_entity : str
             Requesting entity
+
+        model_version : typing.Optional[str]
+            Model version. When omitted or empty, the current Unix time in nanoseconds is used.
+
+        model_name : typing.Optional[str]
+            Model name. When omitted or empty, a name of the form `model-<uuid>` is generated.
 
         location_alias : typing.Optional[str]
             Requested location alias
@@ -209,8 +207,6 @@ class AsyncUploadClient:
 
         async def main() -> None:
             await client.scans.upload.start(
-                model_version="model_version",
-                model_name="model_name",
                 requesting_entity="requesting_entity",
             )
 
@@ -218,9 +214,9 @@ class AsyncUploadClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.start(
+            requesting_entity=requesting_entity,
             model_version=model_version,
             model_name=model_name,
-            requesting_entity=requesting_entity,
             location_alias=location_alias,
             request_source=request_source,
             origin=origin,

@@ -28,9 +28,9 @@ class RawUploadClient:
     def start(
         self,
         *,
-        model_version: str,
-        model_name: str,
         requesting_entity: str,
+        model_version: typing.Optional[str] = OMIT,
+        model_name: typing.Optional[str] = OMIT,
         location_alias: typing.Optional[str] = OMIT,
         request_source: typing.Optional[ScanJobRequestSource] = OMIT,
         origin: typing.Optional[str] = OMIT,
@@ -39,14 +39,14 @@ class RawUploadClient:
         """
         Parameters
         ----------
-        model_version : str
-            Model version
-
-        model_name : str
-            Model name
-
         requesting_entity : str
             Requesting entity
+
+        model_version : typing.Optional[str]
+            Model version. When omitted or empty, the current Unix time in nanoseconds is used.
+
+        model_name : typing.Optional[str]
+            Model name. When omitted or empty, a name of the form `model-<uuid>` is generated.
 
         location_alias : typing.Optional[str]
             Requested location alias
@@ -193,9 +193,9 @@ class AsyncRawUploadClient:
     async def start(
         self,
         *,
-        model_version: str,
-        model_name: str,
         requesting_entity: str,
+        model_version: typing.Optional[str] = OMIT,
+        model_name: typing.Optional[str] = OMIT,
         location_alias: typing.Optional[str] = OMIT,
         request_source: typing.Optional[ScanJobRequestSource] = OMIT,
         origin: typing.Optional[str] = OMIT,
@@ -204,14 +204,14 @@ class AsyncRawUploadClient:
         """
         Parameters
         ----------
-        model_version : str
-            Model version
-
-        model_name : str
-            Model name
-
         requesting_entity : str
             Requesting entity
+
+        model_version : typing.Optional[str]
+            Model version. When omitted or empty, the current Unix time in nanoseconds is used.
+
+        model_name : typing.Optional[str]
+            Model name. When omitted or empty, a name of the form `model-<uuid>` is generated.
 
         location_alias : typing.Optional[str]
             Requested location alias
