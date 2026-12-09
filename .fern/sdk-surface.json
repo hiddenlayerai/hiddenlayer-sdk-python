@@ -15641,6 +15641,7 @@
           "lifecycle": "list<LifecycleEvent>",
           "managed_domains": "SsoIntegrationManagedDomains",
           "name": "SsoIntegrationName",
+          "request_signing": "SsoIntegrationRequestSigning",
           "service_provider": "SamlServiceProvider",
           "status": "optional<SsoIntegrationBaseStatus>",
           "type": "SsoIntegrationSamlV2Type"
