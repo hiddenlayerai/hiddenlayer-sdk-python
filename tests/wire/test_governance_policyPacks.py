@@ -9,6 +9,7 @@ from hiddenlayer import (
     NotFoundError,
     PolicyPackWriteRequestSettingsItem,
     ServiceUnavailableError,
+    UnauthorizedError,
     UnprocessableEntityError,
 )
 from hiddenlayer.core.jsonable_encoder import jsonable_encoder
@@ -35,9 +36,20 @@ def test_governance_policyPacks_list__throws_bad_request_error() -> None:
     verify_request_count(test_id, "GET", "/governance/v2/policy-packs", None, 1)
 
 
+def test_governance_policyPacks_list__throws_unauthorized_error() -> None:
+    """Test list endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "governance.policy_packs.list_.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.governance.policy_packs.list()
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/governance/v2/policy-packs", None, 1)
+
+
 def test_governance_policyPacks_list__throws_forbidden_error() -> None:
     """Test list endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "governance.policy_packs.list_.2"
+    test_id = "governance.policy_packs.list_.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.governance.policy_packs.list()
@@ -48,7 +60,7 @@ def test_governance_policyPacks_list__throws_forbidden_error() -> None:
 
 def test_governance_policyPacks_list__throws_internal_server_error() -> None:
     """Test list endpoint error response (InternalServerError) with WireMock"""
-    test_id = "governance.policy_packs.list_.3"
+    test_id = "governance.policy_packs.list_.4"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.governance.policy_packs.list()
@@ -59,7 +71,7 @@ def test_governance_policyPacks_list__throws_internal_server_error() -> None:
 
 def test_governance_policyPacks_list__throws_service_unavailable_error() -> None:
     """Test list endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "governance.policy_packs.list_.4"
+    test_id = "governance.policy_packs.list_.5"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.governance.policy_packs.list()
@@ -107,9 +119,32 @@ def test_governance_policyPacks_create_throws_bad_request_error() -> None:
     verify_request_count(test_id, "POST", "/governance/v2/policy-packs", None, 1)
 
 
+def test_governance_policyPacks_create_throws_unauthorized_error() -> None:
+    """Test create endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "governance.policy_packs.create.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.governance.policy_packs.create(
+            name="x",
+            settings=[
+                PolicyPackWriteRequestSettingsItem(
+                    settings_id="settings_id",
+                    settings={"settings": {"key": "value"}},
+                ),
+                PolicyPackWriteRequestSettingsItem(
+                    settings_id="settings_id",
+                    settings={"settings": {"key": "value"}},
+                ),
+            ],
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/governance/v2/policy-packs", None, 1)
+
+
 def test_governance_policyPacks_create_throws_forbidden_error() -> None:
     """Test create endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "governance.policy_packs.create.2"
+    test_id = "governance.policy_packs.create.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.governance.policy_packs.create(
@@ -132,7 +167,7 @@ def test_governance_policyPacks_create_throws_forbidden_error() -> None:
 
 def test_governance_policyPacks_create_throws_conflict_error() -> None:
     """Test create endpoint error response (ConflictError) with WireMock"""
-    test_id = "governance.policy_packs.create.3"
+    test_id = "governance.policy_packs.create.4"
     client = get_client(test_id)
     with pytest.raises(ConflictError) as exc_info:
         client.governance.policy_packs.create(
@@ -155,7 +190,7 @@ def test_governance_policyPacks_create_throws_conflict_error() -> None:
 
 def test_governance_policyPacks_create_throws_unprocessable_entity_error() -> None:
     """Test create endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "governance.policy_packs.create.4"
+    test_id = "governance.policy_packs.create.5"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.governance.policy_packs.create(
@@ -178,7 +213,7 @@ def test_governance_policyPacks_create_throws_unprocessable_entity_error() -> No
 
 def test_governance_policyPacks_create_throws_internal_server_error() -> None:
     """Test create endpoint error response (InternalServerError) with WireMock"""
-    test_id = "governance.policy_packs.create.5"
+    test_id = "governance.policy_packs.create.6"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.governance.policy_packs.create(
@@ -201,7 +236,7 @@ def test_governance_policyPacks_create_throws_internal_server_error() -> None:
 
 def test_governance_policyPacks_create_throws_service_unavailable_error() -> None:
     """Test create endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "governance.policy_packs.create.6"
+    test_id = "governance.policy_packs.create.7"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.governance.policy_packs.create(
@@ -245,9 +280,22 @@ def test_governance_policyPacks_recommendations_throws_bad_request_error() -> No
     verify_request_count(test_id, "POST", "/governance/v2/policy-packs/recommendations", None, 1)
 
 
+def test_governance_policyPacks_recommendations_throws_unauthorized_error() -> None:
+    """Test recommendations endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "governance.policy_packs.recommendations.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.governance.policy_packs.recommendations(
+            application_type="GENERAL",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/governance/v2/policy-packs/recommendations", None, 1)
+
+
 def test_governance_policyPacks_recommendations_throws_forbidden_error() -> None:
     """Test recommendations endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "governance.policy_packs.recommendations.2"
+    test_id = "governance.policy_packs.recommendations.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.governance.policy_packs.recommendations(
@@ -260,7 +308,7 @@ def test_governance_policyPacks_recommendations_throws_forbidden_error() -> None
 
 def test_governance_policyPacks_recommendations_throws_unprocessable_entity_error() -> None:
     """Test recommendations endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "governance.policy_packs.recommendations.3"
+    test_id = "governance.policy_packs.recommendations.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.governance.policy_packs.recommendations(
@@ -273,7 +321,7 @@ def test_governance_policyPacks_recommendations_throws_unprocessable_entity_erro
 
 def test_governance_policyPacks_recommendations_throws_internal_server_error() -> None:
     """Test recommendations endpoint error response (InternalServerError) with WireMock"""
-    test_id = "governance.policy_packs.recommendations.4"
+    test_id = "governance.policy_packs.recommendations.5"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.governance.policy_packs.recommendations(
@@ -286,7 +334,7 @@ def test_governance_policyPacks_recommendations_throws_internal_server_error() -
 
 def test_governance_policyPacks_recommendations_throws_service_unavailable_error() -> None:
     """Test recommendations endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "governance.policy_packs.recommendations.5"
+    test_id = "governance.policy_packs.recommendations.6"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.governance.policy_packs.recommendations(
@@ -320,9 +368,22 @@ def test_governance_policyPacks_get_throws_bad_request_error() -> None:
     verify_request_count(test_id, "GET", "/governance/v2/policy-packs/policy_pack_id", None, 1)
 
 
+def test_governance_policyPacks_get_throws_unauthorized_error() -> None:
+    """Test get endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "governance.policy_packs.get.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.governance.policy_packs.get(
+            policy_pack_id="policy_pack_id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/governance/v2/policy-packs/policy_pack_id", None, 1)
+
+
 def test_governance_policyPacks_get_throws_forbidden_error() -> None:
     """Test get endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "governance.policy_packs.get.2"
+    test_id = "governance.policy_packs.get.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.governance.policy_packs.get(
@@ -335,7 +396,7 @@ def test_governance_policyPacks_get_throws_forbidden_error() -> None:
 
 def test_governance_policyPacks_get_throws_not_found_error() -> None:
     """Test get endpoint error response (NotFoundError) with WireMock"""
-    test_id = "governance.policy_packs.get.3"
+    test_id = "governance.policy_packs.get.4"
     client = get_client(test_id)
     with pytest.raises(NotFoundError) as exc_info:
         client.governance.policy_packs.get(
@@ -348,7 +409,7 @@ def test_governance_policyPacks_get_throws_not_found_error() -> None:
 
 def test_governance_policyPacks_get_throws_internal_server_error() -> None:
     """Test get endpoint error response (InternalServerError) with WireMock"""
-    test_id = "governance.policy_packs.get.4"
+    test_id = "governance.policy_packs.get.5"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.governance.policy_packs.get(
@@ -361,7 +422,7 @@ def test_governance_policyPacks_get_throws_internal_server_error() -> None:
 
 def test_governance_policyPacks_get_throws_service_unavailable_error() -> None:
     """Test get endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "governance.policy_packs.get.5"
+    test_id = "governance.policy_packs.get.6"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.governance.policy_packs.get(
@@ -413,9 +474,33 @@ def test_governance_policyPacks_update_throws_bad_request_error() -> None:
     verify_request_count(test_id, "PUT", "/governance/v2/policy-packs/policy_pack_id", None, 1)
 
 
+def test_governance_policyPacks_update_throws_unauthorized_error() -> None:
+    """Test update endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "governance.policy_packs.update.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.governance.policy_packs.update(
+            policy_pack_id="policy_pack_id",
+            name="x",
+            settings=[
+                PolicyPackWriteRequestSettingsItem(
+                    settings_id="settings_id",
+                    settings={"settings": {"key": "value"}},
+                ),
+                PolicyPackWriteRequestSettingsItem(
+                    settings_id="settings_id",
+                    settings={"settings": {"key": "value"}},
+                ),
+            ],
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "PUT", "/governance/v2/policy-packs/policy_pack_id", None, 1)
+
+
 def test_governance_policyPacks_update_throws_forbidden_error() -> None:
     """Test update endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "governance.policy_packs.update.2"
+    test_id = "governance.policy_packs.update.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.governance.policy_packs.update(
@@ -439,7 +524,7 @@ def test_governance_policyPacks_update_throws_forbidden_error() -> None:
 
 def test_governance_policyPacks_update_throws_not_found_error() -> None:
     """Test update endpoint error response (NotFoundError) with WireMock"""
-    test_id = "governance.policy_packs.update.3"
+    test_id = "governance.policy_packs.update.4"
     client = get_client(test_id)
     with pytest.raises(NotFoundError) as exc_info:
         client.governance.policy_packs.update(
@@ -463,7 +548,7 @@ def test_governance_policyPacks_update_throws_not_found_error() -> None:
 
 def test_governance_policyPacks_update_throws_conflict_error() -> None:
     """Test update endpoint error response (ConflictError) with WireMock"""
-    test_id = "governance.policy_packs.update.4"
+    test_id = "governance.policy_packs.update.5"
     client = get_client(test_id)
     with pytest.raises(ConflictError) as exc_info:
         client.governance.policy_packs.update(
@@ -487,7 +572,7 @@ def test_governance_policyPacks_update_throws_conflict_error() -> None:
 
 def test_governance_policyPacks_update_throws_unprocessable_entity_error() -> None:
     """Test update endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "governance.policy_packs.update.5"
+    test_id = "governance.policy_packs.update.6"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.governance.policy_packs.update(
@@ -511,7 +596,7 @@ def test_governance_policyPacks_update_throws_unprocessable_entity_error() -> No
 
 def test_governance_policyPacks_update_throws_internal_server_error() -> None:
     """Test update endpoint error response (InternalServerError) with WireMock"""
-    test_id = "governance.policy_packs.update.6"
+    test_id = "governance.policy_packs.update.7"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.governance.policy_packs.update(
@@ -535,7 +620,7 @@ def test_governance_policyPacks_update_throws_internal_server_error() -> None:
 
 def test_governance_policyPacks_update_throws_service_unavailable_error() -> None:
     """Test update endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "governance.policy_packs.update.7"
+    test_id = "governance.policy_packs.update.8"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.governance.policy_packs.update(
@@ -580,9 +665,22 @@ def test_governance_policyPacks_delete_throws_bad_request_error() -> None:
     verify_request_count(test_id, "DELETE", "/governance/v2/policy-packs/policy_pack_id", None, 1)
 
 
+def test_governance_policyPacks_delete_throws_unauthorized_error() -> None:
+    """Test delete endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "governance.policy_packs.delete.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.governance.policy_packs.delete(
+            policy_pack_id="policy_pack_id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "DELETE", "/governance/v2/policy-packs/policy_pack_id", None, 1)
+
+
 def test_governance_policyPacks_delete_throws_forbidden_error() -> None:
     """Test delete endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "governance.policy_packs.delete.2"
+    test_id = "governance.policy_packs.delete.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.governance.policy_packs.delete(
@@ -595,7 +693,7 @@ def test_governance_policyPacks_delete_throws_forbidden_error() -> None:
 
 def test_governance_policyPacks_delete_throws_not_found_error() -> None:
     """Test delete endpoint error response (NotFoundError) with WireMock"""
-    test_id = "governance.policy_packs.delete.3"
+    test_id = "governance.policy_packs.delete.4"
     client = get_client(test_id)
     with pytest.raises(NotFoundError) as exc_info:
         client.governance.policy_packs.delete(
@@ -608,7 +706,7 @@ def test_governance_policyPacks_delete_throws_not_found_error() -> None:
 
 def test_governance_policyPacks_delete_throws_conflict_error() -> None:
     """Test delete endpoint error response (ConflictError) with WireMock"""
-    test_id = "governance.policy_packs.delete.4"
+    test_id = "governance.policy_packs.delete.5"
     client = get_client(test_id)
     with pytest.raises(ConflictError) as exc_info:
         client.governance.policy_packs.delete(
@@ -621,7 +719,7 @@ def test_governance_policyPacks_delete_throws_conflict_error() -> None:
 
 def test_governance_policyPacks_delete_throws_internal_server_error() -> None:
     """Test delete endpoint error response (InternalServerError) with WireMock"""
-    test_id = "governance.policy_packs.delete.5"
+    test_id = "governance.policy_packs.delete.6"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.governance.policy_packs.delete(
@@ -634,7 +732,7 @@ def test_governance_policyPacks_delete_throws_internal_server_error() -> None:
 
 def test_governance_policyPacks_delete_throws_service_unavailable_error() -> None:
     """Test delete endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "governance.policy_packs.delete.6"
+    test_id = "governance.policy_packs.delete.7"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.governance.policy_packs.delete(
