@@ -50,7 +50,7 @@ class ScansClient:
         Returns
         -------
         typing.Optional[typing.Dict[str, typing.Any]]
-            The scan result, which may contain scan failures.
+            The scan result as an AIBOM, which may contain scan failures, or with `application/json`, the model genealogy of each file in the scan.
 
         Examples
         --------
@@ -147,7 +147,7 @@ class AsyncScansClient:
         Returns
         -------
         typing.Optional[typing.Dict[str, typing.Any]]
-            The scan result, which may contain scan failures.
+            The scan result as an AIBOM, which may contain scan failures, or with `application/json`, the model genealogy of each file in the scan.
 
         Examples
         --------
