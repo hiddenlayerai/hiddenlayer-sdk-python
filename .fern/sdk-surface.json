@@ -2580,6 +2580,12 @@
         "name": "list",
         "parameters": [
           {
+            "name": "alias",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
             "name": "cursor",
             "in": "query",
             "required": false,
@@ -2601,7 +2607,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "type": "Limit"
+            "type": "integer"
           },
           {
             "name": "name",
@@ -2622,10 +2628,10 @@
             "type": "object"
           },
           {
-            "name": "q",
+            "name": "risk_level",
             "in": "query",
             "required": false,
-            "type": "string"
+            "type": "object"
           },
           {
             "name": "rule_set_id",
@@ -2665,12 +2671,6 @@
         "name": "create",
         "parameters": [
           {
-            "name": "assets",
-            "in": "body",
-            "required": false,
-            "type": "array<AssetId>"
-          },
-          {
             "name": "created_at",
             "in": "body",
             "required": true,
@@ -2687,6 +2687,12 @@
             "in": "body",
             "required": false,
             "type": "object"
+          },
+          {
+            "name": "is_default",
+            "in": "body",
+            "required": false,
+            "type": "boolean"
           },
           {
             "name": "is_editable",
@@ -2746,7 +2752,7 @@
             "name": "risk_level",
             "in": "body",
             "required": false,
-            "type": "union"
+            "type": "ProjectRiskLevel"
           },
           {
             "name": "rule_set_id",
@@ -2756,12 +2762,6 @@
           },
           {
             "name": "system_annotations",
-            "in": "body",
-            "required": false,
-            "type": "object"
-          },
-          {
-            "name": "tags",
             "in": "body",
             "required": false,
             "type": "object"
@@ -2807,12 +2807,6 @@
         "name": "update",
         "parameters": [
           {
-            "name": "assets",
-            "in": "body",
-            "required": false,
-            "type": "array<AssetId>"
-          },
-          {
             "name": "created_at",
             "in": "body",
             "required": true,
@@ -2829,6 +2823,12 @@
             "in": "body",
             "required": false,
             "type": "object"
+          },
+          {
+            "name": "is_default",
+            "in": "body",
+            "required": false,
+            "type": "boolean"
           },
           {
             "name": "is_editable",
@@ -2888,7 +2888,7 @@
             "name": "risk_level",
             "in": "body",
             "required": false,
-            "type": "union"
+            "type": "ProjectRiskLevel"
           },
           {
             "name": "rule_set_id",
@@ -2898,12 +2898,6 @@
           },
           {
             "name": "system_annotations",
-            "in": "body",
-            "required": false,
-            "type": "object"
-          },
-          {
-            "name": "tags",
             "in": "body",
             "required": false,
             "type": "object"
@@ -2943,7 +2937,7 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string(uuid)"
+            "type": "union"
           }
         ],
         "beta": false,
@@ -2991,12 +2985,6 @@
             "type": "integer"
           },
           {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          },
-          {
             "name": "sort",
             "in": "query",
             "required": false,
@@ -3028,46 +3016,16 @@
         "name": "create",
         "parameters": [
           {
-            "name": "created_at",
-            "in": "body",
-            "required": true,
-            "type": "string(date-time)"
-          },
-          {
-            "name": "created_by",
-            "in": "body",
-            "required": false,
-            "type": "string(uuid)"
-          },
-          {
             "name": "description",
             "in": "body",
-            "required": true,
+            "required": false,
             "type": "string"
           },
           {
-            "name": "is_editable",
-            "in": "body",
-            "required": true,
-            "type": "boolean"
-          },
-          {
-            "name": "is_established",
-            "in": "body",
-            "required": true,
-            "type": "boolean"
-          },
-          {
-            "name": "modified_at",
-            "in": "body",
-            "required": true,
-            "type": "string(date-time)"
-          },
-          {
-            "name": "modified_by",
+            "name": "establish_as_baseline",
             "in": "body",
             "required": false,
-            "type": "string(uuid)"
+            "type": "boolean"
           },
           {
             "name": "name",
@@ -3083,7 +3041,7 @@
           }
         ],
         "request_body": {
-          "type": "RuleSetDetails",
+          "type": "RuleSetRequest",
           "required": true
         },
         "beta": false,
@@ -3122,46 +3080,16 @@
         "name": "update",
         "parameters": [
           {
-            "name": "created_at",
-            "in": "body",
-            "required": true,
-            "type": "string(date-time)"
-          },
-          {
-            "name": "created_by",
-            "in": "body",
-            "required": false,
-            "type": "string(uuid)"
-          },
-          {
             "name": "description",
             "in": "body",
-            "required": true,
+            "required": false,
             "type": "string"
           },
           {
-            "name": "is_editable",
-            "in": "body",
-            "required": true,
-            "type": "boolean"
-          },
-          {
-            "name": "is_established",
-            "in": "body",
-            "required": true,
-            "type": "boolean"
-          },
-          {
-            "name": "modified_at",
-            "in": "body",
-            "required": true,
-            "type": "string(date-time)"
-          },
-          {
-            "name": "modified_by",
+            "name": "establish_as_baseline",
             "in": "body",
             "required": false,
-            "type": "string(uuid)"
+            "type": "boolean"
           },
           {
             "name": "name",
@@ -3189,7 +3117,7 @@
           }
         ],
         "request_body": {
-          "type": "RuleSetDetails",
+          "type": "RuleSetRequest",
           "required": true
         },
         "beta": false,
@@ -3238,7 +3166,7 @@
             "name": "overlay",
             "in": "query",
             "required": false,
-            "type": "string"
+            "type": "SettingsOverlay"
           }
         ],
         "beta": false,
@@ -3295,6 +3223,12 @@
         "name": "get",
         "parameters": [
           {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -3310,7 +3244,7 @@
             "name": "overlay",
             "in": "query",
             "required": false,
-            "type": "string"
+            "type": "SettingsOverlay"
           }
         ],
         "beta": false,
@@ -3335,10 +3269,10 @@
             "type": "object"
           },
           {
-            "name": "If-Match",
+            "name": "If-Unmodified-Since",
             "in": "header",
             "required": false,
-            "type": "string"
+            "type": "string(http-date)"
           },
           {
             "name": "id",
@@ -5058,7 +4992,7 @@
             "name": "severity",
             "in": "query",
             "required": false,
-            "type": "array<TriageSeverity>"
+            "type": "array<ThreatLevel>"
           },
           {
             "name": "sort",
@@ -5128,7 +5062,7 @@
             "name": "severity",
             "in": "body",
             "required": false,
-            "type": "TriageSeverity"
+            "type": "ThreatLevel"
           },
           {
             "name": "status",
@@ -8405,6 +8339,7 @@
         ]
       },
       {
+        "name": "RuntimeAction",
         "values": [
           "NONE",
           "DETECT",
@@ -8413,7 +8348,7 @@
         ],
         "members": {},
         "locations": [
-          "/components/schemas/InteractionEvaluationOutcome/properties/action"
+          "/components/schemas/RuntimeAction"
         ]
       },
       {
@@ -8702,17 +8637,16 @@
         ]
       },
       {
-        "name": "TriageSeverity",
+        "name": "ThreatLevel",
         "values": [
-          "CRITICAL",
-          "HIGH",
+          "LOW",
           "MEDIUM",
-          "LOW"
+          "HIGH",
+          "CRITICAL"
         ],
         "members": {},
         "locations": [
-          "/components/schemas/InteractionEvaluationDetection/properties/risk_level",
-          "/components/schemas/TriageSeverity"
+          "/components/schemas/ThreatLevel"
         ]
       },
       {
@@ -9166,17 +9100,6 @@
         ]
       },
       {
-        "values": [
-          "aidr-genai",
-          "model-scanner",
-          "red-teaming"
-        ],
-        "members": {},
-        "locations": [
-          "/components/parameters/PathQuerySettingsCategoryName/schema/properties/eq/anyOf/0"
-        ]
-      },
-      {
         "name": "HiddenLayerAnalysisEntityTypeEnum",
         "values": [
           "strict",
@@ -9349,6 +9272,17 @@
         ]
       },
       {
+        "name": "SettingsOverlay",
+        "values": [
+          "defaults",
+          "constraints"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/SettingsOverlay"
+        ]
+      },
+      {
         "values": [
           "created",
           "deprecated",
@@ -9441,15 +9375,6 @@
         "members": {},
         "locations": [
           "/components/schemas/DecisionQuestionPart/properties/type"
-        ]
-      },
-      {
-        "values": [
-          "defaults"
-        ],
-        "members": {},
-        "locations": [
-          "/components/parameters/PathSettingsOverlay/schema/anyOf/0"
         ]
       },
       {
@@ -9564,6 +9489,7 @@
         ]
       },
       {
+        "name": "ProjectRiskLevel",
         "values": [
           "low",
           "medium",
@@ -9571,7 +9497,7 @@
         ],
         "members": {},
         "locations": [
-          "/components/schemas/ProjectDetails/allOf/0/properties/risk_level/anyOf/0"
+          "/components/schemas/ProjectRiskLevel"
         ]
       },
       {
@@ -9734,6 +9660,7 @@
       "/components/parameters/IssueID",
       "/components/parameters/ModelID",
       "/components/parameters/ModelName",
+      "/components/parameters/PackSort",
       "/components/parameters/PolicyPackId",
       "/components/parameters/PolicyPackIsEnabledQuery",
       "/components/parameters/PolicyPackSearchQuery",
@@ -9751,6 +9678,11 @@
       "/components/responses/BadRequestResponseProblemDetailsV2",
       "/components/responses/ConflictResponseProblemDetailsV2",
       "/components/responses/ContentTooLarge",
+      "/components/responses/GovernanceBadRequest",
+      "/components/responses/GovernanceConflict",
+      "/components/responses/GovernanceInternalServerError",
+      "/components/responses/GovernanceNotFound",
+      "/components/responses/GovernanceReadOnlyForbidden",
       "/components/responses/InternalError",
       "/components/responses/InternalServerErrorResponseProblemDetailsV2",
       "/components/responses/InvalidWorkflowID",
@@ -10020,7 +9952,6 @@
       "/components/schemas/TriageReport",
       "/components/schemas/TriageReportTotals",
       "/components/schemas/TriageRuntimeSessionReference",
-      "/components/schemas/TriageSeverity",
       "/components/schemas/TriageSeverityCount",
       "/components/schemas/TriageSource",
       "/components/schemas/TriageSourceEvent",
@@ -10046,9 +9977,9 @@
       "DELETE /api/v2/users/{id}": "none",
       "DELETE /asset-inventory/v1/assets/{asset_id}/custom-tags/{tag_name}": "none",
       "DELETE /asset-inventory/v2/assets/{asset_id}/custom-tags/{tag_name}": "none",
-      "DELETE /compliance/v1/projects/{id}": "none",
-      "DELETE /compliance/v1/rule-sets/{id}": "none",
-      "DELETE /compliance/v1/rule-sets/{id}/settings/{settings_id}": "none",
+      "DELETE /compliance/v1/projects/{id}": "map<string, any>",
+      "DELETE /compliance/v1/rule-sets/{id}": "map<string, any>",
+      "DELETE /compliance/v1/rule-sets/{id}/settings/{settings_id}": "map<string, any>",
       "DELETE /evaluations/v1/prompt-sets/{prompt_set_id}": "none",
       "DELETE /evaluations/v1/red-team/configs/{config_id}": "none",
       "DELETE /evaluations/v1/red-team/objectives/{objective_id}": "none",
@@ -10114,7 +10045,7 @@
       "GET /audit/v3/activity-types": "ActivityTypeList",
       "GET /audit/v3/entries": "audit/entries:ListEntriesResponse",
       "GET /compliance/v1/projects": "compliance/projects:ListProjectsResponse",
-      "GET /compliance/v1/projects/{id}": "compliance/projects:GetProjectsResponse",
+      "GET /compliance/v1/projects/{id}": "GetProjectItem",
       "GET /compliance/v1/rule-sets": "compliance/ruleSets:ListRuleSetsResponse",
       "GET /compliance/v1/rule-sets/settings": "compliance/ruleSets/settings:ListSettingsResponse",
       "GET /compliance/v1/rule-sets/{id}": "GetRuleSetItem",
@@ -10200,8 +10131,8 @@
       "POST /api/v2/users": "users:CreateUsersResponse",
       "POST /asset-inventory/v2/jobs/custom-tags": "SyncJob",
       "POST /compliance/v1/projects": "ProjectId",
-      "POST /compliance/v1/rule-sets": "GetRuleSetItem",
-      "POST /compliance/v1/rule-sets/{id}/settings": "SettingsId",
+      "POST /compliance/v1/rule-sets": "RuleSetId",
+      "POST /compliance/v1/rule-sets/{id}/settings": "UpsertRuleSetSettingsResult",
       "POST /detection/v1/interactions": "EnrichedResponse",
       "POST /detection/v2/interaction-evaluations": "InteractionEvaluationResponse",
       "POST /detection/v2/request-evaluations": "ProviderPayload",
@@ -10240,8 +10171,8 @@
       "PUT /asset-inventory/v1/assets/{asset_id}/custom-tags/{tag_name}": "AiAssetInventoryV1TagValue",
       "PUT /asset-inventory/v2/assets/{asset_id}/custom-tags/{tag_name}": "TagValue",
       "PUT /compliance/v1/projects/{id}": "ProjectId",
-      "PUT /compliance/v1/rule-sets/{id}": "none",
-      "PUT /compliance/v1/rule-sets/{id}/settings/{settings_id}": "none",
+      "PUT /compliance/v1/rule-sets/{id}": "RuleSetId",
+      "PUT /compliance/v1/rule-sets/{id}/settings/{settings_id}": "UpsertRuleSetSettingsResult",
       "PUT /governance/v1/rule-sets/{rule_set_id}/rules/{rule_id}": "RuleSet",
       "PUT /governance/v2/policy-packs/{policy_pack_id}": "PolicyPack",
       "PUT /models/v4/{model_id}/policy-compliance": "none"
@@ -10621,16 +10552,6 @@
           "asset": "AssetGraphNode",
           "metadata": "optional<map<string, any>>",
           "relationship_type": "RelationshipTypeResponse"
-        },
-        "extends": [],
-        "extra_properties": false
-      },
-      "AssetId": {
-        "kind": "object",
-        "inline": false,
-        "properties": {
-          "asset_id": "string",
-          "type": "string"
         },
         "extends": [],
         "extra_properties": false
@@ -11378,25 +11299,24 @@
         "kind": "object",
         "inline": false,
         "properties": {
-          "assets": "optional<list<AssetId>>",
           "created_at": "optional<date_time>",
-          "created_by": "optional<nullable<string>>",
-          "escalation_details": "optional<ProjectDetailsEscalationDetails>",
+          "created_by": "optional<string>",
+          "escalation_details": "ProjectDetailsEscalationDetails",
+          "is_default": "boolean",
           "is_editable": "optional<boolean>",
           "modified_at": "optional<date_time>",
-          "modified_by": "optional<nullable<string>>",
+          "modified_by": "optional<string>",
           "monitor_mode": "boolean",
           "name": "optional<string>",
           "policy_id": "optional<string>",
           "policy_pack": "optional<ProjectPolicyPack>",
           "policy_pack_id": "optional<string>",
-          "risk_level": "optional<ProjectDetailsRiskLevel>",
+          "project_alias": "string",
+          "risk_level": "optional<ProjectRiskLevel>",
           "rule_set_id": "optional<string>",
-          "system_annotations": "optional<map<string, string>>",
-          "tags": "optional<map<string, string>>"
+          "system_annotations": "optional<map<string, string>>"
         },
         "extends": [
-          "ProjectAlias",
           "ProjectId"
         ],
         "extra_properties": false
@@ -11948,7 +11868,7 @@
         "kind": "object",
         "inline": false,
         "properties": {
-          "risk_level": "TriageSeverity",
+          "risk_level": "ThreatLevel",
           "rule_id": "optional<string>",
           "rule_name": "string"
         },
@@ -11959,23 +11879,13 @@
         "kind": "object",
         "inline": false,
         "properties": {
-          "action": "InteractionEvaluationOutcomeAction",
+          "action": "RuntimeAction",
           "detections": "list<InteractionEvaluationDetection>",
           "effective_interaction": "InteractionEvaluationOutcomeEffectiveInteraction",
           "threat_level": "HighestSeverity"
         },
         "extends": [],
         "extra_properties": false
-      },
-      "InteractionEvaluationOutcomeAction": {
-        "kind": "enum",
-        "inline": true,
-        "values": [
-          "BLOCK",
-          "DETECT",
-          "NONE",
-          "REDACT"
-        ]
       },
       "InteractionEvaluationOutcomeEffectiveInteraction": {
         "kind": "union",
@@ -12087,15 +11997,6 @@
         "properties": {
           "content": "string",
           "role": "optional<string>"
-        },
-        "extends": [],
-        "extra_properties": false
-      },
-      "IsDefaultProject": {
-        "kind": "object",
-        "inline": false,
-        "properties": {
-          "is_default": "boolean"
         },
         "extends": [],
         "extra_properties": false
@@ -12493,7 +12394,7 @@
         "properties": {
           "detection_rules": "optional<list<RulePackDetectionRule>>",
           "rule_packs": "optional<list<RulePack>>",
-          "settings": "list<SettingsDetailsWithSchema>"
+          "settings": "list<SettingsDetails>"
         },
         "extends": [
           "PolicyPackSummary"
@@ -12610,15 +12511,6 @@
         "extends": [],
         "extra_properties": false
       },
-      "ProjectAlias": {
-        "kind": "object",
-        "inline": false,
-        "properties": {
-          "project_alias": "optional<string>"
-        },
-        "extends": [],
-        "extra_properties": false
-      },
       "ProjectDetailsEscalationDetails": {
         "kind": "object",
         "inline": true,
@@ -12629,23 +12521,6 @@
         },
         "extends": [],
         "extra_properties": false
-      },
-      "ProjectDetailsRiskLevel": {
-        "kind": "union",
-        "inline": true,
-        "members": [
-          "ProjectDetailsRiskLevelZero",
-          "string"
-        ]
-      },
-      "ProjectDetailsRiskLevelZero": {
-        "kind": "enum",
-        "inline": true,
-        "values": [
-          "high",
-          "low",
-          "medium"
-        ]
       },
       "ProjectId": {
         "kind": "object",
@@ -12671,6 +12546,15 @@
         },
         "extends": [],
         "extra_properties": false
+      },
+      "ProjectRiskLevel": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "high",
+          "low",
+          "medium"
+        ]
       },
       "PromptSetReferenceStatus": {
         "kind": "enum",
@@ -14757,17 +14641,16 @@
         "inline": false,
         "properties": {
           "created_at": "optional<date_time>",
-          "created_by": "optional<nullable<string>>",
+          "created_by": "optional<string>",
           "description": "string",
           "is_editable": "optional<boolean>",
           "is_established": "optional<boolean>",
           "modified_at": "optional<date_time>",
-          "modified_by": "optional<nullable<string>>",
-          "name": "string"
+          "modified_by": "optional<string>",
+          "name": "string",
+          "tags": "map<string, string>"
         },
-        "extends": [
-          "Tags"
-        ],
+        "extends": [],
         "extra_properties": false
       },
       "RuleSetId": {
@@ -14795,7 +14678,7 @@
         "kind": "object",
         "inline": false,
         "properties": {
-          "settings": "optional<list<RuleSetSettingsIdCollectionSettingsItem>>"
+          "settings": "list<RuleSetSettingsIdCollectionSettingsItem>"
         },
         "extends": [],
         "extra_properties": false
@@ -14809,6 +14692,16 @@
           "SettingsId"
         ],
         "extra_properties": false
+      },
+      "RuntimeAction": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "BLOCK",
+          "DETECT",
+          "NONE",
+          "REDACT"
+        ]
       },
       "SamlIdentityProvider": {
         "kind": "object",
@@ -15980,15 +15873,6 @@
         ],
         "extra_properties": false
       },
-      "Tags": {
-        "kind": "object",
-        "inline": false,
-        "properties": {
-          "tags": "optional<map<string, string>>"
-        },
-        "extends": [],
-        "extra_properties": false
-      },
       "TargetModel": {
         "kind": "object",
         "inline": false,
@@ -16018,6 +15902,16 @@
         },
         "extends": [],
         "extra_properties": false
+      },
+      "ThreatLevel": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "CRITICAL",
+          "HIGH",
+          "LOW",
+          "MEDIUM"
+        ]
       },
       "ThreatModelingListResultsResponse": {
         "kind": "object",
@@ -16185,7 +16079,7 @@
           "duplicate_count": "integer",
           "id": "string",
           "notes": "list<TriageNote>",
-          "severity": "TriageSeverity",
+          "severity": "ThreatLevel",
           "source": "TriageSource",
           "source_event_id": "string",
           "source_reference": "TriageSourceReference",
@@ -16303,22 +16197,12 @@
         "extends": [],
         "extra_properties": false
       },
-      "TriageSeverity": {
-        "kind": "enum",
-        "inline": false,
-        "values": [
-          "CRITICAL",
-          "HIGH",
-          "LOW",
-          "MEDIUM"
-        ]
-      },
       "TriageSeverityCount": {
         "kind": "object",
         "inline": false,
         "properties": {
           "count": "integer",
-          "severity": "TriageSeverity"
+          "severity": "ThreatLevel"
         },
         "extends": [],
         "extra_properties": false
@@ -16391,6 +16275,16 @@
         "properties": {
           "content_kind": "optional<ContentKind>",
           "subtype": "optional<list<string>>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "UpsertRuleSetSettingsResult": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "rule_set_id": "string",
+          "settings_id": "string"
         },
         "extends": [],
         "extra_properties": false
@@ -16582,16 +16476,6 @@
           "offset": "Offset"
         },
         "extends": [],
-        "extra_properties": false
-      },
-      "compliance/projects:GetProjectsResponse": {
-        "kind": "object",
-        "inline": false,
-        "properties": {},
-        "extends": [
-          "GetProjectItem",
-          "IsDefaultProject"
-        ],
         "extra_properties": false
       },
       "compliance/projects:ListProjectsResponse": {

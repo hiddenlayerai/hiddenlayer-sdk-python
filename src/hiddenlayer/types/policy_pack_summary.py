@@ -48,17 +48,17 @@ class PolicyPackSummary(UniversalBaseModel):
 
     individual_rules: typing.List[PolicyPackRuleAssignment] = pydantic.Field()
     """
-    Rules added individually, in order.
+    Rules added individually, in order. For a custom pack that has no rule packs, this array has all the rules of the pack.
     """
 
     block: typing.Optional[BlockConfig] = pydantic.Field(default=None)
     """
-    Effective rules that block, from `individual_rules` and the selected rule packs
+    Effective rules that block, from `individual_rules` and the selected rule packs. Absent when no rule blocks.
     """
 
     detect: typing.Optional[DetectConfig] = pydantic.Field(default=None)
     """
-    Effective rules that detect without blocking, from `individual_rules` and the selected rule packs
+    Effective rules that detect without blocking, from `individual_rules` and the selected rule packs. Absent when no rule detects.
     """
 
     redact: typing.Optional[RedactConfig] = None

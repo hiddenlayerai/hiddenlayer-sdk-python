@@ -6,11 +6,9 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class PreconditionFailedErrorBody(UniversalBaseModel):
-    message: str = pydantic.Field()
-    """
-    A description of what action/request was denied.
-    """
+class ListProjectsRequestAlias(UniversalBaseModel):
+    eq: typing.Optional[str] = None
+    contains: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

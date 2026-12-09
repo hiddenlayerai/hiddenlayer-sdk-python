@@ -5,50 +5,61 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .asset_id import AssetId
 from .project_details_escalation_details import ProjectDetailsEscalationDetails
-from .project_details_risk_level import ProjectDetailsRiskLevel
 from .project_policy_pack import ProjectPolicyPack
+from .project_risk_level import ProjectRiskLevel
 
 
 class ProjectDetails(UniversalBaseModel):
-    tags: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
-    """
-    Deprecated - use system_annotations to read system-assigned project metadata.
-    """
-
     system_annotations: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
     """
     System-assigned project metadata.
     """
 
-    assets: typing.Optional[typing.List[AssetId]] = None
     created_at: typing.Optional[dt.datetime] = None
-    created_by: typing.Optional[str] = None
+    created_by: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The response omits this field when the service has no user ID for the creation.
+    """
+
     modified_at: typing.Optional[dt.datetime] = None
-    modified_by: typing.Optional[str] = None
+    modified_by: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The response omits this field when the service has no user ID for the last modification.
+    """
+
     name: typing.Optional[str] = None
     rule_set_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-    When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-    On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+    On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+    A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+    Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+    It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+    For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+    The projects that use the Default pack also get the ruleset and the policy.
+    A ruleset that the tenant cannot read returns 400.
+    The response omits this field when the project has no ruleset.
     """
 
     policy_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-    On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-    On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+    On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+    On update, an omitted value keeps the stored policy.
+    A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+    The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+    A policy that the tenant cannot read returns 400.
+    The response omits this field when the project has no policy.
     """
 
     policy_pack_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Selecting a policy pack applies its ruleset and policy.
-    On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-    On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-    Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-    Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+    The policy pack sets the ruleset and the policy of the project.
+    On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+    On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+    A policy pack that the tenant cannot read returns 422.
+    The response omits this field when the project has no policy pack.
     """
 
     policy_pack: typing.Optional[ProjectPolicyPack] = None
@@ -59,11 +70,22 @@ class ProjectDetails(UniversalBaseModel):
     On update, omission preserves the stored value; send false explicitly to disable monitor mode.
     """
 
+    is_default: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+    In a response, the value shows whether the project is the default project of the tenant.
+    """
+
     is_editable: typing.Optional[bool] = None
-    escalation_details: typing.Optional[ProjectDetailsEscalationDetails] = None
-    risk_level: typing.Optional[ProjectDetailsRiskLevel] = pydantic.Field(default=None)
+    escalation_details: typing.Optional[ProjectDetailsEscalationDetails] = pydantic.Field(default=None)
+    """
+    On update, an omitted object removes the stored values.
+    """
+
+    risk_level: typing.Optional[ProjectRiskLevel] = pydantic.Field(default=None)
     """
     Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+    On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
     """
 
     if IS_PYDANTIC_V2:

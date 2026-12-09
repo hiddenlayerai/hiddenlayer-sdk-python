@@ -9,7 +9,8 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class ProjectAlias(UniversalBaseModel):
     project_alias: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Alias to the project ID
+    Alias to the project ID. An empty value means that the project has no alias.
+    The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
     """
 
     if IS_PYDANTIC_V2:

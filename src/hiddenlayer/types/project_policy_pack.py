@@ -14,7 +14,11 @@ class ProjectPolicyPack(UniversalBaseModel):
 
     id: str
     name: str
-    description: typing.Optional[str] = None
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The response omits this field when the policy pack has no description.
+    """
+
     type: PolicyPackType = pydantic.Field()
     """
     PROFILE and APPLICATION packs are HiddenLayer-authored; APPLICATION packs are tuned to an application type; CUSTOM packs are tenant-authored

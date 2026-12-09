@@ -3,12 +3,13 @@
 import typing
 
 import pydantic
-from ....core.pydantic_utilities import IS_PYDANTIC_V2
-from ....types.get_project_item import GetProjectItem
-from ....types.is_default_project import IsDefaultProject
+from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class GetProjectsResponse(GetProjectItem, IsDefaultProject):
+class UpsertRuleSetSettingsResult(UniversalBaseModel):
+    rule_set_id: str
+    settings_id: str
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

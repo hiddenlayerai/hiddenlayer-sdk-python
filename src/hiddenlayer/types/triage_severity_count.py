@@ -4,11 +4,11 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .triage_severity import TriageSeverity
+from .threat_level import ThreatLevel
 
 
 class TriageSeverityCount(UniversalBaseModel):
-    severity: TriageSeverity
+    severity: ThreatLevel
     count: int
 
     if IS_PYDANTIC_V2:

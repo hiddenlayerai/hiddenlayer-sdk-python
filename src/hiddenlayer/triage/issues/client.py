@@ -6,13 +6,13 @@ from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.pagination import AsyncPager, SyncPager
 from ...core.request_options import RequestOptions
 from ...types.limit import Limit
+from ...types.threat_level import ThreatLevel
 from ...types.triage_issue import TriageIssue
 from ...types.triage_issue_detail import TriageIssueDetail
 from ...types.triage_issue_list import TriageIssueList
 from ...types.triage_issue_patch import TriageIssuePatch
 from ...types.triage_note import TriageNote
 from ...types.triage_note_text import TriageNoteText
-from ...types.triage_severity import TriageSeverity
 from ...types.triage_source_event import TriageSourceEvent
 from ...types.triage_source_event_list import TriageSourceEventList
 from ...types.triage_status import TriageStatus
@@ -41,7 +41,7 @@ class IssuesClient:
         self,
         *,
         q: typing.Optional[str] = None,
-        severity: typing.Optional[typing.Union[TriageSeverity, typing.Sequence[TriageSeverity]]] = None,
+        severity: typing.Optional[typing.Union[ThreatLevel, typing.Sequence[ThreatLevel]]] = None,
         status: typing.Optional[typing.Union[TriageStatus, typing.Sequence[TriageStatus]]] = None,
         sort: typing.Optional[str] = None,
         limit: typing.Optional[Limit] = None,
@@ -58,14 +58,14 @@ class IssuesClient:
         q : typing.Optional[str]
             Search issues by text (searches identifier, description, asset, detection category, and source event identifier)
 
-        severity : typing.Optional[typing.Union[TriageSeverity, typing.Sequence[TriageSeverity]]]
+        severity : typing.Optional[typing.Union[ThreatLevel, typing.Sequence[ThreatLevel]]]
             Filter issues by severity. Repeat the parameter (`severity=CRITICAL&severity=HIGH`) to match any of several.
 
         status : typing.Optional[typing.Union[TriageStatus, typing.Sequence[TriageStatus]]]
             Filter issues by status. Repeat the parameter (`status=NEW&status=INVESTIGATING`) to match any of several. The open queue is `status=NEW&status=INVESTIGATING&status=ESCALATED`.
 
         sort : typing.Optional[str]
-            Sort field, ascending (+) or the default descending (-). severity and status order by the ranks defined on their schemas, not alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request.
+            Sort field, ascending (+) or the default descending (-). `severity` sorts from most to least severe (`CRITICAL` first, `LOW` last), so an ascending `severity` sort returns the most severe issues first. `status` sorts by the ranks defined on `TriageStatus`. Neither sorts alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request.
 
         limit : typing.Optional[Limit]
             Limit the number of items returned
@@ -350,7 +350,7 @@ class AsyncIssuesClient:
         self,
         *,
         q: typing.Optional[str] = None,
-        severity: typing.Optional[typing.Union[TriageSeverity, typing.Sequence[TriageSeverity]]] = None,
+        severity: typing.Optional[typing.Union[ThreatLevel, typing.Sequence[ThreatLevel]]] = None,
         status: typing.Optional[typing.Union[TriageStatus, typing.Sequence[TriageStatus]]] = None,
         sort: typing.Optional[str] = None,
         limit: typing.Optional[Limit] = None,
@@ -367,14 +367,14 @@ class AsyncIssuesClient:
         q : typing.Optional[str]
             Search issues by text (searches identifier, description, asset, detection category, and source event identifier)
 
-        severity : typing.Optional[typing.Union[TriageSeverity, typing.Sequence[TriageSeverity]]]
+        severity : typing.Optional[typing.Union[ThreatLevel, typing.Sequence[ThreatLevel]]]
             Filter issues by severity. Repeat the parameter (`severity=CRITICAL&severity=HIGH`) to match any of several.
 
         status : typing.Optional[typing.Union[TriageStatus, typing.Sequence[TriageStatus]]]
             Filter issues by status. Repeat the parameter (`status=NEW&status=INVESTIGATING`) to match any of several. The open queue is `status=NEW&status=INVESTIGATING&status=ESCALATED`.
 
         sort : typing.Optional[str]
-            Sort field, ascending (+) or the default descending (-). severity and status order by the ranks defined on their schemas, not alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request.
+            Sort field, ascending (+) or the default descending (-). `severity` sorts from most to least severe (`CRITICAL` first, `LOW` last), so an ascending `severity` sort returns the most severe issues first. `status` sorts by the ranks defined on `TriageStatus`. Neither sorts alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request.
 
         limit : typing.Optional[Limit]
             Limit the number of items returned

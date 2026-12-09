@@ -4,16 +4,33 @@ import datetime as dt
 import typing
 
 import pydantic
-from ..core.pydantic_utilities import IS_PYDANTIC_V2
-from .tags import Tags
+from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class RuleSetDetails(Tags):
+class RuleSetDetails(UniversalBaseModel):
+    tags: typing.Dict[str, str]
     created_at: typing.Optional[dt.datetime] = None
-    created_by: typing.Optional[str] = None
-    modified_at: typing.Optional[dt.datetime] = None
-    modified_by: typing.Optional[str] = None
-    is_editable: typing.Optional[bool] = None
+    created_by: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The response omits this field when the service has no user ID for the creation.
+    """
+
+    modified_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    The latest modification time of the ruleset or of one of its settings categories.
+    """
+
+    modified_by: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The user of the latest modification of the ruleset or of one of its settings categories.
+    The response omits this field when the service has no user ID for that modification.
+    """
+
+    is_editable: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    The value is false for a built-in ruleset.
+    """
+
     is_established: typing.Optional[bool] = pydantic.Field(default=None)
     """
     In the context of a projected ruleset, i.e. specific to the baseline ruleset, until a user

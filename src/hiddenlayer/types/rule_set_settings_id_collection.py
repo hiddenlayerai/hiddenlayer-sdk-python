@@ -8,7 +8,10 @@ from .rule_set_settings_id_collection_settings_item import RuleSetSettingsIdColl
 
 
 class RuleSetSettingsIdCollection(UniversalBaseModel):
-    settings: typing.Optional[typing.List[RuleSetSettingsIdCollectionSettingsItem]] = None
+    settings: typing.List[RuleSetSettingsIdCollectionSettingsItem] = pydantic.Field()
+    """
+    The settings categories that the ruleset has stored settings for.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

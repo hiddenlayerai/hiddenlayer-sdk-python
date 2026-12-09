@@ -6,7 +6,8 @@ from ....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ....core.request_options import RequestOptions
 from ....types.list_settings_request_category import ListSettingsRequestCategory
 from ....types.settings_details_with_schema import SettingsDetailsWithSchema
-from ....types.settings_id import SettingsId
+from ....types.settings_overlay import SettingsOverlay
+from ....types.upsert_rule_set_settings_result import UpsertRuleSetSettingsResult
 from .raw_client import AsyncRawSettingsClient, RawSettingsClient
 from .types.list_settings_response import ListSettingsResponse
 
@@ -33,18 +34,19 @@ class SettingsClient:
         self,
         *,
         category: typing.Optional[ListSettingsRequestCategory] = None,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListSettingsResponse:
         """
+        Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
+
         Parameters
         ----------
         category : typing.Optional[ListSettingsRequestCategory]
-            filter by settings category name as a query parameter
+            Filter by settings category name, without regard to case. `contains` matches a part of the name.
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -74,8 +76,10 @@ class SettingsClient:
         settings_id: str,
         settings: typing.Dict[str, typing.Any],
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> SettingsId:
+    ) -> UpsertRuleSetSettingsResult:
         """
+        If the ruleset already has settings for the category, the operation replaces them.
+
         Parameters
         ----------
         id : str
@@ -91,7 +95,7 @@ class SettingsClient:
 
         Returns
         -------
-        SettingsId
+        UpsertRuleSetSettingsResult
             Response for successfully created ruleset settings
 
         Examples
@@ -118,10 +122,14 @@ class SettingsClient:
         id: str,
         settings_id: str,
         *,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
+        if_none_match: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SettingsDetailsWithSchema:
         """
+        If the ruleset has no settings for the category, the response contains the settings of the default project's ruleset.
+        For the default project's ruleset, the response then contains the HiddenLayer default settings.
+
         Parameters
         ----------
         id : str
@@ -130,9 +138,17 @@ class SettingsClient:
         settings_id : str
             A settings ID in the request URI
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
+
+        if_none_match : typing.Optional[str]
+            The "If-None-Match" header field makes the request method conditional
+            on a recipient cache or origin server either not having any current
+            representation of the target resource, when the field-value is "*",
+            or having a selected representation with an entity-tag that does not
+            match any of those listed in the field-value.
+
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.2
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -153,9 +169,12 @@ class SettingsClient:
         client.compliance.rule_sets.settings.get(
             id="00000000-0000-0000-0000-000000000000",
             settings_id="00000000-0000-0000-0000-000000000000",
+            if_none_match='W/"7da7a728-f910-11e6-942a-68f728c1ba70"',
         )
         """
-        _response = self._raw_client.get(id, settings_id, overlay=overlay, request_options=request_options)
+        _response = self._raw_client.get(
+            id, settings_id, overlay=overlay, if_none_match=if_none_match, request_options=request_options
+        )
         return _response.data
 
     def update(
@@ -164,10 +183,12 @@ class SettingsClient:
         settings_id: str,
         *,
         settings: typing.Dict[str, typing.Any],
-        if_match: typing.Optional[str] = None,
+        if_unmodified_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> None:
+    ) -> UpsertRuleSetSettingsResult:
         """
+        If the ruleset has no settings for the category, the operation creates them.
+
         Parameters
         ----------
         id : str
@@ -179,22 +200,22 @@ class SettingsClient:
         settings : typing.Dict[str, typing.Any]
             object as described by the schema property, if not provided, free form object
 
-        if_match : typing.Optional[str]
-            The "If-Match" header field makes the request method conditional on
-            the recipient origin server either having at least one current
-            representation of the target resource, when the field-value is "*",
-            or having a current representation of the target resource that has an
-            entity-tag matching a member of the list of entity-tags provided in
-            the field-value.
+        if_unmodified_since : typing.Optional[str]
+            The "If-Unmodified-Since" header field makes the request method
+            conditional on the selected representation's last modification date
+            being earlier than or equal to the date provided in the field-value.
+            This field accomplishes the same purpose as If-Match for cases where
+            the user agent does not have an entity-tag for the representation.
 
-            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        None
+        UpsertRuleSetSettingsResult
+            Response for successfully updated ruleset settings
 
         Examples
         --------
@@ -207,17 +228,21 @@ class SettingsClient:
         client.compliance.rule_sets.settings.update(
             id="00000000-0000-0000-0000-000000000000",
             settings_id="00000000-0000-0000-0000-000000000000",
-            if_match='"7da7a728-f910-11e6-942a-68f728c1ba70"',
+            if_unmodified_since="Sat, 29 Oct 1994 19:43:31 GMT",
             settings={"key": "value"},
         )
         """
         _response = self._raw_client.update(
-            id, settings_id, settings=settings, if_match=if_match, request_options=request_options
+            id, settings_id, settings=settings, if_unmodified_since=if_unmodified_since, request_options=request_options
         )
         return _response.data
 
-    def delete(self, id: str, settings_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+    def delete(
+        self, id: str, settings_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.Dict[str, typing.Any]:
         """
+        Settings that do not exist return 200.
+
         Parameters
         ----------
         id : str
@@ -231,7 +256,8 @@ class SettingsClient:
 
         Returns
         -------
-        None
+        typing.Dict[str, typing.Any]
+            The resource is deleted, or it did not exist.
 
         Examples
         --------
@@ -269,18 +295,19 @@ class AsyncSettingsClient:
         self,
         *,
         category: typing.Optional[ListSettingsRequestCategory] = None,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListSettingsResponse:
         """
+        Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
+
         Parameters
         ----------
         category : typing.Optional[ListSettingsRequestCategory]
-            filter by settings category name as a query parameter
+            Filter by settings category name, without regard to case. `contains` matches a part of the name.
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -318,8 +345,10 @@ class AsyncSettingsClient:
         settings_id: str,
         settings: typing.Dict[str, typing.Any],
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> SettingsId:
+    ) -> UpsertRuleSetSettingsResult:
         """
+        If the ruleset already has settings for the category, the operation replaces them.
+
         Parameters
         ----------
         id : str
@@ -335,7 +364,7 @@ class AsyncSettingsClient:
 
         Returns
         -------
-        SettingsId
+        UpsertRuleSetSettingsResult
             Response for successfully created ruleset settings
 
         Examples
@@ -370,10 +399,14 @@ class AsyncSettingsClient:
         id: str,
         settings_id: str,
         *,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
+        if_none_match: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SettingsDetailsWithSchema:
         """
+        If the ruleset has no settings for the category, the response contains the settings of the default project's ruleset.
+        For the default project's ruleset, the response then contains the HiddenLayer default settings.
+
         Parameters
         ----------
         id : str
@@ -382,9 +415,17 @@ class AsyncSettingsClient:
         settings_id : str
             A settings ID in the request URI
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
+
+        if_none_match : typing.Optional[str]
+            The "If-None-Match" header field makes the request method conditional
+            on a recipient cache or origin server either not having any current
+            representation of the target resource, when the field-value is "*",
+            or having a selected representation with an entity-tag that does not
+            match any of those listed in the field-value.
+
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.2
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -410,12 +451,15 @@ class AsyncSettingsClient:
             await client.compliance.rule_sets.settings.get(
                 id="00000000-0000-0000-0000-000000000000",
                 settings_id="00000000-0000-0000-0000-000000000000",
+                if_none_match='W/"7da7a728-f910-11e6-942a-68f728c1ba70"',
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.get(id, settings_id, overlay=overlay, request_options=request_options)
+        _response = await self._raw_client.get(
+            id, settings_id, overlay=overlay, if_none_match=if_none_match, request_options=request_options
+        )
         return _response.data
 
     async def update(
@@ -424,10 +468,12 @@ class AsyncSettingsClient:
         settings_id: str,
         *,
         settings: typing.Dict[str, typing.Any],
-        if_match: typing.Optional[str] = None,
+        if_unmodified_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> None:
+    ) -> UpsertRuleSetSettingsResult:
         """
+        If the ruleset has no settings for the category, the operation creates them.
+
         Parameters
         ----------
         id : str
@@ -439,22 +485,22 @@ class AsyncSettingsClient:
         settings : typing.Dict[str, typing.Any]
             object as described by the schema property, if not provided, free form object
 
-        if_match : typing.Optional[str]
-            The "If-Match" header field makes the request method conditional on
-            the recipient origin server either having at least one current
-            representation of the target resource, when the field-value is "*",
-            or having a current representation of the target resource that has an
-            entity-tag matching a member of the list of entity-tags provided in
-            the field-value.
+        if_unmodified_since : typing.Optional[str]
+            The "If-Unmodified-Since" header field makes the request method
+            conditional on the selected representation's last modification date
+            being earlier than or equal to the date provided in the field-value.
+            This field accomplishes the same purpose as If-Match for cases where
+            the user agent does not have an entity-tag for the representation.
 
-            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        None
+        UpsertRuleSetSettingsResult
+            Response for successfully updated ruleset settings
 
         Examples
         --------
@@ -472,7 +518,7 @@ class AsyncSettingsClient:
             await client.compliance.rule_sets.settings.update(
                 id="00000000-0000-0000-0000-000000000000",
                 settings_id="00000000-0000-0000-0000-000000000000",
-                if_match='"7da7a728-f910-11e6-942a-68f728c1ba70"',
+                if_unmodified_since="Sat, 29 Oct 1994 19:43:31 GMT",
                 settings={"key": "value"},
             )
 
@@ -480,14 +526,16 @@ class AsyncSettingsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.update(
-            id, settings_id, settings=settings, if_match=if_match, request_options=request_options
+            id, settings_id, settings=settings, if_unmodified_since=if_unmodified_since, request_options=request_options
         )
         return _response.data
 
     async def delete(
         self, id: str, settings_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> None:
+    ) -> typing.Dict[str, typing.Any]:
         """
+        Settings that do not exist return 200.
+
         Parameters
         ----------
         id : str
@@ -501,7 +549,8 @@ class AsyncSettingsClient:
 
         Returns
         -------
-        None
+        typing.Dict[str, typing.Any]
+            The resource is deleted, or it did not exist.
 
         Examples
         --------

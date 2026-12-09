@@ -13,6 +13,7 @@ from hiddenlayer import (
     ForbiddenError,
     InteractionEvaluationRequestMetadata,
     InternalServerError,
+    ServiceUnavailableError,
     ToolBase,
     UnauthorizedError,
     UnprocessableEntityError,
@@ -813,6 +814,49 @@ def test_runtime_evaluate_interaction_throws_internal_server_error() -> None:
             ),
         )
     assert exc_info.value.status_code == 500
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/detection/v2/interaction-evaluations", None, 1)
+
+
+def test_runtime_evaluate_interaction_throws_service_unavailable_error() -> None:
+    """Test evaluate_interaction endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "runtime.evaluate_interaction.18"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.runtime.evaluate_interaction(
+            metadata=InteractionEvaluationRequestMetadata(
+                model="model",
+                requester_id="requester_id",
+                provider="provider",
+            ),
+            interaction=CanonicalInteraction(
+                messages=[
+                    CanonicalInteractionMessage(
+                        role="role",
+                        content=[
+                            ContentPart_Text(
+                                text="text",
+                            ),
+                            ContentPart_Text(
+                                text="text",
+                            ),
+                        ],
+                    ),
+                    CanonicalInteractionMessage(
+                        role="role",
+                        content=[
+                            ContentPart_Text(
+                                text="text",
+                            ),
+                            ContentPart_Text(
+                                text="text",
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/detection/v2/interaction-evaluations", None, 1)
 

@@ -13,6 +13,7 @@ from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
+from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.interaction_evaluation_request_metadata import InteractionEvaluationRequestMetadata
@@ -61,6 +62,10 @@ class RawRuntimeClient:
         with per-message signals and findings attached. Also returns the policy
         outcome, which carries the enforcement action, threat level, any detections,
         and the effective payload the caller should forward (`outcome.effective_interaction`).
+        For a `BLOCK` action, the effective payload is not changed. The caller must stop the interaction.
+
+        When `HL-Project-Id` is absent, or does not identify a project of the tenant, the evaluation
+        uses the default project of the tenant.
 
         Use this endpoint when you need full evaluation results. For inline pass-through
         (provider request/response payloads returned in the same provider format), use
@@ -166,6 +171,17 @@ class RawRuntimeClient:
                 )
             if _response.status_code == 500:
                 raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -384,6 +400,10 @@ class AsyncRawRuntimeClient:
         with per-message signals and findings attached. Also returns the policy
         outcome, which carries the enforcement action, threat level, any detections,
         and the effective payload the caller should forward (`outcome.effective_interaction`).
+        For a `BLOCK` action, the effective payload is not changed. The caller must stop the interaction.
+
+        When `HL-Project-Id` is absent, or does not identify a project of the tenant, the evaluation
+        uses the default project of the tenant.
 
         Use this endpoint when you need full evaluation results. For inline pass-through
         (provider request/response payloads returned in the same provider format), use
@@ -489,6 +509,17 @@ class AsyncRawRuntimeClient:
                 )
             if _response.status_code == 500:
                 raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

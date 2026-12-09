@@ -13,14 +13,15 @@ from ....core.request_options import RequestOptions
 from ....core.serialization import convert_and_respect_annotation_metadata
 from ....errors.bad_request_error import BadRequestError
 from ....errors.conflict_error import ConflictError
+from ....errors.forbidden_error import ForbiddenError
 from ....errors.internal_server_error import InternalServerError
 from ....errors.not_found_error import NotFoundError
-from ....errors.precondition_failed_error import PreconditionFailedError
 from ....errors.service_unavailable_error import ServiceUnavailableError
 from ....errors.unprocessable_entity_error import UnprocessableEntityError
 from ....types.list_settings_request_category import ListSettingsRequestCategory
 from ....types.settings_details_with_schema import SettingsDetailsWithSchema
-from ....types.settings_id import SettingsId
+from ....types.settings_overlay import SettingsOverlay
+from ....types.upsert_rule_set_settings_result import UpsertRuleSetSettingsResult
 from .types.list_settings_response import ListSettingsResponse
 from pydantic import ValidationError
 
@@ -36,18 +37,19 @@ class RawSettingsClient:
         self,
         *,
         category: typing.Optional[ListSettingsRequestCategory] = None,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListSettingsResponse]:
         """
+        Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
+
         Parameters
         ----------
         category : typing.Optional[ListSettingsRequestCategory]
-            filter by settings category name as a query parameter
+            Filter by settings category name, without regard to case. `contains` matches a part of the name.
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -80,6 +82,28 @@ class RawSettingsClient:
                 return HttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -127,8 +151,10 @@ class RawSettingsClient:
         settings_id: str,
         settings: typing.Dict[str, typing.Any],
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[SettingsId]:
+    ) -> HttpResponse[UpsertRuleSetSettingsResult]:
         """
+        If the ruleset already has settings for the category, the operation replaces them.
+
         Parameters
         ----------
         id : str
@@ -144,7 +170,7 @@ class RawSettingsClient:
 
         Returns
         -------
-        HttpResponse[SettingsId]
+        HttpResponse[UpsertRuleSetSettingsResult]
             Response for successfully created ruleset settings
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -163,15 +189,37 @@ class RawSettingsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    SettingsId,
+                    UpsertRuleSetSettingsResult,
                     parse_obj_as(
-                        type_=SettingsId,  # type: ignore
+                        type_=UpsertRuleSetSettingsResult,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -228,10 +276,14 @@ class RawSettingsClient:
         id: str,
         settings_id: str,
         *,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
+        if_none_match: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SettingsDetailsWithSchema]:
         """
+        If the ruleset has no settings for the category, the response contains the settings of the default project's ruleset.
+        For the default project's ruleset, the response then contains the HiddenLayer default settings.
+
         Parameters
         ----------
         id : str
@@ -240,9 +292,17 @@ class RawSettingsClient:
         settings_id : str
             A settings ID in the request URI
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
+
+        if_none_match : typing.Optional[str]
+            The "If-None-Match" header field makes the request method conditional
+            on a recipient cache or origin server either not having any current
+            representation of the target resource, when the field-value is "*",
+            or having a selected representation with an entity-tag that does not
+            match any of those listed in the field-value.
+
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.2
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -258,6 +318,9 @@ class RawSettingsClient:
             params={
                 "overlay": overlay,
             },
+            headers={
+                "If-None-Match": str(if_none_match) if if_none_match is not None else None,
+            },
             request_options=request_options,
         )
         try:
@@ -272,6 +335,17 @@ class RawSettingsClient:
                 return HttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -329,10 +403,12 @@ class RawSettingsClient:
         settings_id: str,
         *,
         settings: typing.Dict[str, typing.Any],
-        if_match: typing.Optional[str] = None,
+        if_unmodified_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[None]:
+    ) -> HttpResponse[UpsertRuleSetSettingsResult]:
         """
+        If the ruleset has no settings for the category, the operation creates them.
+
         Parameters
         ----------
         id : str
@@ -344,22 +420,22 @@ class RawSettingsClient:
         settings : typing.Dict[str, typing.Any]
             object as described by the schema property, if not provided, free form object
 
-        if_match : typing.Optional[str]
-            The "If-Match" header field makes the request method conditional on
-            the recipient origin server either having at least one current
-            representation of the target resource, when the field-value is "*",
-            or having a current representation of the target resource that has an
-            entity-tag matching a member of the list of entity-tags provided in
-            the field-value.
+        if_unmodified_since : typing.Optional[str]
+            The "If-Unmodified-Since" header field makes the request method
+            conditional on the selected representation's last modification date
+            being earlier than or equal to the date provided in the field-value.
+            This field accomplishes the same purpose as If-Match for cases where
+            the user agent does not have an entity-tag for the representation.
 
-            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[None]
+        HttpResponse[UpsertRuleSetSettingsResult]
+            Response for successfully updated ruleset settings
         """
         _response = self._client_wrapper.httpx_client.request(
             f"compliance/v1/rule-sets/{quote_path_param(id)}/settings/{quote_path_param(settings_id)}",
@@ -369,16 +445,34 @@ class RawSettingsClient:
             },
             headers={
                 "content-type": "application/json; charset=utf-8",
-                "If-Match": str(if_match) if if_match is not None else None,
+                "If-Unmodified-Since": str(if_unmodified_since) if if_unmodified_since is not None else None,
             },
             request_options=request_options,
             omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
-                return HttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    UpsertRuleSetSettingsResult,
+                    parse_obj_as(
+                        type_=UpsertRuleSetSettingsResult,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -399,8 +493,8 @@ class RawSettingsClient:
                         ),
                     ),
                 )
-            if _response.status_code == 412:
-                raise PreconditionFailedError(
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -454,8 +548,10 @@ class RawSettingsClient:
 
     def delete(
         self, id: str, settings_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[None]:
+    ) -> HttpResponse[typing.Dict[str, typing.Any]]:
         """
+        Settings that do not exist return 200.
+
         Parameters
         ----------
         id : str
@@ -469,7 +565,8 @@ class RawSettingsClient:
 
         Returns
         -------
-        HttpResponse[None]
+        HttpResponse[typing.Dict[str, typing.Any]]
+            The resource is deleted, or it did not exist.
         """
         _response = self._client_wrapper.httpx_client.request(
             f"compliance/v1/rule-sets/{quote_path_param(id)}/settings/{quote_path_param(settings_id)}",
@@ -478,9 +575,27 @@ class RawSettingsClient:
         )
         try:
             if 200 <= _response.status_code < 300:
-                return HttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Dict[str, typing.Any],
+                    parse_obj_as(
+                        type_=typing.Dict[str, typing.Any],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -552,18 +667,19 @@ class AsyncRawSettingsClient:
         self,
         *,
         category: typing.Optional[ListSettingsRequestCategory] = None,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListSettingsResponse]:
         """
+        Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
+
         Parameters
         ----------
         category : typing.Optional[ListSettingsRequestCategory]
-            filter by settings category name as a query parameter
+            Filter by settings category name, without regard to case. `contains` matches a part of the name.
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -596,6 +712,28 @@ class AsyncRawSettingsClient:
                 return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -643,8 +781,10 @@ class AsyncRawSettingsClient:
         settings_id: str,
         settings: typing.Dict[str, typing.Any],
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[SettingsId]:
+    ) -> AsyncHttpResponse[UpsertRuleSetSettingsResult]:
         """
+        If the ruleset already has settings for the category, the operation replaces them.
+
         Parameters
         ----------
         id : str
@@ -660,7 +800,7 @@ class AsyncRawSettingsClient:
 
         Returns
         -------
-        AsyncHttpResponse[SettingsId]
+        AsyncHttpResponse[UpsertRuleSetSettingsResult]
             Response for successfully created ruleset settings
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -679,15 +819,37 @@ class AsyncRawSettingsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    SettingsId,
+                    UpsertRuleSetSettingsResult,
                     parse_obj_as(
-                        type_=SettingsId,  # type: ignore
+                        type_=UpsertRuleSetSettingsResult,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -744,10 +906,14 @@ class AsyncRawSettingsClient:
         id: str,
         settings_id: str,
         *,
-        overlay: typing.Optional[str] = None,
+        overlay: typing.Optional[SettingsOverlay] = None,
+        if_none_match: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SettingsDetailsWithSchema]:
         """
+        If the ruleset has no settings for the category, the response contains the settings of the default project's ruleset.
+        For the default project's ruleset, the response then contains the HiddenLayer default settings.
+
         Parameters
         ----------
         id : str
@@ -756,9 +922,17 @@ class AsyncRawSettingsClient:
         settings_id : str
             A settings ID in the request URI
 
-        overlay : typing.Optional[str]
-            specify that settings response is enriched with a JSON schema that details the
-            constraints that apply for the entire object in the settings property
+        overlay : typing.Optional[SettingsOverlay]
+            Add `json_schema` to the settings in the response.
+
+        if_none_match : typing.Optional[str]
+            The "If-None-Match" header field makes the request method conditional
+            on a recipient cache or origin server either not having any current
+            representation of the target resource, when the field-value is "*",
+            or having a selected representation with an entity-tag that does not
+            match any of those listed in the field-value.
+
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.2
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -774,6 +948,9 @@ class AsyncRawSettingsClient:
             params={
                 "overlay": overlay,
             },
+            headers={
+                "If-None-Match": str(if_none_match) if if_none_match is not None else None,
+            },
             request_options=request_options,
         )
         try:
@@ -788,6 +965,17 @@ class AsyncRawSettingsClient:
                 return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -845,10 +1033,12 @@ class AsyncRawSettingsClient:
         settings_id: str,
         *,
         settings: typing.Dict[str, typing.Any],
-        if_match: typing.Optional[str] = None,
+        if_unmodified_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[None]:
+    ) -> AsyncHttpResponse[UpsertRuleSetSettingsResult]:
         """
+        If the ruleset has no settings for the category, the operation creates them.
+
         Parameters
         ----------
         id : str
@@ -860,22 +1050,22 @@ class AsyncRawSettingsClient:
         settings : typing.Dict[str, typing.Any]
             object as described by the schema property, if not provided, free form object
 
-        if_match : typing.Optional[str]
-            The "If-Match" header field makes the request method conditional on
-            the recipient origin server either having at least one current
-            representation of the target resource, when the field-value is "*",
-            or having a current representation of the target resource that has an
-            entity-tag matching a member of the list of entity-tags provided in
-            the field-value.
+        if_unmodified_since : typing.Optional[str]
+            The "If-Unmodified-Since" header field makes the request method
+            conditional on the selected representation's last modification date
+            being earlier than or equal to the date provided in the field-value.
+            This field accomplishes the same purpose as If-Match for cases where
+            the user agent does not have an entity-tag for the representation.
 
-            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
+            https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[None]
+        AsyncHttpResponse[UpsertRuleSetSettingsResult]
+            Response for successfully updated ruleset settings
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"compliance/v1/rule-sets/{quote_path_param(id)}/settings/{quote_path_param(settings_id)}",
@@ -885,16 +1075,34 @@ class AsyncRawSettingsClient:
             },
             headers={
                 "content-type": "application/json; charset=utf-8",
-                "If-Match": str(if_match) if if_match is not None else None,
+                "If-Unmodified-Since": str(if_unmodified_since) if if_unmodified_since is not None else None,
             },
             request_options=request_options,
             omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
-                return AsyncHttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    UpsertRuleSetSettingsResult,
+                    parse_obj_as(
+                        type_=UpsertRuleSetSettingsResult,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -915,8 +1123,8 @@ class AsyncRawSettingsClient:
                         ),
                     ),
                 )
-            if _response.status_code == 412:
-                raise PreconditionFailedError(
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -970,8 +1178,10 @@ class AsyncRawSettingsClient:
 
     async def delete(
         self, id: str, settings_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[None]:
+    ) -> AsyncHttpResponse[typing.Dict[str, typing.Any]]:
         """
+        Settings that do not exist return 200.
+
         Parameters
         ----------
         id : str
@@ -985,7 +1195,8 @@ class AsyncRawSettingsClient:
 
         Returns
         -------
-        AsyncHttpResponse[None]
+        AsyncHttpResponse[typing.Dict[str, typing.Any]]
+            The resource is deleted, or it did not exist.
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"compliance/v1/rule-sets/{quote_path_param(id)}/settings/{quote_path_param(settings_id)}",
@@ -994,9 +1205,27 @@ class AsyncRawSettingsClient:
         )
         try:
             if 200 <= _response.status_code < 300:
-                return AsyncHttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Dict[str, typing.Any],
+                    parse_obj_as(
+                        type_=typing.Dict[str, typing.Any],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

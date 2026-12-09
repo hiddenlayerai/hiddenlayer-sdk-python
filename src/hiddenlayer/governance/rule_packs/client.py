@@ -39,10 +39,12 @@ class RulePacksClient:
         """
         [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
+        Returns the latest version of each rule pack.
+
         Parameters
         ----------
         type : typing.Optional[ListRulePacksRequestType]
-            Filter rule packs by type
+            Filter rule packs by type. A rule pack that has no type does not match. For `in`, repeat the key or comma-separate the values.
 
         limit : typing.Optional[Limit]
             Limit the number of items returned
@@ -51,7 +53,7 @@ class RulePacksClient:
             Cursor for pagination, used to navigate through pages of results
 
         sort : typing.Optional[str]
-            Sort by name, ascending (+) or descending (-)
+            Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -108,10 +110,12 @@ class AsyncRulePacksClient:
         """
         [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
+        Returns the latest version of each rule pack.
+
         Parameters
         ----------
         type : typing.Optional[ListRulePacksRequestType]
-            Filter rule packs by type
+            Filter rule packs by type. A rule pack that has no type does not match. For `in`, repeat the key or comma-separate the values.
 
         limit : typing.Optional[Limit]
             Limit the number of items returned
@@ -120,7 +124,7 @@ class AsyncRulePacksClient:
             Cursor for pagination, used to navigate through pages of results
 
         sort : typing.Optional[str]
-            Sort by name, ascending (+) or descending (-)
+            Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

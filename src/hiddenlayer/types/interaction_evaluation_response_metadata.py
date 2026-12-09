@@ -16,7 +16,7 @@ class InteractionEvaluationResponseMetadata(UniversalBaseModel):
     evaluation_id: str = pydantic.Field()
     """
     Server-generated unique identifier for this evaluation. Persisted on the
-    stored interaction record and referenced in structured logs for correlation.
+    stored interaction record.
     """
 
     evaluated_at: dt.datetime = pydantic.Field()
@@ -31,12 +31,12 @@ class InteractionEvaluationResponseMetadata(UniversalBaseModel):
 
     model: str = pydantic.Field()
     """
-    The model identifier from the request.
+    The model identifier from the request. The value is empty when the model is not known.
     """
 
     requester_id: str = pydantic.Field()
     """
-    The requester identifier from the request.
+    The requester identifier from the request. The value is empty when the request has no requester.
     """
 
     project: InteractionEvaluationProjectContext

@@ -6,19 +6,18 @@ import typing
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.pagination import AsyncPager, SyncPager
 from ...core.request_options import RequestOptions
-from ...types.asset_id import AssetId
 from ...types.get_project_item import GetProjectItem
-from ...types.limit import Limit
+from ...types.list_projects_request_alias import ListProjectsRequestAlias
 from ...types.list_projects_request_name import ListProjectsRequestName
 from ...types.list_projects_request_policy_id import ListProjectsRequestPolicyId
 from ...types.list_projects_request_policy_pack_id import ListProjectsRequestPolicyPackId
+from ...types.list_projects_request_risk_level import ListProjectsRequestRiskLevel
 from ...types.list_projects_request_rule_set_id import ListProjectsRequestRuleSetId
 from ...types.project_details_escalation_details import ProjectDetailsEscalationDetails
-from ...types.project_details_risk_level import ProjectDetailsRiskLevel
 from ...types.project_id import ProjectId
 from ...types.project_policy_pack import ProjectPolicyPack
+from ...types.project_risk_level import ProjectRiskLevel
 from .raw_client import AsyncRawProjectsClient, RawProjectsClient
-from .types.get_projects_response import GetProjectsResponse
 from .types.list_projects_response import ListProjectsResponse
 
 # this is used as the default value for optional parameters
@@ -44,49 +43,64 @@ class ProjectsClient:
         self,
         *,
         name: typing.Optional[ListProjectsRequestName] = None,
-        q: typing.Optional[str] = None,
+        alias: typing.Optional[ListProjectsRequestAlias] = None,
+        risk_level: typing.Optional[ListProjectsRequestRiskLevel] = None,
         default: typing.Optional[str] = None,
         rule_set_id: typing.Optional[ListProjectsRequestRuleSetId] = None,
         policy_id: typing.Optional[ListProjectsRequestPolicyId] = None,
         policy_pack_id: typing.Optional[ListProjectsRequestPolicyPackId] = None,
-        limit: typing.Optional[Limit] = None,
+        limit: typing.Optional[int] = None,
         cursor: typing.Optional[str] = None,
         sort: typing.Optional[str] = None,
         detection_count_start_at: typing.Optional[dt.datetime] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[GetProjectItem, ListProjectsResponse]:
         """
+        To get more than one page, set `sort`. Then send only the `cursor` value from the response to get the next page.
+
         Parameters
         ----------
         name : typing.Optional[ListProjectsRequestName]
-            filter by the name
+            Filter by project name, without regard to case. `contains` matches a part of the name.
 
-        q : typing.Optional[str]
-            Default search parameter for general searching
+        alias : typing.Optional[ListProjectsRequestAlias]
+            Filter by project alias, without regard to case. `contains` matches a part of the alias.
+
+        risk_level : typing.Optional[ListProjectsRequestRiskLevel]
+            Deprecated. Filter by risk level. For `in`, separate the values with commas in one parameter.
 
         default : typing.Optional[str]
-            Return only the default project for the querying tenant
+            Return only the default project of the tenant. The service uses the presence of this parameter and ignores its value.
 
         rule_set_id : typing.Optional[ListProjectsRequestRuleSetId]
-            filter by rule set ID
+            Filter by ruleset ID. For `in`, separate the values with commas in one parameter.
 
         policy_id : typing.Optional[ListProjectsRequestPolicyId]
-            filter by policy ID
+            Filter by policy ID. For `in`, separate the values with commas in one parameter.
 
         policy_pack_id : typing.Optional[ListProjectsRequestPolicyPackId]
-            filter by policy pack ID
+            Filter by policy pack ID. For `in`, separate the values with commas in one parameter.
 
-        limit : typing.Optional[Limit]
-            Limit the number of items returned
+        limit : typing.Optional[int]
+            The maximum number of projects in the page. A value of 0 or less gives the default value.
 
         cursor : typing.Optional[str]
-            Cursor for pagination, used to navigate through pages of results
+            A `first`, `prev`, or `next` value from a previous response.
+            The cursor keeps the filters, `sort`, and `limit` of the first request.
+            In a request that has a cursor, the service ignores all other query parameters, except `default`.
 
         sort : typing.Optional[str]
-            allow sorting by name, modified_at or detection_count, ascending (+) or the default descending (-). detection_count is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM or LOW between the response's `detection_count_start_at` and `detection_count_end_at`, 0 when it has none; ties sort by name, then project ID. Every page of one listing keeps the first page's window; a detection that arrives late but is dated inside it can still move a project between pages.
+            Sort by `name`, `modified_at`, or `detection_count`. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+            Without this parameter, the service sorts by name in ascending order.
+            `detection_count` is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM, or LOW between
+            `detection_count_start_at` and `detection_count_end_at` in the response. A project with no events has a count of 0.
+            Ties sort by name, then by project ID. Each page of one listing uses the window of the first page.
+            A detection that arrives late, but has a time inside the window, can move a project to a different page.
 
         detection_count_start_at : typing.Optional[dt.datetime]
-            Start of the detection_count window; used only when sorting by detection_count. Must not be in the future or more than 8 days ago; fractional seconds are dropped. Defaults to midnight UTC 6 days ago.
+            The start of the `detection_count` window. The service uses this parameter only when it sorts by `detection_count`.
+            The value must not be in the future or more than 8 days ago. The service removes fractional seconds.
+            The default is midnight UTC 6 days ago.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -115,7 +129,8 @@ class ProjectsClient:
         """
         return self._raw_client.list(
             name=name,
-            q=q,
+            alias=alias,
+            risk_level=risk_level,
             default=default,
             rule_set_id=rule_set_id,
             policy_id=policy_id,
@@ -131,9 +146,7 @@ class ProjectsClient:
         self,
         *,
         project_alias: typing.Optional[str] = OMIT,
-        tags: typing.Optional[typing.Dict[str, str]] = OMIT,
         system_annotations: typing.Optional[typing.Dict[str, str]] = OMIT,
-        assets: typing.Optional[typing.Sequence[AssetId]] = OMIT,
         created_at: typing.Optional[dt.datetime] = OMIT,
         created_by: typing.Optional[str] = OMIT,
         modified_at: typing.Optional[dt.datetime] = OMIT,
@@ -144,53 +157,62 @@ class ProjectsClient:
         policy_pack_id: typing.Optional[str] = OMIT,
         policy_pack: typing.Optional[ProjectPolicyPack] = OMIT,
         monitor_mode: typing.Optional[bool] = OMIT,
+        is_default: typing.Optional[bool] = OMIT,
         is_editable: typing.Optional[bool] = OMIT,
         escalation_details: typing.Optional[ProjectDetailsEscalationDetails] = OMIT,
-        risk_level: typing.Optional[ProjectDetailsRiskLevel] = OMIT,
+        risk_level: typing.Optional[ProjectRiskLevel] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProjectId:
         """
-        Returns the new project ID; retrieve the project by ID to read its settings.
+        Returns the new project ID. Get the project to read the ruleset, the policy, and the policy pack that the service assigned.
 
         Parameters
         ----------
         project_alias : typing.Optional[str]
-            Alias to the project ID
-
-        tags : typing.Optional[typing.Dict[str, str]]
-            Deprecated - use system_annotations to read system-assigned project metadata.
+            Alias to the project ID. An empty value means that the project has no alias.
+            The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
 
         system_annotations : typing.Optional[typing.Dict[str, str]]
             System-assigned project metadata.
 
-        assets : typing.Optional[typing.Sequence[AssetId]]
-
         created_at : typing.Optional[dt.datetime]
 
         created_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the creation.
 
         modified_at : typing.Optional[dt.datetime]
 
         modified_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the last modification.
 
         name : typing.Optional[str]
 
         rule_set_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+            On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+            It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+            For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+            The projects that use the Default pack also get the ruleset and the policy.
+            A ruleset that the tenant cannot read returns 400.
+            The response omits this field when the project has no ruleset.
 
         policy_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+            On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+            On update, an omitted value keeps the stored policy.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+            A policy that the tenant cannot read returns 400.
+            The response omits this field when the project has no policy.
 
         policy_pack_id : typing.Optional[str]
-            Selecting a policy pack applies its ruleset and policy.
-            On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-            On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-            Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-            Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+            The policy pack sets the ruleset and the policy of the project.
+            On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+            On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+            A policy pack that the tenant cannot read returns 422.
+            The response omits this field when the project has no policy pack.
 
         policy_pack : typing.Optional[ProjectPolicyPack]
 
@@ -199,12 +221,18 @@ class ProjectsClient:
             On creation, omission sets false; this setting is never inherited from the default project.
             On update, omission preserves the stored value; send false explicitly to disable monitor mode.
 
+        is_default : typing.Optional[bool]
+            In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+            In a response, the value shows whether the project is the default project of the tenant.
+
         is_editable : typing.Optional[bool]
 
         escalation_details : typing.Optional[ProjectDetailsEscalationDetails]
+            On update, an omitted object removes the stored values.
 
-        risk_level : typing.Optional[ProjectDetailsRiskLevel]
+        risk_level : typing.Optional[ProjectRiskLevel]
             Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+            On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -226,9 +254,7 @@ class ProjectsClient:
         """
         _response = self._raw_client.create(
             project_alias=project_alias,
-            tags=tags,
             system_annotations=system_annotations,
-            assets=assets,
             created_at=created_at,
             created_by=created_by,
             modified_at=modified_at,
@@ -239,6 +265,7 @@ class ProjectsClient:
             policy_pack_id=policy_pack_id,
             policy_pack=policy_pack,
             monitor_mode=monitor_mode,
+            is_default=is_default,
             is_editable=is_editable,
             escalation_details=escalation_details,
             risk_level=risk_level,
@@ -246,19 +273,19 @@ class ProjectsClient:
         )
         return _response.data
 
-    def get(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetProjectsResponse:
+    def get(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetProjectItem:
         """
         Parameters
         ----------
         id : str
-            A project ID or alias in the request URI
+            A project ID or alias in the request URI. The service reads a UUID value as a project ID.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        GetProjectsResponse
+        GetProjectItem
             Project details
 
         Examples
@@ -282,9 +309,7 @@ class ProjectsClient:
         *,
         if_unmodified_since: typing.Optional[str] = None,
         project_alias: typing.Optional[str] = OMIT,
-        tags: typing.Optional[typing.Dict[str, str]] = OMIT,
         system_annotations: typing.Optional[typing.Dict[str, str]] = OMIT,
-        assets: typing.Optional[typing.Sequence[AssetId]] = OMIT,
         created_at: typing.Optional[dt.datetime] = OMIT,
         created_by: typing.Optional[str] = OMIT,
         modified_at: typing.Optional[dt.datetime] = OMIT,
@@ -295,18 +320,20 @@ class ProjectsClient:
         policy_pack_id: typing.Optional[str] = OMIT,
         policy_pack: typing.Optional[ProjectPolicyPack] = OMIT,
         monitor_mode: typing.Optional[bool] = OMIT,
+        is_default: typing.Optional[bool] = OMIT,
         is_editable: typing.Optional[bool] = OMIT,
         escalation_details: typing.Optional[ProjectDetailsEscalationDetails] = OMIT,
-        risk_level: typing.Optional[ProjectDetailsRiskLevel] = OMIT,
+        risk_level: typing.Optional[ProjectRiskLevel] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProjectId:
         """
-        Updates an existing project and returns its ID; retrieve the project by ID to read its settings. A missing project returns 404.
+        Returns the project ID. The update replaces `project_alias`, `escalation_details`, and `risk_level`, so an omitted value of these fields becomes empty.
+        An omitted `rule_set_id`, `policy_id`, `policy_pack_id`, or `monitor_mode` keeps its stored value.
 
         Parameters
         ----------
         id : str
-            A project ID or alias in the request URI
+            A project ID or alias in the request URI. The service reads a UUID value as a project ID.
 
         if_unmodified_since : typing.Optional[str]
             The "If-Unmodified-Since" header field makes the request method
@@ -318,42 +345,50 @@ class ProjectsClient:
             https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
         project_alias : typing.Optional[str]
-            Alias to the project ID
-
-        tags : typing.Optional[typing.Dict[str, str]]
-            Deprecated - use system_annotations to read system-assigned project metadata.
+            Alias to the project ID. An empty value means that the project has no alias.
+            The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
 
         system_annotations : typing.Optional[typing.Dict[str, str]]
             System-assigned project metadata.
 
-        assets : typing.Optional[typing.Sequence[AssetId]]
-
         created_at : typing.Optional[dt.datetime]
 
         created_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the creation.
 
         modified_at : typing.Optional[dt.datetime]
 
         modified_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the last modification.
 
         name : typing.Optional[str]
 
         rule_set_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+            On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+            It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+            For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+            The projects that use the Default pack also get the ruleset and the policy.
+            A ruleset that the tenant cannot read returns 400.
+            The response omits this field when the project has no ruleset.
 
         policy_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+            On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+            On update, an omitted value keeps the stored policy.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+            A policy that the tenant cannot read returns 400.
+            The response omits this field when the project has no policy.
 
         policy_pack_id : typing.Optional[str]
-            Selecting a policy pack applies its ruleset and policy.
-            On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-            On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-            Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-            Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+            The policy pack sets the ruleset and the policy of the project.
+            On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+            On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+            A policy pack that the tenant cannot read returns 422.
+            The response omits this field when the project has no policy pack.
 
         policy_pack : typing.Optional[ProjectPolicyPack]
 
@@ -362,12 +397,18 @@ class ProjectsClient:
             On creation, omission sets false; this setting is never inherited from the default project.
             On update, omission preserves the stored value; send false explicitly to disable monitor mode.
 
+        is_default : typing.Optional[bool]
+            In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+            In a response, the value shows whether the project is the default project of the tenant.
+
         is_editable : typing.Optional[bool]
 
         escalation_details : typing.Optional[ProjectDetailsEscalationDetails]
+            On update, an omitted object removes the stored values.
 
-        risk_level : typing.Optional[ProjectDetailsRiskLevel]
+        risk_level : typing.Optional[ProjectRiskLevel]
             Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+            On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -394,9 +435,7 @@ class ProjectsClient:
             id,
             if_unmodified_since=if_unmodified_since,
             project_alias=project_alias,
-            tags=tags,
             system_annotations=system_annotations,
-            assets=assets,
             created_at=created_at,
             created_by=created_by,
             modified_at=modified_at,
@@ -407,6 +446,7 @@ class ProjectsClient:
             policy_pack_id=policy_pack_id,
             policy_pack=policy_pack,
             monitor_mode=monitor_mode,
+            is_default=is_default,
             is_editable=is_editable,
             escalation_details=escalation_details,
             risk_level=risk_level,
@@ -414,19 +454,24 @@ class ProjectsClient:
         )
         return _response.data
 
-    def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+    def delete(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.Dict[str, typing.Any]:
         """
+        A project ID that does not exist returns 200. An alias that does not exist returns 404.
+
         Parameters
         ----------
         id : str
-            A UUID in the request URI
+            A project ID or alias in the request URI. The service reads a UUID value as a project ID.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        None
+        typing.Dict[str, typing.Any]
+            The resource is deleted, or it did not exist.
 
         Examples
         --------
@@ -463,49 +508,64 @@ class AsyncProjectsClient:
         self,
         *,
         name: typing.Optional[ListProjectsRequestName] = None,
-        q: typing.Optional[str] = None,
+        alias: typing.Optional[ListProjectsRequestAlias] = None,
+        risk_level: typing.Optional[ListProjectsRequestRiskLevel] = None,
         default: typing.Optional[str] = None,
         rule_set_id: typing.Optional[ListProjectsRequestRuleSetId] = None,
         policy_id: typing.Optional[ListProjectsRequestPolicyId] = None,
         policy_pack_id: typing.Optional[ListProjectsRequestPolicyPackId] = None,
-        limit: typing.Optional[Limit] = None,
+        limit: typing.Optional[int] = None,
         cursor: typing.Optional[str] = None,
         sort: typing.Optional[str] = None,
         detection_count_start_at: typing.Optional[dt.datetime] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[GetProjectItem, ListProjectsResponse]:
         """
+        To get more than one page, set `sort`. Then send only the `cursor` value from the response to get the next page.
+
         Parameters
         ----------
         name : typing.Optional[ListProjectsRequestName]
-            filter by the name
+            Filter by project name, without regard to case. `contains` matches a part of the name.
 
-        q : typing.Optional[str]
-            Default search parameter for general searching
+        alias : typing.Optional[ListProjectsRequestAlias]
+            Filter by project alias, without regard to case. `contains` matches a part of the alias.
+
+        risk_level : typing.Optional[ListProjectsRequestRiskLevel]
+            Deprecated. Filter by risk level. For `in`, separate the values with commas in one parameter.
 
         default : typing.Optional[str]
-            Return only the default project for the querying tenant
+            Return only the default project of the tenant. The service uses the presence of this parameter and ignores its value.
 
         rule_set_id : typing.Optional[ListProjectsRequestRuleSetId]
-            filter by rule set ID
+            Filter by ruleset ID. For `in`, separate the values with commas in one parameter.
 
         policy_id : typing.Optional[ListProjectsRequestPolicyId]
-            filter by policy ID
+            Filter by policy ID. For `in`, separate the values with commas in one parameter.
 
         policy_pack_id : typing.Optional[ListProjectsRequestPolicyPackId]
-            filter by policy pack ID
+            Filter by policy pack ID. For `in`, separate the values with commas in one parameter.
 
-        limit : typing.Optional[Limit]
-            Limit the number of items returned
+        limit : typing.Optional[int]
+            The maximum number of projects in the page. A value of 0 or less gives the default value.
 
         cursor : typing.Optional[str]
-            Cursor for pagination, used to navigate through pages of results
+            A `first`, `prev`, or `next` value from a previous response.
+            The cursor keeps the filters, `sort`, and `limit` of the first request.
+            In a request that has a cursor, the service ignores all other query parameters, except `default`.
 
         sort : typing.Optional[str]
-            allow sorting by name, modified_at or detection_count, ascending (+) or the default descending (-). detection_count is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM or LOW between the response's `detection_count_start_at` and `detection_count_end_at`, 0 when it has none; ties sort by name, then project ID. Every page of one listing keeps the first page's window; a detection that arrives late but is dated inside it can still move a project between pages.
+            Sort by `name`, `modified_at`, or `detection_count`. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+            Without this parameter, the service sorts by name in ascending order.
+            `detection_count` is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM, or LOW between
+            `detection_count_start_at` and `detection_count_end_at` in the response. A project with no events has a count of 0.
+            Ties sort by name, then by project ID. Each page of one listing uses the window of the first page.
+            A detection that arrives late, but has a time inside the window, can move a project to a different page.
 
         detection_count_start_at : typing.Optional[dt.datetime]
-            Start of the detection_count window; used only when sorting by detection_count. Must not be in the future or more than 8 days ago; fractional seconds are dropped. Defaults to midnight UTC 6 days ago.
+            The start of the `detection_count` window. The service uses this parameter only when it sorts by `detection_count`.
+            The value must not be in the future or more than 8 days ago. The service removes fractional seconds.
+            The default is midnight UTC 6 days ago.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -542,7 +602,8 @@ class AsyncProjectsClient:
         """
         return await self._raw_client.list(
             name=name,
-            q=q,
+            alias=alias,
+            risk_level=risk_level,
             default=default,
             rule_set_id=rule_set_id,
             policy_id=policy_id,
@@ -558,9 +619,7 @@ class AsyncProjectsClient:
         self,
         *,
         project_alias: typing.Optional[str] = OMIT,
-        tags: typing.Optional[typing.Dict[str, str]] = OMIT,
         system_annotations: typing.Optional[typing.Dict[str, str]] = OMIT,
-        assets: typing.Optional[typing.Sequence[AssetId]] = OMIT,
         created_at: typing.Optional[dt.datetime] = OMIT,
         created_by: typing.Optional[str] = OMIT,
         modified_at: typing.Optional[dt.datetime] = OMIT,
@@ -571,53 +630,62 @@ class AsyncProjectsClient:
         policy_pack_id: typing.Optional[str] = OMIT,
         policy_pack: typing.Optional[ProjectPolicyPack] = OMIT,
         monitor_mode: typing.Optional[bool] = OMIT,
+        is_default: typing.Optional[bool] = OMIT,
         is_editable: typing.Optional[bool] = OMIT,
         escalation_details: typing.Optional[ProjectDetailsEscalationDetails] = OMIT,
-        risk_level: typing.Optional[ProjectDetailsRiskLevel] = OMIT,
+        risk_level: typing.Optional[ProjectRiskLevel] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProjectId:
         """
-        Returns the new project ID; retrieve the project by ID to read its settings.
+        Returns the new project ID. Get the project to read the ruleset, the policy, and the policy pack that the service assigned.
 
         Parameters
         ----------
         project_alias : typing.Optional[str]
-            Alias to the project ID
-
-        tags : typing.Optional[typing.Dict[str, str]]
-            Deprecated - use system_annotations to read system-assigned project metadata.
+            Alias to the project ID. An empty value means that the project has no alias.
+            The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
 
         system_annotations : typing.Optional[typing.Dict[str, str]]
             System-assigned project metadata.
 
-        assets : typing.Optional[typing.Sequence[AssetId]]
-
         created_at : typing.Optional[dt.datetime]
 
         created_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the creation.
 
         modified_at : typing.Optional[dt.datetime]
 
         modified_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the last modification.
 
         name : typing.Optional[str]
 
         rule_set_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+            On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+            It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+            For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+            The projects that use the Default pack also get the ruleset and the policy.
+            A ruleset that the tenant cannot read returns 400.
+            The response omits this field when the project has no ruleset.
 
         policy_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+            On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+            On update, an omitted value keeps the stored policy.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+            A policy that the tenant cannot read returns 400.
+            The response omits this field when the project has no policy.
 
         policy_pack_id : typing.Optional[str]
-            Selecting a policy pack applies its ruleset and policy.
-            On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-            On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-            Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-            Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+            The policy pack sets the ruleset and the policy of the project.
+            On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+            On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+            A policy pack that the tenant cannot read returns 422.
+            The response omits this field when the project has no policy pack.
 
         policy_pack : typing.Optional[ProjectPolicyPack]
 
@@ -626,12 +694,18 @@ class AsyncProjectsClient:
             On creation, omission sets false; this setting is never inherited from the default project.
             On update, omission preserves the stored value; send false explicitly to disable monitor mode.
 
+        is_default : typing.Optional[bool]
+            In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+            In a response, the value shows whether the project is the default project of the tenant.
+
         is_editable : typing.Optional[bool]
 
         escalation_details : typing.Optional[ProjectDetailsEscalationDetails]
+            On update, an omitted object removes the stored values.
 
-        risk_level : typing.Optional[ProjectDetailsRiskLevel]
+        risk_level : typing.Optional[ProjectRiskLevel]
             Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+            On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -661,9 +735,7 @@ class AsyncProjectsClient:
         """
         _response = await self._raw_client.create(
             project_alias=project_alias,
-            tags=tags,
             system_annotations=system_annotations,
-            assets=assets,
             created_at=created_at,
             created_by=created_by,
             modified_at=modified_at,
@@ -674,6 +746,7 @@ class AsyncProjectsClient:
             policy_pack_id=policy_pack_id,
             policy_pack=policy_pack,
             monitor_mode=monitor_mode,
+            is_default=is_default,
             is_editable=is_editable,
             escalation_details=escalation_details,
             risk_level=risk_level,
@@ -681,19 +754,19 @@ class AsyncProjectsClient:
         )
         return _response.data
 
-    async def get(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetProjectsResponse:
+    async def get(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetProjectItem:
         """
         Parameters
         ----------
         id : str
-            A project ID or alias in the request URI
+            A project ID or alias in the request URI. The service reads a UUID value as a project ID.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        GetProjectsResponse
+        GetProjectItem
             Project details
 
         Examples
@@ -725,9 +798,7 @@ class AsyncProjectsClient:
         *,
         if_unmodified_since: typing.Optional[str] = None,
         project_alias: typing.Optional[str] = OMIT,
-        tags: typing.Optional[typing.Dict[str, str]] = OMIT,
         system_annotations: typing.Optional[typing.Dict[str, str]] = OMIT,
-        assets: typing.Optional[typing.Sequence[AssetId]] = OMIT,
         created_at: typing.Optional[dt.datetime] = OMIT,
         created_by: typing.Optional[str] = OMIT,
         modified_at: typing.Optional[dt.datetime] = OMIT,
@@ -738,18 +809,20 @@ class AsyncProjectsClient:
         policy_pack_id: typing.Optional[str] = OMIT,
         policy_pack: typing.Optional[ProjectPolicyPack] = OMIT,
         monitor_mode: typing.Optional[bool] = OMIT,
+        is_default: typing.Optional[bool] = OMIT,
         is_editable: typing.Optional[bool] = OMIT,
         escalation_details: typing.Optional[ProjectDetailsEscalationDetails] = OMIT,
-        risk_level: typing.Optional[ProjectDetailsRiskLevel] = OMIT,
+        risk_level: typing.Optional[ProjectRiskLevel] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProjectId:
         """
-        Updates an existing project and returns its ID; retrieve the project by ID to read its settings. A missing project returns 404.
+        Returns the project ID. The update replaces `project_alias`, `escalation_details`, and `risk_level`, so an omitted value of these fields becomes empty.
+        An omitted `rule_set_id`, `policy_id`, `policy_pack_id`, or `monitor_mode` keeps its stored value.
 
         Parameters
         ----------
         id : str
-            A project ID or alias in the request URI
+            A project ID or alias in the request URI. The service reads a UUID value as a project ID.
 
         if_unmodified_since : typing.Optional[str]
             The "If-Unmodified-Since" header field makes the request method
@@ -761,42 +834,50 @@ class AsyncProjectsClient:
             https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
         project_alias : typing.Optional[str]
-            Alias to the project ID
-
-        tags : typing.Optional[typing.Dict[str, str]]
-            Deprecated - use system_annotations to read system-assigned project metadata.
+            Alias to the project ID. An empty value means that the project has no alias.
+            The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
 
         system_annotations : typing.Optional[typing.Dict[str, str]]
             System-assigned project metadata.
 
-        assets : typing.Optional[typing.Sequence[AssetId]]
-
         created_at : typing.Optional[dt.datetime]
 
         created_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the creation.
 
         modified_at : typing.Optional[dt.datetime]
 
         modified_by : typing.Optional[str]
+            The response omits this field when the service has no user ID for the last modification.
 
         name : typing.Optional[str]
 
         rule_set_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+            On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+            It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+            For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+            The projects that use the Default pack also get the ruleset and the policy.
+            A ruleset that the tenant cannot read returns 400.
+            The response omits this field when the project has no ruleset.
 
         policy_id : typing.Optional[str]
             Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-            On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-            On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+            On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+            On update, an omitted value keeps the stored policy.
+            A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+            The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+            A policy that the tenant cannot read returns 400.
+            The response omits this field when the project has no policy.
 
         policy_pack_id : typing.Optional[str]
-            Selecting a policy pack applies its ruleset and policy.
-            On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-            On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-            Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-            Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+            The policy pack sets the ruleset and the policy of the project.
+            On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+            On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+            A policy pack that the tenant cannot read returns 422.
+            The response omits this field when the project has no policy pack.
 
         policy_pack : typing.Optional[ProjectPolicyPack]
 
@@ -805,12 +886,18 @@ class AsyncProjectsClient:
             On creation, omission sets false; this setting is never inherited from the default project.
             On update, omission preserves the stored value; send false explicitly to disable monitor mode.
 
+        is_default : typing.Optional[bool]
+            In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+            In a response, the value shows whether the project is the default project of the tenant.
+
         is_editable : typing.Optional[bool]
 
         escalation_details : typing.Optional[ProjectDetailsEscalationDetails]
+            On update, an omitted object removes the stored values.
 
-        risk_level : typing.Optional[ProjectDetailsRiskLevel]
+        risk_level : typing.Optional[ProjectRiskLevel]
             Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+            On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -845,9 +932,7 @@ class AsyncProjectsClient:
             id,
             if_unmodified_since=if_unmodified_since,
             project_alias=project_alias,
-            tags=tags,
             system_annotations=system_annotations,
-            assets=assets,
             created_at=created_at,
             created_by=created_by,
             modified_at=modified_at,
@@ -858,6 +943,7 @@ class AsyncProjectsClient:
             policy_pack_id=policy_pack_id,
             policy_pack=policy_pack,
             monitor_mode=monitor_mode,
+            is_default=is_default,
             is_editable=is_editable,
             escalation_details=escalation_details,
             risk_level=risk_level,
@@ -865,19 +951,24 @@ class AsyncProjectsClient:
         )
         return _response.data
 
-    async def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+    async def delete(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.Dict[str, typing.Any]:
         """
+        A project ID that does not exist returns 200. An alias that does not exist returns 404.
+
         Parameters
         ----------
         id : str
-            A UUID in the request URI
+            A project ID or alias in the request URI. The service reads a UUID value as a project ID.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        None
+        typing.Dict[str, typing.Any]
+            The resource is deleted, or it did not exist.
 
         Examples
         --------

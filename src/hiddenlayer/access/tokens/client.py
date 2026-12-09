@@ -27,6 +27,10 @@ class TokensClient:
         """
         Exchange a valid user access token for a short-lived JWT with minimal scopes. This endpoint is suitable for scenarios where a long-lived or broad-scope token is inappropriate. A typical use case is authenticating WebSocket connections, where the token may be passed via query parameters.
 
+        The short-lived token contains no permission scopes. It contains the tenant from the `X-Tenant-Id` header. The token has a default lifetime of 30 seconds.
+
+        Only a user can call this operation. The operation returns 403 for a Static API Key. It returns 401 when the tenant does not exist.
+
         Parameters
         ----------
         request_options : typing.Optional[RequestOptions]
@@ -69,6 +73,10 @@ class AsyncTokensClient:
     async def short_lived(self, *, request_options: typing.Optional[RequestOptions] = None) -> ShortLivedTokenResponse:
         """
         Exchange a valid user access token for a short-lived JWT with minimal scopes. This endpoint is suitable for scenarios where a long-lived or broad-scope token is inappropriate. A typical use case is authenticating WebSocket connections, where the token may be passed via query parameters.
+
+        The short-lived token contains no permission scopes. It contains the tenant from the `X-Tenant-Id` header. The token has a default lifetime of 30 seconds.
+
+        Only a user can call this operation. The operation returns 403 for a Static API Key. It returns 401 when the tenant does not exist.
 
         Parameters
         ----------
