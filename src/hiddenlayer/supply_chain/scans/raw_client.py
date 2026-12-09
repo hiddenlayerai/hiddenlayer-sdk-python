@@ -49,7 +49,7 @@ class RawScansClient:
         Returns
         -------
         HttpResponse[typing.Optional[typing.Dict[str, typing.Any]]]
-            The scan result, which may contain scan failures.
+            The scan result as an AIBOM, which may contain scan failures, or with `application/json`, the model genealogy of each file in the scan.
         """
         _response = self._client_wrapper.httpx_client.request(
             f"supply-chain/v3/scans/{quote_path_param(scan_id)}",
@@ -225,7 +225,7 @@ class AsyncRawScansClient:
         Returns
         -------
         AsyncHttpResponse[typing.Optional[typing.Dict[str, typing.Any]]]
-            The scan result, which may contain scan failures.
+            The scan result as an AIBOM, which may contain scan failures, or with `application/json`, the model genealogy of each file in the scan.
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"supply-chain/v3/scans/{quote_path_param(scan_id)}",

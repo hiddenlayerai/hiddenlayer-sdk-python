@@ -9134,7 +9134,8 @@
       },
       {
         "values": [
-          "application/vnd.cyclonedx+json"
+          "application/vnd.cyclonedx+json",
+          "application/json"
         ],
         "members": {},
         "locations": [
