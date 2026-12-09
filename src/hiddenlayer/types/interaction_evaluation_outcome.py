@@ -6,8 +6,8 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .highest_severity import HighestSeverity
 from .interaction_evaluation_detection import InteractionEvaluationDetection
-from .interaction_evaluation_outcome_action import InteractionEvaluationOutcomeAction
 from .interaction_evaluation_outcome_effective_interaction import InteractionEvaluationOutcomeEffectiveInteraction
+from .runtime_action import RuntimeAction
 
 
 class InteractionEvaluationOutcome(UniversalBaseModel):
@@ -17,7 +17,7 @@ class InteractionEvaluationOutcome(UniversalBaseModel):
     effective payload the caller should forward.
     """
 
-    action: InteractionEvaluationOutcomeAction = pydantic.Field()
+    action: RuntimeAction = pydantic.Field()
     """
     The action applied based on policy evaluation.
     
@@ -29,7 +29,7 @@ class InteractionEvaluationOutcome(UniversalBaseModel):
     were produced; they differ in what the policy did with the payload.
     `DETECT` is an observe-only outcome (detections are surfaced but the
     effective payload is unchanged); `REDACT` modifies the payload in place;
-    `BLOCK` substitutes a canned block response.
+    `BLOCK` does not change the payload, and the caller must stop the interaction.
     
     When the project is in monitor mode, policy evaluation does not block or
     redact. A REDACT or BLOCK decision is returned as `DETECT`, and the
@@ -57,9 +57,8 @@ class InteractionEvaluationOutcome(UniversalBaseModel):
     canonical form here; if the request supplied a native LLM-provider
     payload (OpenAI Chat Completions, OpenAI Responses, Anthropic
     Messages, TypeSafe System One or OpenAI Decisions), the response
-    returns that same provider-native shape. Any redactions,
-    substitutions, or tool modifications from the outcome's `action`
-    are applied in place.
+    returns that same provider-native shape. When the `action` is `REDACT`, the redactions
+    are applied in place. For all other actions, the server applies no new redaction.
     """
 
     if IS_PYDANTIC_V2:

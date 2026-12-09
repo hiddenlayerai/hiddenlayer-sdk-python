@@ -7,11 +7,11 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .policy_pack_summary import PolicyPackSummary
 from .rule_pack import RulePack
 from .rule_pack_detection_rule import RulePackDetectionRule
-from .settings_details_with_schema import SettingsDetailsWithSchema
+from .settings_details import SettingsDetails
 
 
 class PolicyPack(PolicyPackSummary):
-    settings: typing.List[SettingsDetailsWithSchema] = pydantic.Field()
+    settings: typing.List[SettingsDetails] = pydantic.Field()
     """
     The settings categories that are stored for the ruleset of the pack. The array always has one `aidr-genai` entry.
     When `is_built_in` is true, these are uneditable. Custom entities included under `personally_identifiable_information` are detected only, not redacted.
@@ -24,7 +24,7 @@ class PolicyPack(PolicyPackSummary):
 
     rule_packs: typing.Optional[typing.List[RulePack]] = pydantic.Field(default=None)
     """
-    The rule packs in `rule_pack_ids`, with their rules
+    The rule packs in `rule_pack_ids`, at the version that the policy pack uses, with their rules
     """
 
     if IS_PYDANTIC_V2:

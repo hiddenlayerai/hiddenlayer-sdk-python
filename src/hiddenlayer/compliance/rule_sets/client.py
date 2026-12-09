@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import datetime as dt
 import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
@@ -11,6 +10,7 @@ from ...core.request_options import RequestOptions
 from ...types.get_rule_set_item import GetRuleSetItem
 from ...types.limit import Limit
 from ...types.list_rule_sets_request_name import ListRuleSetsRequestName
+from ...types.rule_set_id import RuleSetId
 from .raw_client import AsyncRawRuleSetsClient, RawRuleSetsClient
 from .types.list_rule_sets_request_feature import ListRuleSetsRequestFeature
 from .types.list_rule_sets_response import ListRuleSetsResponse
@@ -42,7 +42,6 @@ class RuleSetsClient:
         self,
         *,
         name: typing.Optional[ListRuleSetsRequestName] = None,
-        q: typing.Optional[str] = None,
         feature: typing.Optional[ListRuleSetsRequestFeature] = None,
         limit: typing.Optional[Limit] = None,
         page_size: typing.Optional[int] = None,
@@ -51,13 +50,16 @@ class RuleSetsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[GetRuleSetItem, ListRuleSetsResponse]:
         """
+        - **Without `feature=pagination`**: the response contains a maximum of 1000 rulesets. The service ignores `limit`, `page_size`, and `cursor`.
+        - **With `feature=pagination`**: the response contains one page of rulesets.
+        - **Default ruleset**: without a `name` filter, the first item is the ruleset of the default project. This ruleset can be a built-in ruleset. The list contains no other built-in ruleset.
+
         Parameters
         ----------
         name : typing.Optional[ListRuleSetsRequestName]
-            filter by the name
-
-        q : typing.Optional[str]
-            Default search parameter for general searching
+            Filter by ruleset name, without regard to case. `contains` matches a part of the name.
+            With `feature=pagination`, `eq` also matches a part of the name.
+            The `eq` value `baseline` returns only the ruleset of the default project.
 
         feature : typing.Optional[ListRuleSetsRequestFeature]
             Select cursor pagination for this endpoint. Required for cursor pagination while the legacy list response remains available.
@@ -66,13 +68,15 @@ class RuleSetsClient:
             Limit the number of items returned
 
         page_size : typing.Optional[int]
-            Deprecated alias for `limit`; use `limit` instead.
+            Deprecated alias for `limit`; use `limit` instead. The service reads this parameter only when the request has no `limit`.
 
         cursor : typing.Optional[str]
             Cursor for pagination, used to navigate through pages of results
 
         sort : typing.Optional[str]
-            allow sorting by name, ascending (+) or the default descending (-)
+            A comma-separated list of sort fields. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+            Without `feature=pagination`, only `name` has an effect, and the default is `-name`.
+            With `feature=pagination`, the default is `-modified_at,+name`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -80,7 +84,7 @@ class RuleSetsClient:
         Returns
         -------
         SyncPager[GetRuleSetItem, ListRuleSetsResponse]
-            Successful cursor-paginated response. Include feature=pagination on the request to use cursor pagination.
+            Successful cursor-paginated response. Without `feature=pagination`, the `first`, `prev`, and `next` values are empty.
 
         Examples
         --------
@@ -102,7 +106,6 @@ class RuleSetsClient:
         """
         return self._raw_client.list(
             name=name,
-            q=q,
             feature=feature,
             limit=limit,
             page_size=page_size,
@@ -115,48 +118,33 @@ class RuleSetsClient:
         self,
         *,
         name: str,
-        description: str,
-        created_at: typing.Optional[dt.datetime] = OMIT,
-        created_by: typing.Optional[str] = OMIT,
-        modified_at: typing.Optional[dt.datetime] = OMIT,
-        modified_by: typing.Optional[str] = OMIT,
-        is_editable: typing.Optional[bool] = OMIT,
-        is_established: typing.Optional[bool] = OMIT,
+        description: typing.Optional[str] = OMIT,
         tags: typing.Optional[typing.Dict[str, str]] = OMIT,
+        establish_as_baseline: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetRuleSetItem:
+    ) -> RuleSetId:
         """
         Parameters
         ----------
         name : str
 
-        description : str
-
-        created_at : typing.Optional[dt.datetime]
-
-        created_by : typing.Optional[str]
-
-        modified_at : typing.Optional[dt.datetime]
-
-        modified_by : typing.Optional[str]
-
-        is_editable : typing.Optional[bool]
-
-        is_established : typing.Optional[bool]
-            In the context of a projected ruleset, i.e. specific to the baseline ruleset, until a user
-            explicitly establishes the baseline, HiddenLayer defaults will dictate the ruleset's settings.
-            When this property is set to false, it should drive the user to explicitly save the ruleset, and
-            thus establish it, aka establish the baseline.
+        description : typing.Optional[str]
+            On update, an omitted value removes the stored description.
 
         tags : typing.Optional[typing.Dict[str, str]]
+            On update, an omitted value removes the stored tags.
+
+        establish_as_baseline : typing.Optional[bool]
+            Set to `true` to assign the ruleset to the default project. The service also changes the tenant's Default policy pack to use the ruleset.
+            On create, `true` needs the `rule-set:base:write` permission.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        GetRuleSetItem
-            Response for successfully created or fetched ruleset
+        RuleSetId
+            Identifier of the created or updated ruleset
 
         Examples
         --------
@@ -168,19 +156,13 @@ class RuleSetsClient:
         )
         client.compliance.rule_sets.create(
             name="name",
-            description="description",
         )
         """
         _response = self._raw_client.create(
             name=name,
             description=description,
-            created_at=created_at,
-            created_by=created_by,
-            modified_at=modified_at,
-            modified_by=modified_by,
-            is_editable=is_editable,
-            is_established=is_established,
             tags=tags,
+            establish_as_baseline=establish_as_baseline,
             request_options=request_options,
         )
         return _response.data
@@ -198,7 +180,7 @@ class RuleSetsClient:
         Returns
         -------
         GetRuleSetItem
-            Response for successfully created or fetched ruleset
+            Response for successfully fetched ruleset
 
         Examples
         --------
@@ -220,26 +202,21 @@ class RuleSetsClient:
         id: str,
         *,
         name: str,
-        description: str,
         if_unmodified_since: typing.Optional[str] = None,
-        created_at: typing.Optional[dt.datetime] = OMIT,
-        created_by: typing.Optional[str] = OMIT,
-        modified_at: typing.Optional[dt.datetime] = OMIT,
-        modified_by: typing.Optional[str] = OMIT,
-        is_editable: typing.Optional[bool] = OMIT,
-        is_established: typing.Optional[bool] = OMIT,
+        description: typing.Optional[str] = OMIT,
         tags: typing.Optional[typing.Dict[str, str]] = OMIT,
+        establish_as_baseline: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> None:
+    ) -> RuleSetId:
         """
+        Returns the ruleset ID. The update replaces `name`, `description`, and `tags`, so an omitted `description` or `tags` becomes empty.
+
         Parameters
         ----------
         id : str
             A UUID in the request URI
 
         name : str
-
-        description : str
 
         if_unmodified_since : typing.Optional[str]
             The "If-Unmodified-Since" header field makes the request method
@@ -250,30 +227,23 @@ class RuleSetsClient:
 
             https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
-        created_at : typing.Optional[dt.datetime]
-
-        created_by : typing.Optional[str]
-
-        modified_at : typing.Optional[dt.datetime]
-
-        modified_by : typing.Optional[str]
-
-        is_editable : typing.Optional[bool]
-
-        is_established : typing.Optional[bool]
-            In the context of a projected ruleset, i.e. specific to the baseline ruleset, until a user
-            explicitly establishes the baseline, HiddenLayer defaults will dictate the ruleset's settings.
-            When this property is set to false, it should drive the user to explicitly save the ruleset, and
-            thus establish it, aka establish the baseline.
+        description : typing.Optional[str]
+            On update, an omitted value removes the stored description.
 
         tags : typing.Optional[typing.Dict[str, str]]
+            On update, an omitted value removes the stored tags.
+
+        establish_as_baseline : typing.Optional[bool]
+            Set to `true` to assign the ruleset to the default project. The service also changes the tenant's Default policy pack to use the ruleset.
+            On create, `true` needs the `rule-set:base:write` permission.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        None
+        RuleSetId
+            Identifier of the created or updated ruleset
 
         Examples
         --------
@@ -287,27 +257,25 @@ class RuleSetsClient:
             id="00000000-0000-0000-0000-000000000000",
             if_unmodified_since="Sat, 29 Oct 1994 19:43:31 GMT",
             name="name",
-            description="description",
         )
         """
         _response = self._raw_client.update(
             id,
             name=name,
-            description=description,
             if_unmodified_since=if_unmodified_since,
-            created_at=created_at,
-            created_by=created_by,
-            modified_at=modified_at,
-            modified_by=modified_by,
-            is_editable=is_editable,
-            is_established=is_established,
+            description=description,
             tags=tags,
+            establish_as_baseline=establish_as_baseline,
             request_options=request_options,
         )
         return _response.data
 
-    def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+    def delete(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.Dict[str, typing.Any]:
         """
+        Also deletes each policy pack of the tenant that contains the ruleset. A ruleset ID that does not exist returns 200.
+
         Parameters
         ----------
         id : str
@@ -318,7 +286,8 @@ class RuleSetsClient:
 
         Returns
         -------
-        None
+        typing.Dict[str, typing.Any]
+            The resource is deleted, or it did not exist.
 
         Examples
         --------
@@ -365,7 +334,6 @@ class AsyncRuleSetsClient:
         self,
         *,
         name: typing.Optional[ListRuleSetsRequestName] = None,
-        q: typing.Optional[str] = None,
         feature: typing.Optional[ListRuleSetsRequestFeature] = None,
         limit: typing.Optional[Limit] = None,
         page_size: typing.Optional[int] = None,
@@ -374,13 +342,16 @@ class AsyncRuleSetsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[GetRuleSetItem, ListRuleSetsResponse]:
         """
+        - **Without `feature=pagination`**: the response contains a maximum of 1000 rulesets. The service ignores `limit`, `page_size`, and `cursor`.
+        - **With `feature=pagination`**: the response contains one page of rulesets.
+        - **Default ruleset**: without a `name` filter, the first item is the ruleset of the default project. This ruleset can be a built-in ruleset. The list contains no other built-in ruleset.
+
         Parameters
         ----------
         name : typing.Optional[ListRuleSetsRequestName]
-            filter by the name
-
-        q : typing.Optional[str]
-            Default search parameter for general searching
+            Filter by ruleset name, without regard to case. `contains` matches a part of the name.
+            With `feature=pagination`, `eq` also matches a part of the name.
+            The `eq` value `baseline` returns only the ruleset of the default project.
 
         feature : typing.Optional[ListRuleSetsRequestFeature]
             Select cursor pagination for this endpoint. Required for cursor pagination while the legacy list response remains available.
@@ -389,13 +360,15 @@ class AsyncRuleSetsClient:
             Limit the number of items returned
 
         page_size : typing.Optional[int]
-            Deprecated alias for `limit`; use `limit` instead.
+            Deprecated alias for `limit`; use `limit` instead. The service reads this parameter only when the request has no `limit`.
 
         cursor : typing.Optional[str]
             Cursor for pagination, used to navigate through pages of results
 
         sort : typing.Optional[str]
-            allow sorting by name, ascending (+) or the default descending (-)
+            A comma-separated list of sort fields. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+            Without `feature=pagination`, only `name` has an effect, and the default is `-name`.
+            With `feature=pagination`, the default is `-modified_at,+name`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -403,7 +376,7 @@ class AsyncRuleSetsClient:
         Returns
         -------
         AsyncPager[GetRuleSetItem, ListRuleSetsResponse]
-            Successful cursor-paginated response. Include feature=pagination on the request to use cursor pagination.
+            Successful cursor-paginated response. Without `feature=pagination`, the `first`, `prev`, and `next` values are empty.
 
         Examples
         --------
@@ -433,7 +406,6 @@ class AsyncRuleSetsClient:
         """
         return await self._raw_client.list(
             name=name,
-            q=q,
             feature=feature,
             limit=limit,
             page_size=page_size,
@@ -446,48 +418,33 @@ class AsyncRuleSetsClient:
         self,
         *,
         name: str,
-        description: str,
-        created_at: typing.Optional[dt.datetime] = OMIT,
-        created_by: typing.Optional[str] = OMIT,
-        modified_at: typing.Optional[dt.datetime] = OMIT,
-        modified_by: typing.Optional[str] = OMIT,
-        is_editable: typing.Optional[bool] = OMIT,
-        is_established: typing.Optional[bool] = OMIT,
+        description: typing.Optional[str] = OMIT,
         tags: typing.Optional[typing.Dict[str, str]] = OMIT,
+        establish_as_baseline: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetRuleSetItem:
+    ) -> RuleSetId:
         """
         Parameters
         ----------
         name : str
 
-        description : str
-
-        created_at : typing.Optional[dt.datetime]
-
-        created_by : typing.Optional[str]
-
-        modified_at : typing.Optional[dt.datetime]
-
-        modified_by : typing.Optional[str]
-
-        is_editable : typing.Optional[bool]
-
-        is_established : typing.Optional[bool]
-            In the context of a projected ruleset, i.e. specific to the baseline ruleset, until a user
-            explicitly establishes the baseline, HiddenLayer defaults will dictate the ruleset's settings.
-            When this property is set to false, it should drive the user to explicitly save the ruleset, and
-            thus establish it, aka establish the baseline.
+        description : typing.Optional[str]
+            On update, an omitted value removes the stored description.
 
         tags : typing.Optional[typing.Dict[str, str]]
+            On update, an omitted value removes the stored tags.
+
+        establish_as_baseline : typing.Optional[bool]
+            Set to `true` to assign the ruleset to the default project. The service also changes the tenant's Default policy pack to use the ruleset.
+            On create, `true` needs the `rule-set:base:write` permission.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        GetRuleSetItem
-            Response for successfully created or fetched ruleset
+        RuleSetId
+            Identifier of the created or updated ruleset
 
         Examples
         --------
@@ -504,7 +461,6 @@ class AsyncRuleSetsClient:
         async def main() -> None:
             await client.compliance.rule_sets.create(
                 name="name",
-                description="description",
             )
 
 
@@ -513,13 +469,8 @@ class AsyncRuleSetsClient:
         _response = await self._raw_client.create(
             name=name,
             description=description,
-            created_at=created_at,
-            created_by=created_by,
-            modified_at=modified_at,
-            modified_by=modified_by,
-            is_editable=is_editable,
-            is_established=is_established,
             tags=tags,
+            establish_as_baseline=establish_as_baseline,
             request_options=request_options,
         )
         return _response.data
@@ -537,7 +488,7 @@ class AsyncRuleSetsClient:
         Returns
         -------
         GetRuleSetItem
-            Response for successfully created or fetched ruleset
+            Response for successfully fetched ruleset
 
         Examples
         --------
@@ -567,26 +518,21 @@ class AsyncRuleSetsClient:
         id: str,
         *,
         name: str,
-        description: str,
         if_unmodified_since: typing.Optional[str] = None,
-        created_at: typing.Optional[dt.datetime] = OMIT,
-        created_by: typing.Optional[str] = OMIT,
-        modified_at: typing.Optional[dt.datetime] = OMIT,
-        modified_by: typing.Optional[str] = OMIT,
-        is_editable: typing.Optional[bool] = OMIT,
-        is_established: typing.Optional[bool] = OMIT,
+        description: typing.Optional[str] = OMIT,
         tags: typing.Optional[typing.Dict[str, str]] = OMIT,
+        establish_as_baseline: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> None:
+    ) -> RuleSetId:
         """
+        Returns the ruleset ID. The update replaces `name`, `description`, and `tags`, so an omitted `description` or `tags` becomes empty.
+
         Parameters
         ----------
         id : str
             A UUID in the request URI
 
         name : str
-
-        description : str
 
         if_unmodified_since : typing.Optional[str]
             The "If-Unmodified-Since" header field makes the request method
@@ -597,30 +543,23 @@ class AsyncRuleSetsClient:
 
             https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 
-        created_at : typing.Optional[dt.datetime]
-
-        created_by : typing.Optional[str]
-
-        modified_at : typing.Optional[dt.datetime]
-
-        modified_by : typing.Optional[str]
-
-        is_editable : typing.Optional[bool]
-
-        is_established : typing.Optional[bool]
-            In the context of a projected ruleset, i.e. specific to the baseline ruleset, until a user
-            explicitly establishes the baseline, HiddenLayer defaults will dictate the ruleset's settings.
-            When this property is set to false, it should drive the user to explicitly save the ruleset, and
-            thus establish it, aka establish the baseline.
+        description : typing.Optional[str]
+            On update, an omitted value removes the stored description.
 
         tags : typing.Optional[typing.Dict[str, str]]
+            On update, an omitted value removes the stored tags.
+
+        establish_as_baseline : typing.Optional[bool]
+            Set to `true` to assign the ruleset to the default project. The service also changes the tenant's Default policy pack to use the ruleset.
+            On create, `true` needs the `rule-set:base:write` permission.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        None
+        RuleSetId
+            Identifier of the created or updated ruleset
 
         Examples
         --------
@@ -639,7 +578,6 @@ class AsyncRuleSetsClient:
                 id="00000000-0000-0000-0000-000000000000",
                 if_unmodified_since="Sat, 29 Oct 1994 19:43:31 GMT",
                 name="name",
-                description="description",
             )
 
 
@@ -648,21 +586,20 @@ class AsyncRuleSetsClient:
         _response = await self._raw_client.update(
             id,
             name=name,
-            description=description,
             if_unmodified_since=if_unmodified_since,
-            created_at=created_at,
-            created_by=created_by,
-            modified_at=modified_at,
-            modified_by=modified_by,
-            is_editable=is_editable,
-            is_established=is_established,
+            description=description,
             tags=tags,
+            establish_as_baseline=establish_as_baseline,
             request_options=request_options,
         )
         return _response.data
 
-    async def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+    async def delete(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.Dict[str, typing.Any]:
         """
+        Also deletes each policy pack of the tenant that contains the ruleset. A ruleset ID that does not exist returns 200.
+
         Parameters
         ----------
         id : str
@@ -673,7 +610,8 @@ class AsyncRuleSetsClient:
 
         Returns
         -------
-        None
+        typing.Dict[str, typing.Any]
+            The resource is deleted, or it did not exist.
 
         Examples
         --------

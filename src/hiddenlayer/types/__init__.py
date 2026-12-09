@@ -43,7 +43,6 @@ if typing.TYPE_CHECKING:
     from .asset_filter_v2related_to import AssetFilterV2RelatedTo
     from .asset_graph_node import AssetGraphNode
     from .asset_graph_relationship import AssetGraphRelationship
-    from .asset_id import AssetId
     from .asset_scan import AssetScan
     from .asset_scan_status import AssetScanStatus
     from .asset_scan_trigger_response import AssetScanTriggerResponse
@@ -129,6 +128,7 @@ if typing.TYPE_CHECKING:
     from .filter_facets_response import FilterFacetsResponse
     from .filters_assets_request_annotating_service import FiltersAssetsRequestAnnotatingService
     from .filters_assets_request_project_id import FiltersAssetsRequestProjectId
+    from .forbidden_error_body import ForbiddenErrorBody
     from .forbidden_error_model import ForbiddenErrorModel
     from .framework_item import FrameworkItem
     from .geographic_region_count import GeographicRegionCount
@@ -191,7 +191,6 @@ if typing.TYPE_CHECKING:
     from .inference_timeseries_response_v3timeseries_item import InferenceTimeseriesResponseV3TimeseriesItem
     from .interaction_evaluation_detection import InteractionEvaluationDetection
     from .interaction_evaluation_outcome import InteractionEvaluationOutcome
-    from .interaction_evaluation_outcome_action import InteractionEvaluationOutcomeAction
     from .interaction_evaluation_outcome_effective_interaction import InteractionEvaluationOutcomeEffectiveInteraction
     from .interaction_evaluation_project_context import InteractionEvaluationProjectContext
     from .interaction_evaluation_request_metadata import InteractionEvaluationRequestMetadata
@@ -206,7 +205,6 @@ if typing.TYPE_CHECKING:
     from .interactions_output import InteractionsOutput
     from .interactions_text_content import InteractionsTextContent
     from .internal_server_error_body import InternalServerErrorBody
-    from .is_default_project import IsDefaultProject
     from .job_base import JobBase
     from .job_base_failures_item import JobBaseFailuresItem
     from .keras_file_attributes import KerasFileAttributes
@@ -233,9 +231,11 @@ if typing.TYPE_CHECKING:
     from .list_policy_packs_request_detection_rule_id import ListPolicyPacksRequestDetectionRuleId
     from .list_policy_packs_request_is_enabled import ListPolicyPacksRequestIsEnabled
     from .list_policy_packs_request_type import ListPolicyPacksRequestType
+    from .list_projects_request_alias import ListProjectsRequestAlias
     from .list_projects_request_name import ListProjectsRequestName
     from .list_projects_request_policy_id import ListProjectsRequestPolicyId
     from .list_projects_request_policy_pack_id import ListProjectsRequestPolicyPackId
+    from .list_projects_request_risk_level import ListProjectsRequestRiskLevel
     from .list_projects_request_rule_set_id import ListProjectsRequestRuleSetId
     from .list_red_team_request_project_id import ListRedTeamRequestProjectId
     from .list_red_team_v2request_project_id import ListRedTeamV2RequestProjectId
@@ -322,7 +322,6 @@ if typing.TYPE_CHECKING:
     from .policy_pack_write_request import PolicyPackWriteRequest
     from .policy_pack_write_request_settings_item import PolicyPackWriteRequestSettingsItem
     from .policy_status import PolicyStatus
-    from .precondition_failed_error_body import PreconditionFailedErrorBody
     from .problem_details import ProblemDetails
     from .problem_details_errors_item import ProblemDetailsErrorsItem
     from .problem_details_v2 import ProblemDetailsV2
@@ -333,10 +332,9 @@ if typing.TYPE_CHECKING:
     from .project_alias import ProjectAlias
     from .project_details import ProjectDetails
     from .project_details_escalation_details import ProjectDetailsEscalationDetails
-    from .project_details_risk_level import ProjectDetailsRiskLevel
-    from .project_details_risk_level_zero import ProjectDetailsRiskLevelZero
     from .project_id import ProjectId
     from .project_policy_pack import ProjectPolicyPack
+    from .project_risk_level import ProjectRiskLevel
     from .prompt_set_reference_status import PromptSetReferenceStatus
     from .prompt_set_status import PromptSetStatus
     from .prompt_set_summary import PromptSetSummary
@@ -533,9 +531,11 @@ if typing.TYPE_CHECKING:
     from .rule_set import RuleSet
     from .rule_set_details import RuleSetDetails
     from .rule_set_id import RuleSetId
+    from .rule_set_request import RuleSetRequest
     from .rule_set_response import RuleSetResponse
     from .rule_set_settings_id_collection import RuleSetSettingsIdCollection
     from .rule_set_settings_id_collection_settings_item import RuleSetSettingsIdCollectionSettingsItem
+    from .runtime_action import RuntimeAction
     from .saml_identity_provider import SamlIdentityProvider
     from .saml_service_provider import SamlServiceProvider
     from .saml_signing_certificate import SamlSigningCertificate
@@ -615,12 +615,14 @@ if typing.TYPE_CHECKING:
     from .sensor_sor_query_request_order_dir import SensorSorQueryRequestOrderDir
     from .sensor_sor_query_response import SensorSorQueryResponse
     from .sensor_sor_update_response_model import SensorSorUpdateResponseModel
+    from .service_error import ServiceError
     from .settings import Settings
     from .settings_details import SettingsDetails
     from .settings_details_with_schema import SettingsDetailsWithSchema
     from .settings_details_with_schema_json_schema import SettingsDetailsWithSchemaJsonSchema
     from .settings_details_with_schema_json_schema_schema import SettingsDetailsWithSchemaJsonSchemaSchema
     from .settings_id import SettingsId
+    from .settings_overlay import SettingsOverlay
     from .severity_mapping import SeverityMapping
     from .short_lived_token_response import ShortLivedTokenResponse
     from .source import Source
@@ -684,6 +686,7 @@ if typing.TYPE_CHECKING:
     from .target_model import TargetModel
     from .target_model_response import TargetModelResponse
     from .text_part import TextPart
+    from .threat_level import ThreatLevel
     from .threat_modeling_list_results_response import ThreatModelingListResultsResponse
     from .threat_modeling_report import ThreatModelingReport
     from .threat_modeling_result import ThreatModelingResult
@@ -716,7 +719,6 @@ if typing.TYPE_CHECKING:
     from .triage_report import TriageReport
     from .triage_report_totals import TriageReportTotals
     from .triage_runtime_session_reference import TriageRuntimeSessionReference
-    from .triage_severity import TriageSeverity
     from .triage_severity_count import TriageSeverityCount
     from .triage_source import TriageSource
     from .triage_source_event import TriageSourceEvent
@@ -731,6 +733,7 @@ if typing.TYPE_CHECKING:
     from .triage_unlinked_reference import TriageUnlinkedReference
     from .unknown_file_attributes import UnknownFileAttributes
     from .unprocessable_entity_error_body import UnprocessableEntityErrorBody
+    from .upsert_rule_set_settings_result import UpsertRuleSetSettingsResult
     from .use_policy import UsePolicy
     from .user import User
     from .user_base import UserBase
@@ -779,7 +782,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssetFilterV2RelatedTo": ".asset_filter_v2related_to",
     "AssetGraphNode": ".asset_graph_node",
     "AssetGraphRelationship": ".asset_graph_relationship",
-    "AssetId": ".asset_id",
     "AssetScan": ".asset_scan",
     "AssetScanStatus": ".asset_scan_status",
     "AssetScanTriggerResponse": ".asset_scan_trigger_response",
@@ -863,6 +865,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FilterFacetsResponse": ".filter_facets_response",
     "FiltersAssetsRequestAnnotatingService": ".filters_assets_request_annotating_service",
     "FiltersAssetsRequestProjectId": ".filters_assets_request_project_id",
+    "ForbiddenErrorBody": ".forbidden_error_body",
     "ForbiddenErrorModel": ".forbidden_error_model",
     "FrameworkItem": ".framework_item",
     "GeographicRegionCount": ".geographic_region_count",
@@ -921,7 +924,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InferenceTimeseriesResponseV3TimeseriesItem": ".inference_timeseries_response_v3timeseries_item",
     "InteractionEvaluationDetection": ".interaction_evaluation_detection",
     "InteractionEvaluationOutcome": ".interaction_evaluation_outcome",
-    "InteractionEvaluationOutcomeAction": ".interaction_evaluation_outcome_action",
     "InteractionEvaluationOutcomeEffectiveInteraction": ".interaction_evaluation_outcome_effective_interaction",
     "InteractionEvaluationProjectContext": ".interaction_evaluation_project_context",
     "InteractionEvaluationRequestMetadata": ".interaction_evaluation_request_metadata",
@@ -936,7 +938,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InteractionsOutput": ".interactions_output",
     "InteractionsTextContent": ".interactions_text_content",
     "InternalServerErrorBody": ".internal_server_error_body",
-    "IsDefaultProject": ".is_default_project",
     "JobBase": ".job_base",
     "JobBaseFailuresItem": ".job_base_failures_item",
     "KerasFileAttributes": ".keras_file_attributes",
@@ -963,9 +964,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListPolicyPacksRequestDetectionRuleId": ".list_policy_packs_request_detection_rule_id",
     "ListPolicyPacksRequestIsEnabled": ".list_policy_packs_request_is_enabled",
     "ListPolicyPacksRequestType": ".list_policy_packs_request_type",
+    "ListProjectsRequestAlias": ".list_projects_request_alias",
     "ListProjectsRequestName": ".list_projects_request_name",
     "ListProjectsRequestPolicyId": ".list_projects_request_policy_id",
     "ListProjectsRequestPolicyPackId": ".list_projects_request_policy_pack_id",
+    "ListProjectsRequestRiskLevel": ".list_projects_request_risk_level",
     "ListProjectsRequestRuleSetId": ".list_projects_request_rule_set_id",
     "ListRedTeamRequestProjectId": ".list_red_team_request_project_id",
     "ListRedTeamV2RequestProjectId": ".list_red_team_v2request_project_id",
@@ -1052,7 +1055,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PolicyPackWriteRequest": ".policy_pack_write_request",
     "PolicyPackWriteRequestSettingsItem": ".policy_pack_write_request_settings_item",
     "PolicyStatus": ".policy_status",
-    "PreconditionFailedErrorBody": ".precondition_failed_error_body",
     "ProblemDetails": ".problem_details",
     "ProblemDetailsErrorsItem": ".problem_details_errors_item",
     "ProblemDetailsV2": ".problem_details_v2",
@@ -1063,10 +1065,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProjectAlias": ".project_alias",
     "ProjectDetails": ".project_details",
     "ProjectDetailsEscalationDetails": ".project_details_escalation_details",
-    "ProjectDetailsRiskLevel": ".project_details_risk_level",
-    "ProjectDetailsRiskLevelZero": ".project_details_risk_level_zero",
     "ProjectId": ".project_id",
     "ProjectPolicyPack": ".project_policy_pack",
+    "ProjectRiskLevel": ".project_risk_level",
     "PromptSetReferenceStatus": ".prompt_set_reference_status",
     "PromptSetStatus": ".prompt_set_status",
     "PromptSetSummary": ".prompt_set_summary",
@@ -1257,9 +1258,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RuleSet": ".rule_set",
     "RuleSetDetails": ".rule_set_details",
     "RuleSetId": ".rule_set_id",
+    "RuleSetRequest": ".rule_set_request",
     "RuleSetResponse": ".rule_set_response",
     "RuleSetSettingsIdCollection": ".rule_set_settings_id_collection",
     "RuleSetSettingsIdCollectionSettingsItem": ".rule_set_settings_id_collection_settings_item",
+    "RuntimeAction": ".runtime_action",
     "SamlIdentityProvider": ".saml_identity_provider",
     "SamlServiceProvider": ".saml_service_provider",
     "SamlSigningCertificate": ".saml_signing_certificate",
@@ -1335,12 +1338,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SensorSorQueryRequestOrderDir": ".sensor_sor_query_request_order_dir",
     "SensorSorQueryResponse": ".sensor_sor_query_response",
     "SensorSorUpdateResponseModel": ".sensor_sor_update_response_model",
+    "ServiceError": ".service_error",
     "Settings": ".settings",
     "SettingsDetails": ".settings_details",
     "SettingsDetailsWithSchema": ".settings_details_with_schema",
     "SettingsDetailsWithSchemaJsonSchema": ".settings_details_with_schema_json_schema",
     "SettingsDetailsWithSchemaJsonSchemaSchema": ".settings_details_with_schema_json_schema_schema",
     "SettingsId": ".settings_id",
+    "SettingsOverlay": ".settings_overlay",
     "SeverityMapping": ".severity_mapping",
     "ShortLivedTokenResponse": ".short_lived_token_response",
     "Source": ".source",
@@ -1406,6 +1411,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetModel": ".target_model",
     "TargetModelResponse": ".target_model_response",
     "TextPart": ".text_part",
+    "ThreatLevel": ".threat_level",
     "ThreatModelingListResultsResponse": ".threat_modeling_list_results_response",
     "ThreatModelingReport": ".threat_modeling_report",
     "ThreatModelingResult": ".threat_modeling_result",
@@ -1438,7 +1444,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TriageReport": ".triage_report",
     "TriageReportTotals": ".triage_report_totals",
     "TriageRuntimeSessionReference": ".triage_runtime_session_reference",
-    "TriageSeverity": ".triage_severity",
     "TriageSeverityCount": ".triage_severity_count",
     "TriageSource": ".triage_source",
     "TriageSourceEvent": ".triage_source_event",
@@ -1451,6 +1456,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TriageUnlinkedReference": ".triage_unlinked_reference",
     "UnknownFileAttributes": ".unknown_file_attributes",
     "UnprocessableEntityErrorBody": ".unprocessable_entity_error_body",
+    "UpsertRuleSetSettingsResult": ".upsert_rule_set_settings_result",
     "UsePolicy": ".use_policy",
     "User": ".user",
     "UserBase": ".user_base",
@@ -1523,7 +1529,6 @@ __all__ = [
     "AssetFilterV2RelatedTo",
     "AssetGraphNode",
     "AssetGraphRelationship",
-    "AssetId",
     "AssetScan",
     "AssetScanStatus",
     "AssetScanTriggerResponse",
@@ -1607,6 +1612,7 @@ __all__ = [
     "FilterFacetsResponse",
     "FiltersAssetsRequestAnnotatingService",
     "FiltersAssetsRequestProjectId",
+    "ForbiddenErrorBody",
     "ForbiddenErrorModel",
     "FrameworkItem",
     "GeographicRegionCount",
@@ -1665,7 +1671,6 @@ __all__ = [
     "InferenceTimeseriesResponseV3TimeseriesItem",
     "InteractionEvaluationDetection",
     "InteractionEvaluationOutcome",
-    "InteractionEvaluationOutcomeAction",
     "InteractionEvaluationOutcomeEffectiveInteraction",
     "InteractionEvaluationProjectContext",
     "InteractionEvaluationRequestMetadata",
@@ -1680,7 +1685,6 @@ __all__ = [
     "InteractionsOutput",
     "InteractionsTextContent",
     "InternalServerErrorBody",
-    "IsDefaultProject",
     "JobBase",
     "JobBaseFailuresItem",
     "KerasFileAttributes",
@@ -1707,9 +1711,11 @@ __all__ = [
     "ListPolicyPacksRequestDetectionRuleId",
     "ListPolicyPacksRequestIsEnabled",
     "ListPolicyPacksRequestType",
+    "ListProjectsRequestAlias",
     "ListProjectsRequestName",
     "ListProjectsRequestPolicyId",
     "ListProjectsRequestPolicyPackId",
+    "ListProjectsRequestRiskLevel",
     "ListProjectsRequestRuleSetId",
     "ListRedTeamRequestProjectId",
     "ListRedTeamV2RequestProjectId",
@@ -1796,7 +1802,6 @@ __all__ = [
     "PolicyPackWriteRequest",
     "PolicyPackWriteRequestSettingsItem",
     "PolicyStatus",
-    "PreconditionFailedErrorBody",
     "ProblemDetails",
     "ProblemDetailsErrorsItem",
     "ProblemDetailsV2",
@@ -1807,10 +1812,9 @@ __all__ = [
     "ProjectAlias",
     "ProjectDetails",
     "ProjectDetailsEscalationDetails",
-    "ProjectDetailsRiskLevel",
-    "ProjectDetailsRiskLevelZero",
     "ProjectId",
     "ProjectPolicyPack",
+    "ProjectRiskLevel",
     "PromptSetReferenceStatus",
     "PromptSetStatus",
     "PromptSetSummary",
@@ -2001,9 +2005,11 @@ __all__ = [
     "RuleSet",
     "RuleSetDetails",
     "RuleSetId",
+    "RuleSetRequest",
     "RuleSetResponse",
     "RuleSetSettingsIdCollection",
     "RuleSetSettingsIdCollectionSettingsItem",
+    "RuntimeAction",
     "SamlIdentityProvider",
     "SamlServiceProvider",
     "SamlSigningCertificate",
@@ -2079,12 +2085,14 @@ __all__ = [
     "SensorSorQueryRequestOrderDir",
     "SensorSorQueryResponse",
     "SensorSorUpdateResponseModel",
+    "ServiceError",
     "Settings",
     "SettingsDetails",
     "SettingsDetailsWithSchema",
     "SettingsDetailsWithSchemaJsonSchema",
     "SettingsDetailsWithSchemaJsonSchemaSchema",
     "SettingsId",
+    "SettingsOverlay",
     "SeverityMapping",
     "ShortLivedTokenResponse",
     "Source",
@@ -2150,6 +2158,7 @@ __all__ = [
     "TargetModel",
     "TargetModelResponse",
     "TextPart",
+    "ThreatLevel",
     "ThreatModelingListResultsResponse",
     "ThreatModelingReport",
     "ThreatModelingResult",
@@ -2182,7 +2191,6 @@ __all__ = [
     "TriageReport",
     "TriageReportTotals",
     "TriageRuntimeSessionReference",
-    "TriageSeverity",
     "TriageSeverityCount",
     "TriageSource",
     "TriageSourceEvent",
@@ -2195,6 +2203,7 @@ __all__ = [
     "TriageUnlinkedReference",
     "UnknownFileAttributes",
     "UnprocessableEntityErrorBody",
+    "UpsertRuleSetSettingsResult",
     "UsePolicy",
     "User",
     "UserBase",

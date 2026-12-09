@@ -7,6 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ProjectDetailsEscalationDetails(UniversalBaseModel):
+    """
+    On update, an omitted object removes the stored values.
+    """
+
     owner_contact: typing.Optional[str] = None
     team: typing.Optional[str] = None
     notes: typing.Optional[str] = None

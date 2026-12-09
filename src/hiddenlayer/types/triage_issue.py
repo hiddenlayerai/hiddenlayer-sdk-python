@@ -5,8 +5,8 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .threat_level import ThreatLevel
 from .triage_note import TriageNote
-from .triage_severity import TriageSeverity
 from .triage_source import TriageSource
 from .triage_source_reference import TriageSourceReference
 from .triage_status import TriageStatus
@@ -18,7 +18,7 @@ class TriageIssue(UniversalBaseModel):
     Human-readable triage issue identifier
     """
 
-    severity: TriageSeverity
+    severity: ThreatLevel
     status: TriageStatus
     description: str = pydantic.Field()
     """

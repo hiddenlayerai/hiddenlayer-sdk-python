@@ -63,16 +63,16 @@ class RawPolicyPacksClient:
         Parameters
         ----------
         q : typing.Optional[str]
-            Search policy pack name and description
+            Search policy pack name and description. The search is not case-sensitive and matches part of a value.
 
         type : typing.Optional[ListPolicyPacksRequestType]
-            Filter policy packs by type
+            Filter policy packs by type. For `in`, repeat the key or comma-separate the values.
 
         is_enabled : typing.Optional[ListPolicyPacksRequestIsEnabled]
             Filter policy packs by whether at least one project in the tenant uses the pack
 
         detection_rule_id : typing.Optional[ListPolicyPacksRequestDetectionRuleId]
-            Filter to policy definitions or policy packs that reference detection rule(s)
+            Filter to policy packs that use any of the given detection rules to block or detect. For `in`, repeat the key or comma-separate the values.
 
         limit : typing.Optional[Limit]
             Limit the number of items returned
@@ -81,7 +81,7 @@ class RawPolicyPacksClient:
             Cursor for pagination, used to navigate through pages of results
 
         sort : typing.Optional[str]
-            Sort by name, ascending (+) or descending (-)
+            Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -209,15 +209,15 @@ class RawPolicyPacksClient:
             Display name, unique per tenant among custom packs
 
         settings : typing.Sequence[PolicyPackWriteRequestSettingsItem]
-            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry.
+            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry. Each `settings_id` can occur only one time.
 
         description : typing.Optional[str]
 
         rule_pack_ids : typing.Optional[typing.Sequence[str]]
-            Rule packs to apply. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
+            Rule packs to apply. The pack uses the latest version of each rule pack. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
 
         individual_rules : typing.Optional[typing.Sequence[PolicyPackRuleAssignment]]
-            Rules to add individually, in display order; a rule's action here overrides its rule pack's
+            Rules to add individually, in display order; a rule's action here overrides its rule pack's. Each `detection_rule_id` can occur only one time.
 
         redact : typing.Optional[RedactConfig]
 
@@ -490,6 +490,17 @@ class RawPolicyPacksClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 403:
                 raise ForbiddenError(
                     headers=dict(_response.headers),
@@ -569,15 +580,15 @@ class RawPolicyPacksClient:
             Display name, unique per tenant among custom packs
 
         settings : typing.Sequence[PolicyPackWriteRequestSettingsItem]
-            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry.
+            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry. Each `settings_id` can occur only one time.
 
         description : typing.Optional[str]
 
         rule_pack_ids : typing.Optional[typing.Sequence[str]]
-            Rule packs to apply. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
+            Rule packs to apply. The pack uses the latest version of each rule pack. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
 
         individual_rules : typing.Optional[typing.Sequence[PolicyPackRuleAssignment]]
-            Rules to add individually, in display order; a rule's action here overrides its rule pack's
+            Rules to add individually, in display order; a rule's action here overrides its rule pack's. Each `detection_rule_id` can occur only one time.
 
         redact : typing.Optional[RedactConfig]
 
@@ -737,6 +748,17 @@ class RawPolicyPacksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 403:
                 raise ForbiddenError(
                     headers=dict(_response.headers),
@@ -826,16 +848,16 @@ class AsyncRawPolicyPacksClient:
         Parameters
         ----------
         q : typing.Optional[str]
-            Search policy pack name and description
+            Search policy pack name and description. The search is not case-sensitive and matches part of a value.
 
         type : typing.Optional[ListPolicyPacksRequestType]
-            Filter policy packs by type
+            Filter policy packs by type. For `in`, repeat the key or comma-separate the values.
 
         is_enabled : typing.Optional[ListPolicyPacksRequestIsEnabled]
             Filter policy packs by whether at least one project in the tenant uses the pack
 
         detection_rule_id : typing.Optional[ListPolicyPacksRequestDetectionRuleId]
-            Filter to policy definitions or policy packs that reference detection rule(s)
+            Filter to policy packs that use any of the given detection rules to block or detect. For `in`, repeat the key or comma-separate the values.
 
         limit : typing.Optional[Limit]
             Limit the number of items returned
@@ -844,7 +866,7 @@ class AsyncRawPolicyPacksClient:
             Cursor for pagination, used to navigate through pages of results
 
         sort : typing.Optional[str]
-            Sort by name, ascending (+) or descending (-)
+            Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -975,15 +997,15 @@ class AsyncRawPolicyPacksClient:
             Display name, unique per tenant among custom packs
 
         settings : typing.Sequence[PolicyPackWriteRequestSettingsItem]
-            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry.
+            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry. Each `settings_id` can occur only one time.
 
         description : typing.Optional[str]
 
         rule_pack_ids : typing.Optional[typing.Sequence[str]]
-            Rule packs to apply. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
+            Rule packs to apply. The pack uses the latest version of each rule pack. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
 
         individual_rules : typing.Optional[typing.Sequence[PolicyPackRuleAssignment]]
-            Rules to add individually, in display order; a rule's action here overrides its rule pack's
+            Rules to add individually, in display order; a rule's action here overrides its rule pack's. Each `detection_rule_id` can occur only one time.
 
         redact : typing.Optional[RedactConfig]
 
@@ -1256,6 +1278,17 @@ class AsyncRawPolicyPacksClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 403:
                 raise ForbiddenError(
                     headers=dict(_response.headers),
@@ -1335,15 +1368,15 @@ class AsyncRawPolicyPacksClient:
             Display name, unique per tenant among custom packs
 
         settings : typing.Sequence[PolicyPackWriteRequestSettingsItem]
-            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry.
+            Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry. Each `settings_id` can occur only one time.
 
         description : typing.Optional[str]
 
         rule_pack_ids : typing.Optional[typing.Sequence[str]]
-            Rule packs to apply. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
+            Rule packs to apply. The pack uses the latest version of each rule pack. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
 
         individual_rules : typing.Optional[typing.Sequence[PolicyPackRuleAssignment]]
-            Rules to add individually, in display order; a rule's action here overrides its rule pack's
+            Rules to add individually, in display order; a rule's action here overrides its rule pack's. Each `detection_rule_id` can occur only one time.
 
         redact : typing.Optional[RedactConfig]
 
@@ -1503,6 +1536,17 @@ class AsyncRawPolicyPacksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 403:
                 raise ForbiddenError(
                     headers=dict(_response.headers),

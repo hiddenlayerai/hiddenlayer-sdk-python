@@ -7,10 +7,9 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from . import projects, rule_sets
-    from .projects import GetProjectsResponse, ListProjectsResponse
+    from .projects import ListProjectsResponse
     from .rule_sets import ListRuleSetsRequestFeature, ListRuleSetsResponse
 _dynamic_imports: typing.Dict[str, str] = {
-    "GetProjectsResponse": ".projects",
     "ListProjectsResponse": ".projects",
     "ListRuleSetsRequestFeature": ".rule_sets",
     "ListRuleSetsResponse": ".rule_sets",
@@ -40,11 +39,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = [
-    "GetProjectsResponse",
-    "ListProjectsResponse",
-    "ListRuleSetsRequestFeature",
-    "ListRuleSetsResponse",
-    "projects",
-    "rule_sets",
-]
+__all__ = ["ListProjectsResponse", "ListRuleSetsRequestFeature", "ListRuleSetsResponse", "projects", "rule_sets"]

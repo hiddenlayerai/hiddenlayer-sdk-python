@@ -4,7 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .triage_severity import TriageSeverity
+from .threat_level import ThreatLevel
 
 
 class InteractionEvaluationDetection(UniversalBaseModel):
@@ -17,15 +17,15 @@ class InteractionEvaluationDetection(UniversalBaseModel):
 
     rule_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The unique identifier for the detection rule that produced this detection.
+    The ID of the detection rule.
     """
 
     rule_name: str = pydantic.Field()
     """
-    The human-readable name of the detection rule (e.g., prompt_injection, sensitive_pii_exposed).
+    The human-readable name of the detection rule.
     """
 
-    risk_level: TriageSeverity = pydantic.Field()
+    risk_level: ThreatLevel = pydantic.Field()
     """
     Categorical risk level for this detection.
     """

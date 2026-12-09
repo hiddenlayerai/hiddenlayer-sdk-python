@@ -1609,7 +1609,7 @@ client.prompt_analyzer.create(
 </details>
 
 ## Runtime
-<details><summary><code>client.runtime.<a href="src/hiddenlayer/runtime/client.py#L32-L142">evaluate_interaction</a>(...) -> InteractionEvaluationResponse</code></summary>
+<details><summary><code>client.runtime.<a href="src/hiddenlayer/runtime/client.py#L32-L146">evaluate_interaction</a>(...) -> InteractionEvaluationResponse</code></summary>
 <dl>
 <dd>
 
@@ -1644,6 +1644,10 @@ Returns the canonicalized interaction (`evaluated_interaction`): its messages
 with per-message signals and findings attached. Also returns the policy
 outcome, which carries the enforcement action, threat level, any detections,
 and the effective payload the caller should forward (`outcome.effective_interaction`).
+For a `BLOCK` action, the effective payload is not changed. The caller must stop the interaction.
+
+When `HL-Project-Id` is absent, or does not identify a project of the tenant, the evaluation
+uses the default project of the tenant.
 
 Use this endpoint when you need full evaluation results. For inline pass-through
 (provider request/response payloads returned in the same provider format), use
@@ -1760,7 +1764,7 @@ constraints.
 </dl>
 </details>
 
-<details><summary><code>client.runtime.<a href="src/hiddenlayer/runtime/client.py#L144-L224">evaluate_request</a>(...) -> ProviderPayload</code></summary>
+<details><summary><code>client.runtime.<a href="src/hiddenlayer/runtime/client.py#L148-L228">evaluate_request</a>(...) -> ProviderPayload</code></summary>
 <dl>
 <dd>
 
@@ -1881,7 +1885,7 @@ single session. The identifier should be unique across the all sessions.
 </dl>
 </details>
 
-<details><summary><code>client.runtime.<a href="src/hiddenlayer/runtime/client.py#L226-L315">evaluate_response</a>(...) -> ProviderPayload</code></summary>
+<details><summary><code>client.runtime.<a href="src/hiddenlayer/runtime/client.py#L230-L319">evaluate_response</a>(...) -> ProviderPayload</code></summary>
 <dl>
 <dd>
 
@@ -3245,7 +3249,7 @@ client.access.permissions.list()
 </details>
 
 ## Access Tokens
-<details><summary><code>client.access.tokens.<a href="src/hiddenlayer/access/tokens/client.py#L26-L51">short_lived</a>() -> ShortLivedTokenResponse</code></summary>
+<details><summary><code>client.access.tokens.<a href="src/hiddenlayer/access/tokens/client.py#L26-L55">short_lived</a>() -> ShortLivedTokenResponse</code></summary>
 <dl>
 <dd>
 
@@ -3258,6 +3262,10 @@ client.access.permissions.list()
 <dd>
 
 Exchange a valid user access token for a short-lived JWT with minimal scopes. This endpoint is suitable for scenarios where a long-lived or broad-scope token is inappropriate. A typical use case is authenticating WebSocket connections, where the token may be passed via query parameters.
+
+The short-lived token contains no permission scopes. It contains the tenant from the `X-Tenant-Id` header. The token has a default lifetime of 30 seconds.
+
+Only a user can call this operation. The operation returns 403 for a Static API Key. It returns 401 when the tenant does not exist.
 </dd>
 </dl>
 </dd>
@@ -7466,9 +7474,23 @@ client.audit.activity_types.list()
 </details>
 
 ## Compliance Projects
-<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L43-L128">list</a>(...) -> ListProjectsResponse</code></summary>
+<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L42-L143">list</a>(...) -> ListProjectsResponse</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+To get more than one page, set `sort`. Then send only the `cursor` value from the response to get the next page.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -7506,7 +7528,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**name:** `typing.Optional[ListProjectsRequestName]` — filter by the name
+**name:** `typing.Optional[ListProjectsRequestName]` — Filter by project name, without regard to case. `contains` matches a part of the name.
     
 </dd>
 </dl>
@@ -7514,7 +7536,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**q:** `typing.Optional[str]` — Default search parameter for general searching
+**alias:** `typing.Optional[ListProjectsRequestAlias]` — Filter by project alias, without regard to case. `contains` matches a part of the alias.
     
 </dd>
 </dl>
@@ -7522,7 +7544,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**default:** `typing.Optional[str]` — Return only the default project for the querying tenant
+**risk_level:** `typing.Optional[ListProjectsRequestRiskLevel]` — Deprecated. Filter by risk level. For `in`, separate the values with commas in one parameter.
     
 </dd>
 </dl>
@@ -7530,7 +7552,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**rule_set_id:** `typing.Optional[ListProjectsRequestRuleSetId]` — filter by rule set ID
+**default:** `typing.Optional[str]` — Return only the default project of the tenant. The service uses the presence of this parameter and ignores its value.
     
 </dd>
 </dl>
@@ -7538,7 +7560,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**policy_id:** `typing.Optional[ListProjectsRequestPolicyId]` — filter by policy ID
+**rule_set_id:** `typing.Optional[ListProjectsRequestRuleSetId]` — Filter by ruleset ID. For `in`, separate the values with commas in one parameter.
     
 </dd>
 </dl>
@@ -7546,7 +7568,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**policy_pack_id:** `typing.Optional[ListProjectsRequestPolicyPackId]` — filter by policy pack ID
+**policy_id:** `typing.Optional[ListProjectsRequestPolicyId]` — Filter by policy ID. For `in`, separate the values with commas in one parameter.
     
 </dd>
 </dl>
@@ -7554,7 +7576,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[Limit]` — Limit the number of items returned
+**policy_pack_id:** `typing.Optional[ListProjectsRequestPolicyPackId]` — Filter by policy pack ID. For `in`, separate the values with commas in one parameter.
     
 </dd>
 </dl>
@@ -7562,7 +7584,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**cursor:** `typing.Optional[str]` — Cursor for pagination, used to navigate through pages of results
+**limit:** `typing.Optional[int]` — The maximum number of projects in the page. A value of 0 or less gives the default value.
     
 </dd>
 </dl>
@@ -7570,7 +7592,11 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**sort:** `typing.Optional[str]` — allow sorting by name, modified_at or detection_count, ascending (+) or the default descending (-). detection_count is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM or LOW between the response's `detection_count_start_at` and `detection_count_end_at`, 0 when it has none; ties sort by name, then project ID. Every page of one listing keeps the first page's window; a detection that arrives late but is dated inside it can still move a project between pages.
+**cursor:** `typing.Optional[str]` 
+
+A `first`, `prev`, or `next` value from a previous response.
+The cursor keeps the filters, `sort`, and `limit` of the first request.
+In a request that has a cursor, the service ignores all other query parameters, except `default`.
     
 </dd>
 </dl>
@@ -7578,7 +7604,26 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-**detection_count_start_at:** `typing.Optional[datetime.datetime]` — Start of the detection_count window; used only when sorting by detection_count. Must not be in the future or more than 8 days ago; fractional seconds are dropped. Defaults to midnight UTC 6 days ago.
+**sort:** `typing.Optional[str]` 
+
+Sort by `name`, `modified_at`, or `detection_count`. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+Without this parameter, the service sorts by name in ascending order.
+`detection_count` is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM, or LOW between
+`detection_count_start_at` and `detection_count_end_at` in the response. A project with no events has a count of 0.
+Ties sort by name, then by project ID. Each page of one listing uses the window of the first page.
+A detection that arrives late, but has a time inside the window, can move a project to a different page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**detection_count_start_at:** `typing.Optional[datetime.datetime]` 
+
+The start of the `detection_count` window. The service uses this parameter only when it sorts by `detection_count`.
+The value must not be in the future or more than 8 days ago. The service removes fractional seconds.
+The default is midnight UTC 6 days ago.
     
 </dd>
 </dl>
@@ -7598,7 +7643,7 @@ client.compliance.projects.list(
 </dl>
 </details>
 
-<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L130-L247">create</a>(...) -> ProjectId</code></summary>
+<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L145-L274">create</a>(...) -> ProjectId</code></summary>
 <dl>
 <dd>
 
@@ -7610,7 +7655,7 @@ client.compliance.projects.list(
 <dl>
 <dd>
 
-Returns the new project ID; retrieve the project by ID to read its settings.
+Returns the new project ID. Get the project to read the ruleset, the policy, and the policy pack that the service assigned.
 </dd>
 </dl>
 </dd>
@@ -7650,15 +7695,10 @@ client.compliance.projects.create()
 <dl>
 <dd>
 
-**project_alias:** `typing.Optional[str]` — Alias to the project ID
-    
-</dd>
-</dl>
+**project_alias:** `typing.Optional[str]` 
 
-<dl>
-<dd>
-
-**tags:** `typing.Optional[typing.Dict[str, str]]` — Deprecated - use system_annotations to read system-assigned project metadata.
+Alias to the project ID. An empty value means that the project has no alias.
+The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
     
 </dd>
 </dl>
@@ -7674,14 +7714,6 @@ client.compliance.projects.create()
 <dl>
 <dd>
 
-**assets:** `typing.Optional[typing.List[AssetId]]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
 **created_at:** `typing.Optional[datetime.datetime]` 
     
 </dd>
@@ -7690,7 +7722,7 @@ client.compliance.projects.create()
 <dl>
 <dd>
 
-**created_by:** `typing.Optional[str]` 
+**created_by:** `typing.Optional[str]` — The response omits this field when the service has no user ID for the creation.
     
 </dd>
 </dl>
@@ -7706,7 +7738,7 @@ client.compliance.projects.create()
 <dl>
 <dd>
 
-**modified_by:** `typing.Optional[str]` 
+**modified_by:** `typing.Optional[str]` — The response omits this field when the service has no user ID for the last modification.
     
 </dd>
 </dl>
@@ -7725,8 +7757,14 @@ client.compliance.projects.create()
 **rule_set_id:** `typing.Optional[str]` 
 
 Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+The projects that use the Default pack also get the ruleset and the policy.
+A ruleset that the tenant cannot read returns 400.
+The response omits this field when the project has no ruleset.
     
 </dd>
 </dl>
@@ -7737,8 +7775,12 @@ On update, supplying this field with policy_pack_id returns 422. Otherwise, rule
 **policy_id:** `typing.Optional[str]` 
 
 Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+On update, an omitted value keeps the stored policy.
+A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+A policy that the tenant cannot read returns 400.
+The response omits this field when the project has no policy.
     
 </dd>
 </dl>
@@ -7748,11 +7790,11 @@ On update, supplying this field with policy_pack_id returns 422. Otherwise, it i
 
 **policy_pack_id:** `typing.Optional[str]` 
 
-Selecting a policy pack applies its ruleset and policy.
-On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+The policy pack sets the ruleset and the policy of the project.
+On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+A policy pack that the tenant cannot read returns 422.
+The response omits this field when the project has no policy pack.
     
 </dd>
 </dl>
@@ -7780,6 +7822,17 @@ On update, omission preserves the stored value; send false explicitly to disable
 <dl>
 <dd>
 
+**is_default:** `typing.Optional[bool]` 
+
+In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+In a response, the value shows whether the project is the default project of the tenant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **is_editable:** `typing.Optional[bool]` 
     
 </dd>
@@ -7788,7 +7841,7 @@ On update, omission preserves the stored value; send false explicitly to disable
 <dl>
 <dd>
 
-**escalation_details:** `typing.Optional[ProjectDetailsEscalationDetails]` 
+**escalation_details:** `typing.Optional[ProjectDetailsEscalationDetails]` — On update, an omitted object removes the stored values.
     
 </dd>
 </dl>
@@ -7796,7 +7849,10 @@ On update, omission preserves the stored value; send false explicitly to disable
 <dl>
 <dd>
 
-**risk_level:** `typing.Optional[ProjectDetailsRiskLevel]` — Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+**risk_level:** `typing.Optional[ProjectRiskLevel]` 
+
+Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
     
 </dd>
 </dl>
@@ -7816,7 +7872,7 @@ On update, omission preserves the stored value; send false explicitly to disable
 </dl>
 </details>
 
-<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L249-L277">get</a>(...) -> GetProjectsResponse</code></summary>
+<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L276-L304">get</a>(...) -> GetProjectItem</code></summary>
 <dl>
 <dd>
 
@@ -7856,7 +7912,7 @@ client.compliance.projects.get(
 <dl>
 <dd>
 
-**id:** `str` — A project ID or alias in the request URI
+**id:** `str` — A project ID or alias in the request URI. The service reads a UUID value as a project ID.
     
 </dd>
 </dl>
@@ -7876,7 +7932,7 @@ client.compliance.projects.get(
 </dl>
 </details>
 
-<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L279-L415">update</a>(...) -> ProjectId</code></summary>
+<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L306-L455">update</a>(...) -> ProjectId</code></summary>
 <dl>
 <dd>
 
@@ -7888,7 +7944,8 @@ client.compliance.projects.get(
 <dl>
 <dd>
 
-Updates an existing project and returns its ID; retrieve the project by ID to read its settings. A missing project returns 404.
+Returns the project ID. The update replaces `project_alias`, `escalation_details`, and `risk_level`, so an omitted value of these fields becomes empty.
+An omitted `rule_set_id`, `policy_id`, `policy_pack_id`, or `monitor_mode` keeps its stored value.
 </dd>
 </dl>
 </dd>
@@ -7931,7 +7988,7 @@ client.compliance.projects.update(
 <dl>
 <dd>
 
-**id:** `str` — A project ID or alias in the request URI
+**id:** `str` — A project ID or alias in the request URI. The service reads a UUID value as a project ID.
     
 </dd>
 </dl>
@@ -7955,15 +8012,10 @@ https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 <dl>
 <dd>
 
-**project_alias:** `typing.Optional[str]` — Alias to the project ID
-    
-</dd>
-</dl>
+**project_alias:** `typing.Optional[str]` 
 
-<dl>
-<dd>
-
-**tags:** `typing.Optional[typing.Dict[str, str]]` — Deprecated - use system_annotations to read system-assigned project metadata.
+Alias to the project ID. An empty value means that the project has no alias.
+The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
     
 </dd>
 </dl>
@@ -7979,14 +8031,6 @@ https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 <dl>
 <dd>
 
-**assets:** `typing.Optional[typing.List[AssetId]]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
 **created_at:** `typing.Optional[datetime.datetime]` 
     
 </dd>
@@ -7995,7 +8039,7 @@ https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 <dl>
 <dd>
 
-**created_by:** `typing.Optional[str]` 
+**created_by:** `typing.Optional[str]` — The response omits this field when the service has no user ID for the creation.
     
 </dd>
 </dl>
@@ -8011,7 +8055,7 @@ https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 <dl>
 <dd>
 
-**modified_by:** `typing.Optional[str]` 
+**modified_by:** `typing.Optional[str]` — The response omits this field when the service has no user ID for the last modification.
     
 </dd>
 </dl>
@@ -8030,8 +8074,14 @@ https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 **rule_set_id:** `typing.Optional[str]` 
 
 Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+The projects that use the Default pack also get the ruleset and the policy.
+A ruleset that the tenant cannot read returns 400.
+The response omits this field when the project has no ruleset.
     
 </dd>
 </dl>
@@ -8042,8 +8092,12 @@ On update, supplying this field with policy_pack_id returns 422. Otherwise, rule
 **policy_id:** `typing.Optional[str]` 
 
 Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+On update, an omitted value keeps the stored policy.
+A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+A policy that the tenant cannot read returns 400.
+The response omits this field when the project has no policy.
     
 </dd>
 </dl>
@@ -8053,11 +8107,11 @@ On update, supplying this field with policy_pack_id returns 422. Otherwise, it i
 
 **policy_pack_id:** `typing.Optional[str]` 
 
-Selecting a policy pack applies its ruleset and policy.
-On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+The policy pack sets the ruleset and the policy of the project.
+On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+A policy pack that the tenant cannot read returns 422.
+The response omits this field when the project has no policy pack.
     
 </dd>
 </dl>
@@ -8085,6 +8139,17 @@ On update, omission preserves the stored value; send false explicitly to disable
 <dl>
 <dd>
 
+**is_default:** `typing.Optional[bool]` 
+
+In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+In a response, the value shows whether the project is the default project of the tenant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **is_editable:** `typing.Optional[bool]` 
     
 </dd>
@@ -8093,7 +8158,7 @@ On update, omission preserves the stored value; send false explicitly to disable
 <dl>
 <dd>
 
-**escalation_details:** `typing.Optional[ProjectDetailsEscalationDetails]` 
+**escalation_details:** `typing.Optional[ProjectDetailsEscalationDetails]` — On update, an omitted object removes the stored values.
     
 </dd>
 </dl>
@@ -8101,7 +8166,10 @@ On update, omission preserves the stored value; send false explicitly to disable
 <dl>
 <dd>
 
-**risk_level:** `typing.Optional[ProjectDetailsRiskLevel]` — Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+**risk_level:** `typing.Optional[ProjectRiskLevel]` 
+
+Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
     
 </dd>
 </dl>
@@ -8121,9 +8189,23 @@ On update, omission preserves the stored value; send false explicitly to disable
 </dl>
 </details>
 
-<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L417-L444">delete</a>(...)</code></summary>
+<details><summary><code>client.compliance.projects.<a href="src/hiddenlayer/compliance/projects/client.py#L457-L489">delete</a>(...) -> typing.Dict[str, typing.Any]</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A project ID that does not exist returns 200. An alias that does not exist returns 404.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8161,7 +8243,7 @@ client.compliance.projects.delete(
 <dl>
 <dd>
 
-**id:** `str` — A UUID in the request URI
+**id:** `str` — A project ID or alias in the request URI. The service reads a UUID value as a project ID.
     
 </dd>
 </dl>
@@ -8182,9 +8264,25 @@ client.compliance.projects.delete(
 </details>
 
 ## Compliance RuleSets
-<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L41-L112">list</a>(...) -> ListRuleSetsResponse</code></summary>
+<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L41-L115">list</a>(...) -> ListRuleSetsResponse</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+- **Without `feature=pagination`**: the response contains a maximum of 1000 rulesets. The service ignores `limit`, `page_size`, and `cursor`.
+- **With `feature=pagination`**: the response contains one page of rulesets.
+- **Default ruleset**: without a `name` filter, the first item is the ruleset of the default project. This ruleset can be a built-in ruleset. The list contains no other built-in ruleset.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8223,15 +8321,11 @@ client.compliance.rule_sets.list(
 <dl>
 <dd>
 
-**name:** `typing.Optional[ListRuleSetsRequestName]` — filter by the name
-    
-</dd>
-</dl>
+**name:** `typing.Optional[ListRuleSetsRequestName]` 
 
-<dl>
-<dd>
-
-**q:** `typing.Optional[str]` — Default search parameter for general searching
+Filter by ruleset name, without regard to case. `contains` matches a part of the name.
+With `feature=pagination`, `eq` also matches a part of the name.
+The `eq` value `baseline` returns only the ruleset of the default project.
     
 </dd>
 </dl>
@@ -8255,7 +8349,7 @@ client.compliance.rule_sets.list(
 <dl>
 <dd>
 
-**page_size:** `typing.Optional[int]` — Deprecated alias for `limit`; use `limit` instead.
+**page_size:** `typing.Optional[int]` — Deprecated alias for `limit`; use `limit` instead. The service reads this parameter only when the request has no `limit`.
     
 </dd>
 </dl>
@@ -8271,7 +8365,11 @@ client.compliance.rule_sets.list(
 <dl>
 <dd>
 
-**sort:** `typing.Optional[str]` — allow sorting by name, ascending (+) or the default descending (-)
+**sort:** `typing.Optional[str]` 
+
+A comma-separated list of sort fields. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+Without `feature=pagination`, only `name` has an effect, and the default is `-name`.
+With `feature=pagination`, the default is `-modified_at,+name`.
     
 </dd>
 </dl>
@@ -8291,7 +8389,7 @@ client.compliance.rule_sets.list(
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L114-L186">create</a>(...) -> GetRuleSetItem</code></summary>
+<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L117-L168">create</a>(...) -> RuleSetId</code></summary>
 <dl>
 <dd>
 
@@ -8315,7 +8413,6 @@ client = HiddenLayer(
 
 client.compliance.rule_sets.create(
     name="name",
-    description="description",
 )
 
 ```
@@ -8332,7 +8429,7 @@ client.compliance.rule_sets.create(
 <dl>
 <dd>
 
-**request:** `RuleSetDetails` 
+**request:** `RuleSetRequest` 
     
 </dd>
 </dl>
@@ -8352,7 +8449,7 @@ client.compliance.rule_sets.create(
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L188-L216">get</a>(...) -> GetRuleSetItem</code></summary>
+<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L170-L198">get</a>(...) -> GetRuleSetItem</code></summary>
 <dl>
 <dd>
 
@@ -8412,9 +8509,23 @@ client.compliance.rule_sets.get(
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L218-L307">update</a>(...)</code></summary>
+<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L200-L271">update</a>(...) -> RuleSetId</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the ruleset ID. The update replaces `name`, `description`, and `tags`, so an omitted `description` or `tags` becomes empty.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8438,7 +8549,6 @@ client.compliance.rule_sets.update(
     id="00000000-0000-0000-0000-000000000000",
     if_unmodified_since="Sat, 29 Oct 1994 19:43:31 GMT",
     name="name",
-    description="description",
 )
 
 ```
@@ -8463,7 +8573,7 @@ client.compliance.rule_sets.update(
 <dl>
 <dd>
 
-**request:** `RuleSetDetails` 
+**request:** `RuleSetRequest` 
     
 </dd>
 </dl>
@@ -8499,9 +8609,23 @@ https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L309-L336">delete</a>(...)</code></summary>
+<details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L273-L305">delete</a>(...) -> typing.Dict[str, typing.Any]</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Also deletes each policy pack of the tenant that contains the ruleset. A ruleset ID that does not exist returns 200.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8560,9 +8684,23 @@ client.compliance.rule_sets.delete(
 </details>
 
 ## Compliance RuleSets Settings
-<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L32-L68">list</a>(...) -> ListSettingsResponse</code></summary>
+<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L33-L70">list</a>(...) -> ListSettingsResponse</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8598,7 +8736,7 @@ client.compliance.rule_sets.settings.list()
 <dl>
 <dd>
 
-**category:** `typing.Optional[ListSettingsRequestCategory]` — filter by settings category name as a query parameter
+**category:** `typing.Optional[ListSettingsRequestCategory]` — Filter by settings category name, without regard to case. `contains` matches a part of the name.
     
 </dd>
 </dl>
@@ -8606,10 +8744,7 @@ client.compliance.rule_sets.settings.list()
 <dl>
 <dd>
 
-**overlay:** `typing.Optional[str]` 
-
-specify that settings response is enriched with a JSON schema that details the
-constraints that apply for the entire object in the settings property
+**overlay:** `typing.Optional[SettingsOverlay]` — Add `json_schema` to the settings in the response.
     
 </dd>
 </dl>
@@ -8629,9 +8764,23 @@ constraints that apply for the entire object in the settings property
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L70-L114">create</a>(...) -> SettingsId</code></summary>
+<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L72-L118">create</a>(...) -> UpsertRuleSetSettingsResult</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If the ruleset already has settings for the category, the operation replaces them.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8709,9 +8858,24 @@ client.compliance.rule_sets.settings.create(
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L116-L159">get</a>(...) -> SettingsDetailsWithSchema</code></summary>
+<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L120-L178">get</a>(...) -> SettingsDetailsWithSchema</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If the ruleset has no settings for the category, the response contains the settings of the default project's ruleset.
+For the default project's ruleset, the response then contains the HiddenLayer default settings.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8734,6 +8898,7 @@ client = HiddenLayer(
 client.compliance.rule_sets.settings.get(
     id="00000000-0000-0000-0000-000000000000",
     settings_id="00000000-0000-0000-0000-000000000000",
+    if_none_match="W/\"7da7a728-f910-11e6-942a-68f728c1ba70\"",
 )
 
 ```
@@ -8766,10 +8931,23 @@ client.compliance.rule_sets.settings.get(
 <dl>
 <dd>
 
-**overlay:** `typing.Optional[str]` 
+**overlay:** `typing.Optional[SettingsOverlay]` — Add `json_schema` to the settings in the response.
+    
+</dd>
+</dl>
 
-specify that settings response is enriched with a JSON schema that details the
-constraints that apply for the entire object in the settings property
+<dl>
+<dd>
+
+**if_none_match:** `typing.Optional[str]` 
+
+The "If-None-Match" header field makes the request method conditional
+on a recipient cache or origin server either not having any current
+representation of the target resource, when the field-value is "*",
+or having a selected representation with an entity-tag that does not
+match any of those listed in the field-value.
+
+https://www.rfc-editor.org/rfc/rfc7232.html#section-3.2
     
 </dd>
 </dl>
@@ -8789,9 +8967,23 @@ constraints that apply for the entire object in the settings property
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L161-L217">update</a>(...)</code></summary>
+<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L180-L238">update</a>(...) -> UpsertRuleSetSettingsResult</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If the ruleset has no settings for the category, the operation creates them.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -8814,7 +9006,7 @@ client = HiddenLayer(
 client.compliance.rule_sets.settings.update(
     id="00000000-0000-0000-0000-000000000000",
     settings_id="00000000-0000-0000-0000-000000000000",
-    if_match="\"7da7a728-f910-11e6-942a-68f728c1ba70\"",
+    if_unmodified_since="Sat, 29 Oct 1994 19:43:31 GMT",
     settings={
         "key": "value"
     },
@@ -8858,16 +9050,15 @@ client.compliance.rule_sets.settings.update(
 <dl>
 <dd>
 
-**if_match:** `typing.Optional[str]` 
+**if_unmodified_since:** `typing.Optional[str]` 
 
-The "If-Match" header field makes the request method conditional on
-the recipient origin server either having at least one current
-representation of the target resource, when the field-value is "*",
-or having a current representation of the target resource that has an
-entity-tag matching a member of the list of entity-tags provided in
-the field-value.
+The "If-Unmodified-Since" header field makes the request method
+conditional on the selected representation's last modification date
+being earlier than or equal to the date provided in the field-value.
+This field accomplishes the same purpose as If-Match for cases where
+the user agent does not have an entity-tag for the representation.
 
-https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
+https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
     
 </dd>
 </dl>
@@ -8887,9 +9078,23 @@ https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
 </dl>
 </details>
 
-<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L219-L250">delete</a>(...)</code></summary>
+<details><summary><code>client.compliance.rule_sets.settings.<a href="src/hiddenlayer/compliance/rule_sets/settings/client.py#L240-L276">delete</a>(...) -> typing.Dict[str, typing.Any]</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Settings that do not exist return 200.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -14567,7 +14772,7 @@ client.governance.policy_packs.list(
 <dl>
 <dd>
 
-**q:** `typing.Optional[str]` — Search policy pack name and description
+**q:** `typing.Optional[str]` — Search policy pack name and description. The search is not case-sensitive and matches part of a value.
     
 </dd>
 </dl>
@@ -14575,7 +14780,7 @@ client.governance.policy_packs.list(
 <dl>
 <dd>
 
-**type:** `typing.Optional[ListPolicyPacksRequestType]` — Filter policy packs by type
+**type:** `typing.Optional[ListPolicyPacksRequestType]` — Filter policy packs by type. For `in`, repeat the key or comma-separate the values.
     
 </dd>
 </dl>
@@ -14591,7 +14796,7 @@ client.governance.policy_packs.list(
 <dl>
 <dd>
 
-**detection_rule_id:** `typing.Optional[ListPolicyPacksRequestDetectionRuleId]` — Filter to policy definitions or policy packs that reference detection rule(s)
+**detection_rule_id:** `typing.Optional[ListPolicyPacksRequestDetectionRuleId]` — Filter to policy packs that use any of the given detection rules to block or detect. For `in`, repeat the key or comma-separate the values.
     
 </dd>
 </dl>
@@ -14615,7 +14820,7 @@ client.governance.policy_packs.list(
 <dl>
 <dd>
 
-**sort:** `typing.Optional[str]` — Sort by name, ascending (+) or descending (-)
+**sort:** `typing.Optional[str]` — Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order.
     
 </dd>
 </dl>
@@ -15056,7 +15261,7 @@ client.governance.policy_packs.delete(
 </details>
 
 ## Governance RulePacks
-<details><summary><code>client.governance.rule_packs.<a href="src/hiddenlayer/governance/rule_packs/client.py#L30-L81">list</a>(...) -> ListRulePacksResponse</code></summary>
+<details><summary><code>client.governance.rule_packs.<a href="src/hiddenlayer/governance/rule_packs/client.py#L30-L83">list</a>(...) -> ListRulePacksResponse</code></summary>
 <dl>
 <dd>
 
@@ -15069,6 +15274,8 @@ client.governance.policy_packs.delete(
 <dd>
 
 [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
+
+Returns the latest version of each rule pack.
 </dd>
 </dl>
 </dd>
@@ -15110,7 +15317,7 @@ client.governance.rule_packs.list(
 <dl>
 <dd>
 
-**type:** `typing.Optional[ListRulePacksRequestType]` — Filter rule packs by type
+**type:** `typing.Optional[ListRulePacksRequestType]` — Filter rule packs by type. A rule pack that has no type does not match. For `in`, repeat the key or comma-separate the values.
     
 </dd>
 </dl>
@@ -15134,7 +15341,7 @@ client.governance.rule_packs.list(
 <dl>
 <dd>
 
-**sort:** `typing.Optional[str]` — Sort by name, ascending (+) or descending (-)
+**sort:** `typing.Optional[str]` — Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order.
     
 </dd>
 </dl>
@@ -19222,7 +19429,7 @@ client.triage.issues.list(
 <dl>
 <dd>
 
-**severity:** `typing.Optional[typing.Union[TriageSeverity, typing.Sequence[TriageSeverity]]]` — Filter issues by severity. Repeat the parameter (`severity=CRITICAL&severity=HIGH`) to match any of several.
+**severity:** `typing.Optional[typing.Union[ThreatLevel, typing.Sequence[ThreatLevel]]]` — Filter issues by severity. Repeat the parameter (`severity=CRITICAL&severity=HIGH`) to match any of several.
     
 </dd>
 </dl>
@@ -19238,7 +19445,7 @@ client.triage.issues.list(
 <dl>
 <dd>
 
-**sort:** `typing.Optional[str]` — Sort field, ascending (+) or the default descending (-). severity and status order by the ranks defined on their schemas, not alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request.
+**sort:** `typing.Optional[str]` — Sort field, ascending (+) or the default descending (-). `severity` sorts from most to least severe (`CRITICAL` first, `LOW` last), so an ascending `severity` sort returns the most severe issues first. `status` sorts by the ranks defined on `TriageStatus`. Neither sorts alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request.
     
 </dd>
 </dl>

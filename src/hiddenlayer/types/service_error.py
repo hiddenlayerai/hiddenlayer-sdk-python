@@ -6,8 +6,20 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class IsDefaultProject(UniversalBaseModel):
-    is_default: bool
+class ServiceError(UniversalBaseModel):
+    """
+    An error response that gives a short text for the HTTP status and the cause of the error.
+    """
+
+    error: str = pydantic.Field()
+    """
+    A short text for the HTTP status, for example `not found` or `unprocessable entity`.
+    """
+
+    details: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The cause of the error. Some error responses do not include this field.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -18,18 +18,18 @@ class PolicyPackWriteRequest(UniversalBaseModel):
     description: typing.Optional[str] = None
     rule_pack_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Rule packs to apply. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
+    Rule packs to apply. The pack uses the latest version of each rule pack. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead.
     """
 
     individual_rules: typing.Optional[typing.List[PolicyPackRuleAssignment]] = pydantic.Field(default=None)
     """
-    Rules to add individually, in display order; a rule's action here overrides its rule pack's
+    Rules to add individually, in display order; a rule's action here overrides its rule pack's. Each `detection_rule_id` can occur only one time.
     """
 
     redact: typing.Optional[RedactConfig] = None
     settings: typing.List[PolicyPackWriteRequestSettingsItem] = pydantic.Field()
     """
-    Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry.
+    Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry. Each `settings_id` can occur only one time.
     """
 
     if IS_PYDANTIC_V2:
