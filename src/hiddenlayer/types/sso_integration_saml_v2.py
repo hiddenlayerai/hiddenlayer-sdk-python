@@ -10,6 +10,7 @@ from .saml_service_provider import SamlServiceProvider
 from .sso_integration_base_status import SsoIntegrationBaseStatus
 from .sso_integration_managed_domains import SsoIntegrationManagedDomains
 from .sso_integration_name import SsoIntegrationName
+from .sso_integration_request_signing import SsoIntegrationRequestSigning
 from .sso_integration_saml_v2type import SsoIntegrationSamlV2Type
 
 
@@ -17,6 +18,7 @@ class SsoIntegrationSamlV2(UniversalBaseModel):
     type: SsoIntegrationSamlV2Type
     service_provider: SamlServiceProvider
     identity_provider: typing.Optional[SamlIdentityProvider] = None
+    request_signing: SsoIntegrationRequestSigning
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
     A unique identifier for the SSO Integration
