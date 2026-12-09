@@ -9,6 +9,7 @@ from hiddenlayer import (
     NotFoundError,
     PreconditionFailedError,
     ServiceUnavailableError,
+    UnauthorizedError,
     UnprocessableEntityError,
 )
 from hiddenlayer.core.jsonable_encoder import jsonable_encoder
@@ -35,9 +36,20 @@ def test_compliance_projects_list__throws_bad_request_error() -> None:
     verify_request_count(test_id, "GET", "/compliance/v1/projects", None, 1)
 
 
+def test_compliance_projects_list__throws_unauthorized_error() -> None:
+    """Test list endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "compliance.projects.list_.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.compliance.projects.list()
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/compliance/v1/projects", None, 1)
+
+
 def test_compliance_projects_list__throws_forbidden_error() -> None:
     """Test list endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "compliance.projects.list_.2"
+    test_id = "compliance.projects.list_.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.compliance.projects.list()
@@ -48,7 +60,7 @@ def test_compliance_projects_list__throws_forbidden_error() -> None:
 
 def test_compliance_projects_list__throws_unprocessable_entity_error() -> None:
     """Test list endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "compliance.projects.list_.3"
+    test_id = "compliance.projects.list_.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.compliance.projects.list()
@@ -59,7 +71,7 @@ def test_compliance_projects_list__throws_unprocessable_entity_error() -> None:
 
 def test_compliance_projects_list__throws_internal_server_error() -> None:
     """Test list endpoint error response (InternalServerError) with WireMock"""
-    test_id = "compliance.projects.list_.4"
+    test_id = "compliance.projects.list_.5"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.compliance.projects.list()
@@ -70,7 +82,7 @@ def test_compliance_projects_list__throws_internal_server_error() -> None:
 
 def test_compliance_projects_list__throws_service_unavailable_error() -> None:
     """Test list endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "compliance.projects.list_.5"
+    test_id = "compliance.projects.list_.6"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.compliance.projects.list()
@@ -98,9 +110,20 @@ def test_compliance_projects_create_throws_bad_request_error() -> None:
     verify_request_count(test_id, "POST", "/compliance/v1/projects", None, 1)
 
 
+def test_compliance_projects_create_throws_unauthorized_error() -> None:
+    """Test create endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "compliance.projects.create.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.compliance.projects.create()
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/compliance/v1/projects", None, 1)
+
+
 def test_compliance_projects_create_throws_forbidden_error() -> None:
     """Test create endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "compliance.projects.create.2"
+    test_id = "compliance.projects.create.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.compliance.projects.create()
@@ -111,7 +134,7 @@ def test_compliance_projects_create_throws_forbidden_error() -> None:
 
 def test_compliance_projects_create_throws_conflict_error() -> None:
     """Test create endpoint error response (ConflictError) with WireMock"""
-    test_id = "compliance.projects.create.3"
+    test_id = "compliance.projects.create.4"
     client = get_client(test_id)
     with pytest.raises(ConflictError) as exc_info:
         client.compliance.projects.create()
@@ -122,7 +145,7 @@ def test_compliance_projects_create_throws_conflict_error() -> None:
 
 def test_compliance_projects_create_throws_unprocessable_entity_error() -> None:
     """Test create endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "compliance.projects.create.4"
+    test_id = "compliance.projects.create.5"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.compliance.projects.create()
@@ -133,7 +156,7 @@ def test_compliance_projects_create_throws_unprocessable_entity_error() -> None:
 
 def test_compliance_projects_create_throws_internal_server_error() -> None:
     """Test create endpoint error response (InternalServerError) with WireMock"""
-    test_id = "compliance.projects.create.5"
+    test_id = "compliance.projects.create.6"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.compliance.projects.create()
@@ -144,7 +167,7 @@ def test_compliance_projects_create_throws_internal_server_error() -> None:
 
 def test_compliance_projects_create_throws_service_unavailable_error() -> None:
     """Test create endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "compliance.projects.create.6"
+    test_id = "compliance.projects.create.7"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.compliance.projects.create()
@@ -176,9 +199,22 @@ def test_compliance_projects_get_throws_bad_request_error() -> None:
     verify_request_count(test_id, "GET", "/compliance/v1/projects/id", None, 1)
 
 
+def test_compliance_projects_get_throws_unauthorized_error() -> None:
+    """Test get endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "compliance.projects.get.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.compliance.projects.get(
+            id="id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/compliance/v1/projects/id", None, 1)
+
+
 def test_compliance_projects_get_throws_forbidden_error() -> None:
     """Test get endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "compliance.projects.get.2"
+    test_id = "compliance.projects.get.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.compliance.projects.get(
@@ -191,7 +227,7 @@ def test_compliance_projects_get_throws_forbidden_error() -> None:
 
 def test_compliance_projects_get_throws_not_found_error() -> None:
     """Test get endpoint error response (NotFoundError) with WireMock"""
-    test_id = "compliance.projects.get.3"
+    test_id = "compliance.projects.get.4"
     client = get_client(test_id)
     with pytest.raises(NotFoundError) as exc_info:
         client.compliance.projects.get(
@@ -204,7 +240,7 @@ def test_compliance_projects_get_throws_not_found_error() -> None:
 
 def test_compliance_projects_get_throws_internal_server_error() -> None:
     """Test get endpoint error response (InternalServerError) with WireMock"""
-    test_id = "compliance.projects.get.4"
+    test_id = "compliance.projects.get.5"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.compliance.projects.get(
@@ -217,7 +253,7 @@ def test_compliance_projects_get_throws_internal_server_error() -> None:
 
 def test_compliance_projects_get_throws_service_unavailable_error() -> None:
     """Test get endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "compliance.projects.get.5"
+    test_id = "compliance.projects.get.6"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.compliance.projects.get(
@@ -252,9 +288,22 @@ def test_compliance_projects_update_throws_bad_request_error() -> None:
     verify_request_count(test_id, "PUT", "/compliance/v1/projects/id", None, 1)
 
 
+def test_compliance_projects_update_throws_unauthorized_error() -> None:
+    """Test update endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "compliance.projects.update.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.compliance.projects.update(
+            id="id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "PUT", "/compliance/v1/projects/id", None, 1)
+
+
 def test_compliance_projects_update_throws_forbidden_error() -> None:
     """Test update endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "compliance.projects.update.2"
+    test_id = "compliance.projects.update.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.compliance.projects.update(
@@ -267,7 +316,7 @@ def test_compliance_projects_update_throws_forbidden_error() -> None:
 
 def test_compliance_projects_update_throws_not_found_error() -> None:
     """Test update endpoint error response (NotFoundError) with WireMock"""
-    test_id = "compliance.projects.update.3"
+    test_id = "compliance.projects.update.4"
     client = get_client(test_id)
     with pytest.raises(NotFoundError) as exc_info:
         client.compliance.projects.update(
@@ -280,7 +329,7 @@ def test_compliance_projects_update_throws_not_found_error() -> None:
 
 def test_compliance_projects_update_throws_conflict_error() -> None:
     """Test update endpoint error response (ConflictError) with WireMock"""
-    test_id = "compliance.projects.update.4"
+    test_id = "compliance.projects.update.5"
     client = get_client(test_id)
     with pytest.raises(ConflictError) as exc_info:
         client.compliance.projects.update(
@@ -293,7 +342,7 @@ def test_compliance_projects_update_throws_conflict_error() -> None:
 
 def test_compliance_projects_update_throws_precondition_failed_error() -> None:
     """Test update endpoint error response (PreconditionFailedError) with WireMock"""
-    test_id = "compliance.projects.update.5"
+    test_id = "compliance.projects.update.6"
     client = get_client(test_id)
     with pytest.raises(PreconditionFailedError) as exc_info:
         client.compliance.projects.update(
@@ -306,7 +355,7 @@ def test_compliance_projects_update_throws_precondition_failed_error() -> None:
 
 def test_compliance_projects_update_throws_unprocessable_entity_error() -> None:
     """Test update endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "compliance.projects.update.6"
+    test_id = "compliance.projects.update.7"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.compliance.projects.update(
@@ -319,7 +368,7 @@ def test_compliance_projects_update_throws_unprocessable_entity_error() -> None:
 
 def test_compliance_projects_update_throws_internal_server_error() -> None:
     """Test update endpoint error response (InternalServerError) with WireMock"""
-    test_id = "compliance.projects.update.7"
+    test_id = "compliance.projects.update.8"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.compliance.projects.update(
@@ -332,7 +381,7 @@ def test_compliance_projects_update_throws_internal_server_error() -> None:
 
 def test_compliance_projects_update_throws_service_unavailable_error() -> None:
     """Test update endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "compliance.projects.update.8"
+    test_id = "compliance.projects.update.9"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.compliance.projects.update(
@@ -366,9 +415,22 @@ def test_compliance_projects_delete_throws_bad_request_error() -> None:
     verify_request_count(test_id, "DELETE", "/compliance/v1/projects/id", None, 1)
 
 
+def test_compliance_projects_delete_throws_unauthorized_error() -> None:
+    """Test delete endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "compliance.projects.delete.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.compliance.projects.delete(
+            id="id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "DELETE", "/compliance/v1/projects/id", None, 1)
+
+
 def test_compliance_projects_delete_throws_forbidden_error() -> None:
     """Test delete endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "compliance.projects.delete.2"
+    test_id = "compliance.projects.delete.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.compliance.projects.delete(
@@ -381,7 +443,7 @@ def test_compliance_projects_delete_throws_forbidden_error() -> None:
 
 def test_compliance_projects_delete_throws_not_found_error() -> None:
     """Test delete endpoint error response (NotFoundError) with WireMock"""
-    test_id = "compliance.projects.delete.3"
+    test_id = "compliance.projects.delete.4"
     client = get_client(test_id)
     with pytest.raises(NotFoundError) as exc_info:
         client.compliance.projects.delete(
@@ -394,7 +456,7 @@ def test_compliance_projects_delete_throws_not_found_error() -> None:
 
 def test_compliance_projects_delete_throws_internal_server_error() -> None:
     """Test delete endpoint error response (InternalServerError) with WireMock"""
-    test_id = "compliance.projects.delete.4"
+    test_id = "compliance.projects.delete.5"
     client = get_client(test_id)
     with pytest.raises(InternalServerError) as exc_info:
         client.compliance.projects.delete(
@@ -407,7 +469,7 @@ def test_compliance_projects_delete_throws_internal_server_error() -> None:
 
 def test_compliance_projects_delete_throws_service_unavailable_error() -> None:
     """Test delete endpoint error response (ServiceUnavailableError) with WireMock"""
-    test_id = "compliance.projects.delete.5"
+    test_id = "compliance.projects.delete.6"
     client = get_client(test_id)
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.compliance.projects.delete(
