@@ -57,8 +57,12 @@ if typing.TYPE_CHECKING:
     from .authentication_error_model import AuthenticationErrorModel
     from .available_mutations_response import AvailableMutationsResponse
     from .bad_request_error_body import BadRequestErrorBody
+    from .base_series_item import BaseSeriesItem
     from .block_config import BlockConfig
     from .bulk_evaluation_results import BulkEvaluationResults
+    from .by_rule_detections_request_project_id import ByRuleDetectionsRequestProjectId
+    from .by_rule_detections_request_requester_id import ByRuleDetectionsRequestRequesterId
+    from .by_rule_detections_request_threat_level import ByRuleDetectionsRequestThreatLevel
     from .canonical_interaction import CanonicalInteraction
     from .canonical_interaction_message import CanonicalInteractionMessage
     from .canonical_interaction_message_timestamp import CanonicalInteractionMessageTimestamp
@@ -79,6 +83,16 @@ if typing.TYPE_CHECKING:
         ContentPart_ToolUse,
     )
     from .contributor import Contributor
+    from .control_actions_response import ControlActionsResponse
+    from .control_actions_response_series_item import ControlActionsResponseSeriesItem
+    from .control_actions_response_series_item_one import ControlActionsResponseSeriesItemOne
+    from .control_actions_response_series_item_one_name import ControlActionsResponseSeriesItemOneName
+    from .control_actions_response_series_item_three import ControlActionsResponseSeriesItemThree
+    from .control_actions_response_series_item_three_name import ControlActionsResponseSeriesItemThreeName
+    from .control_actions_response_series_item_two import ControlActionsResponseSeriesItemTwo
+    from .control_actions_response_series_item_two_name import ControlActionsResponseSeriesItemTwoName
+    from .control_actions_response_series_item_zero import ControlActionsResponseSeriesItemZero
+    from .control_actions_response_series_item_zero_name import ControlActionsResponseSeriesItemZeroName
     from .conviction_timeseries_response_v2 import ConvictionTimeseriesResponseV2
     from .conviction_timeseries_response_v3 import ConvictionTimeseriesResponseV3
     from .conviction_timeseries_response_v3aggregations import ConvictionTimeseriesResponseV3Aggregations
@@ -93,13 +107,28 @@ if typing.TYPE_CHECKING:
     from .credentials_with_secret import CredentialsWithSecret
     from .credentials_without_secret import CredentialsWithoutSecret
     from .cursors import Cursors
+    from .data_point import DataPoint
+    from .date_range import DateRange
+    from .date_time_integer_series import DateTimeIntegerSeries
+    from .date_time_integer_series_data_item import DateTimeIntegerSeriesDataItem
+    from .date_time_integer_series_data_key_type import DateTimeIntegerSeriesDataKeyType
+    from .date_time_integer_series_data_value_type import DateTimeIntegerSeriesDataValueType
     from .decision_answer_part import DecisionAnswerPart
     from .decision_question_part import DecisionQuestionPart
     from .decision_type import DecisionType
     from .decision_type_zero import DecisionTypeZero
     from .deprecated_scan_properties_v3 import DeprecatedScanPropertiesV3
     from .detect_config import DetectConfig
+    from .detection import Detection
+    from .detection_risk import DetectionRisk
+    from .detection_rule import DetectionRule
+    from .detection_rule_type import DetectionRuleType
+    from .detections_by_rule_response import DetectionsByRuleResponse
+    from .detections_by_rule_response_series_item import DetectionsByRuleResponseSeriesItem
+    from .detections_by_rule_response_series_item_name import DetectionsByRuleResponseSeriesItemName
     from .embed import Embed
+    from .embedded_expression_definition import EmbeddedExpressionDefinition
+    from .embedded_policy import EmbeddedPolicy
     from .encoding_type import EncodingType
     from .enriched_analysis import EnrichedAnalysis
     from .enriched_analysis_configuration import EnrichedAnalysisConfiguration
@@ -111,6 +140,7 @@ if typing.TYPE_CHECKING:
     from .enriched_metadata import EnrichedMetadata
     from .enriched_modified_data import EnrichedModifiedData
     from .enriched_response import EnrichedResponse
+    from .enrichment_status import EnrichmentStatus
     from .eula_response_status import EulaResponseStatus
     from .eula_response_value import EulaResponseValue
     from .eula_version import EulaVersion
@@ -131,6 +161,8 @@ if typing.TYPE_CHECKING:
     from .forbidden_error_body import ForbiddenErrorBody
     from .forbidden_error_model import ForbiddenErrorModel
     from .framework_item import FrameworkItem
+    from .framework_label import FrameworkLabel
+    from .framework_mappings import FrameworkMappings
     from .geographic_region_count import GeographicRegionCount
     from .get_project_item import GetProjectItem
     from .get_rule_set_item import GetRuleSetItem
@@ -189,6 +221,17 @@ if typing.TYPE_CHECKING:
     from .inference_timeseries_response_v3 import InferenceTimeseriesResponseV3
     from .inference_timeseries_response_v3aggregations import InferenceTimeseriesResponseV3Aggregations
     from .inference_timeseries_response_v3timeseries_item import InferenceTimeseriesResponseV3TimeseriesItem
+    from .interaction_document import InteractionDocument
+    from .interaction_document_assets import InteractionDocumentAssets
+    from .interaction_document_content_part import InteractionDocumentContentPart
+    from .interaction_document_evaluation import InteractionDocumentEvaluation
+    from .interaction_document_message import InteractionDocumentMessage
+    from .interaction_document_message_timestamp import InteractionDocumentMessageTimestamp
+    from .interaction_document_message_timestamp_origin import InteractionDocumentMessageTimestampOrigin
+    from .interaction_document_metadata import InteractionDocumentMetadata
+    from .interaction_document_request import InteractionDocumentRequest
+    from .interaction_document_response import InteractionDocumentResponse
+    from .interaction_document_skill import InteractionDocumentSkill
     from .interaction_evaluation_detection import InteractionEvaluationDetection
     from .interaction_evaluation_outcome import InteractionEvaluationOutcome
     from .interaction_evaluation_outcome_effective_interaction import InteractionEvaluationOutcomeEffectiveInteraction
@@ -198,8 +241,22 @@ if typing.TYPE_CHECKING:
     from .interaction_evaluation_response_metadata import InteractionEvaluationResponseMetadata
     from .interaction_message_analysis import InteractionMessageAnalysis
     from .interaction_message_base import InteractionMessageBase
+    from .interaction_metadata_project import InteractionMetadataProject
+    from .interaction_metadata_workstation import InteractionMetadataWorkstation
+    from .interaction_metadata_workstation_user import InteractionMetadataWorkstationUser
     from .interaction_payload import InteractionPayload
     from .interaction_payload_message import InteractionPayloadMessage
+    from .interaction_query_list_response import InteractionQueryListResponse
+    from .interaction_search_filters import InteractionSearchFilters
+    from .interaction_search_filters_message_role_item import InteractionSearchFiltersMessageRoleItem
+    from .interaction_search_filters_model import InteractionSearchFiltersModel
+    from .interaction_search_filters_project_id import InteractionSearchFiltersProjectId
+    from .interaction_search_filters_provider import InteractionSearchFiltersProvider
+    from .interaction_search_filters_requester import InteractionSearchFiltersRequester
+    from .interaction_search_filters_session_id import InteractionSearchFiltersSessionId
+    from .interaction_search_filters_workstation_asset_id import InteractionSearchFiltersWorkstationAssetId
+    from .interaction_search_filters_workstation_user_asset_id import InteractionSearchFiltersWorkstationUserAssetId
+    from .interaction_skill_disposition import InteractionSkillDisposition
     from .interactions_input import InteractionsInput
     from .interactions_metadata import InteractionsMetadata
     from .interactions_output import InteractionsOutput
@@ -224,6 +281,10 @@ if typing.TYPE_CHECKING:
     from .list_cards_request_model_created import ListCardsRequestModelCreated
     from .list_cards_request_model_name import ListCardsRequestModelName
     from .list_cards_request_source import ListCardsRequestSource
+    from .list_detection_rules_request_created_at import ListDetectionRulesRequestCreatedAt
+    from .list_detection_rules_request_created_by import ListDetectionRulesRequestCreatedBy
+    from .list_detection_rules_request_rule_pack_id import ListDetectionRulesRequestRulePackId
+    from .list_detection_rules_request_type import ListDetectionRulesRequestType
     from .list_jobs_request_model_name import ListJobsRequestModelName
     from .list_jobs_request_severity import ListJobsRequestSeverity
     from .list_jobs_request_source import ListJobsRequestSource
@@ -274,6 +335,7 @@ if typing.TYPE_CHECKING:
     from .list_v3cards_request_model_created import ListV3CardsRequestModelCreated
     from .list_v3cards_request_model_name import ListV3CardsRequestModelName
     from .list_v3cards_request_source import ListV3CardsRequestSource
+    from .message_analysis import MessageAnalysis
     from .mitre_atlas import MitreAtlas
     from .mitre_atlas_item import MitreAtlasItem
     from .mitre_atlas_sub_technique_ids_v1 import MitreAtlasSubTechniqueIdsV1
@@ -295,6 +357,7 @@ if typing.TYPE_CHECKING:
     from .model_license import ModelLicense
     from .model_usage_policy import ModelUsagePolicy
     from .mutation_type import MutationType
+    from .named_expression import NamedExpression
     from .named_object import NamedObject
     from .next_action_response import NextActionResponse
     from .nullable_policy_status import NullablePolicyStatus
@@ -330,15 +393,37 @@ if typing.TYPE_CHECKING:
     from .problem_details_with_status_errors_item import ProblemDetailsWithStatusErrorsItem
     from .project import Project
     from .project_alias import ProjectAlias
+    from .project_custom_tags import ProjectCustomTags
     from .project_details import ProjectDetails
     from .project_details_escalation_details import ProjectDetailsEscalationDetails
     from .project_id import ProjectId
+    from .project_index_item import ProjectIndexItem
+    from .project_index_policy_pack import ProjectIndexPolicyPack
+    from .project_index_section import ProjectIndexSection
+    from .project_inventory import ProjectInventory
     from .project_policy_pack import ProjectPolicyPack
+    from .project_risk import ProjectRisk
     from .project_risk_level import ProjectRiskLevel
+    from .project_runtime import ProjectRuntime
+    from .project_search_filters import ProjectSearchFilters
+    from .project_search_filters_has_runtime_traffic import ProjectSearchFiltersHasRuntimeTraffic
+    from .project_search_filters_highest_severity import ProjectSearchFiltersHighestSeverity
+    from .project_search_filters_policy_coverage import ProjectSearchFiltersPolicyCoverage
+    from .project_search_filters_policy_coverage_in_item import ProjectSearchFiltersPolicyCoverageInItem
+    from .project_search_filters_risk import ProjectSearchFiltersRisk
+    from .project_search_filters_scan_coverage import ProjectSearchFiltersScanCoverage
+    from .project_search_filters_scan_coverage_in_item import ProjectSearchFiltersScanCoverageInItem
+    from .project_search_filters_tags import ProjectSearchFiltersTags
+    from .project_search_response import ProjectSearchResponse
+    from .project_search_response_sections_item import ProjectSearchResponseSectionsItem
+    from .project_supply_chain import ProjectSupplyChain
+    from .project_tag_pair import ProjectTagPair
+    from .projects_runtime_security_request_project_id import ProjectsRuntimeSecurityRequestProjectId
     from .prompt_set_reference_status import PromptSetReferenceStatus
     from .prompt_set_status import PromptSetStatus
     from .prompt_set_summary import PromptSetSummary
     from .prompt_sets_response import PromptSetsResponse
+    from .protection_mode import ProtectionMode
     from .provider import Provider
     from .provider_counts import ProviderCounts
     from .provider_details import ProviderDetails
@@ -521,6 +606,7 @@ if typing.TYPE_CHECKING:
     from .relationship_type_response import RelationshipTypeResponse
     from .repo_revision import RepoRevision
     from .repository import Repository
+    from .resource_id_response import ResourceIdResponse
     from .role import Role
     from .rule import Rule
     from .rule_pack import RulePack
@@ -536,9 +622,22 @@ if typing.TYPE_CHECKING:
     from .rule_set_settings_id_collection import RuleSetSettingsIdCollection
     from .rule_set_settings_id_collection_settings_item import RuleSetSettingsIdCollectionSettingsItem
     from .runtime_action import RuntimeAction
+    from .runtime_project_counts_response import RuntimeProjectCountsResponse
+    from .runtime_project_counts_response_items_item import RuntimeProjectCountsResponseItemsItem
+    from .runtime_project_counts_response_totals import RuntimeProjectCountsResponseTotals
+    from .runtime_security_traffic_response import RuntimeSecurityTrafficResponse
+    from .runtime_security_traffic_response_series_item import RuntimeSecurityTrafficResponseSeriesItem
+    from .runtime_security_traffic_response_series_item_one import RuntimeSecurityTrafficResponseSeriesItemOne
+    from .runtime_security_traffic_response_series_item_one_name import RuntimeSecurityTrafficResponseSeriesItemOneName
+    from .runtime_security_traffic_response_series_item_zero import RuntimeSecurityTrafficResponseSeriesItemZero
+    from .runtime_security_traffic_response_series_item_zero_name import (
+        RuntimeSecurityTrafficResponseSeriesItemZeroName,
+    )
     from .saml_identity_provider import SamlIdentityProvider
     from .saml_service_provider import SamlServiceProvider
     from .saml_signing_certificate import SamlSigningCertificate
+    from .saved_query import SavedQuery
+    from .saved_query_list_response import SavedQueryListResponse
     from .scan_advisory_v3 import ScanAdvisoryV3
     from .scan_detection_severity import ScanDetectionSeverity
     from .scan_detection_v3 import ScanDetectionV3
@@ -599,6 +698,8 @@ if typing.TYPE_CHECKING:
         ScanTimeseriesResponseV3TimeseriesItemThreatLevelSafe,
     )
     from .scan_top_threat_type import ScanTopThreatType
+    from .scope import Scope
+    from .search_expression_filter import SearchExpressionFilter
     from .search_response import SearchResponse
     from .search_result import SearchResult
     from .search_result_match_type import SearchResultMatchType
@@ -616,6 +717,26 @@ if typing.TYPE_CHECKING:
     from .sensor_sor_query_response import SensorSorQueryResponse
     from .sensor_sor_update_response_model import SensorSorUpdateResponseModel
     from .service_error import ServiceError
+    from .session import Session
+    from .session_models_item import SessionModelsItem
+    from .session_policy import SessionPolicy
+    from .session_query_list_response import SessionQueryListResponse
+    from .session_search_filters import SessionSearchFilters
+    from .session_search_filters_external_session_id import SessionSearchFiltersExternalSessionId
+    from .session_search_filters_external_session_source import SessionSearchFiltersExternalSessionSource
+    from .session_search_filters_highest_threat_level import SessionSearchFiltersHighestThreatLevel
+    from .session_search_filters_model import SessionSearchFiltersModel
+    from .session_search_filters_most_severe_action import SessionSearchFiltersMostSevereAction
+    from .session_search_filters_most_severe_effective_action import SessionSearchFiltersMostSevereEffectiveAction
+    from .session_search_filters_most_severe_evaluated_action import SessionSearchFiltersMostSevereEvaluatedAction
+    from .session_search_filters_project_id import SessionSearchFiltersProjectId
+    from .session_search_filters_provider import SessionSearchFiltersProvider
+    from .session_search_filters_skill_asset_id import SessionSearchFiltersSkillAssetId
+    from .session_search_filters_skill_disposition import SessionSearchFiltersSkillDisposition
+    from .session_search_filters_workstation_asset_id import SessionSearchFiltersWorkstationAssetId
+    from .session_search_filters_workstation_user_asset_id import SessionSearchFiltersWorkstationUserAssetId
+    from .session_skill import SessionSkill
+    from .session_workstation import SessionWorkstation
     from .settings import Settings
     from .settings_details import SettingsDetails
     from .settings_details_with_schema import SettingsDetailsWithSchema
@@ -625,6 +746,7 @@ if typing.TYPE_CHECKING:
     from .settings_overlay import SettingsOverlay
     from .severity_mapping import SeverityMapping
     from .short_lived_token_response import ShortLivedTokenResponse
+    from .signal_details import SignalDetails
     from .source import Source
     from .sso_integration_base import SsoIntegrationBase
     from .sso_integration_base_status import SsoIntegrationBaseStatus
@@ -645,6 +767,10 @@ if typing.TYPE_CHECKING:
     from .static_api_key_with_value import StaticApiKeyWithValue
     from .status import Status
     from .stride_category import StrideCategory
+    from .string_integer_series import StringIntegerSeries
+    from .string_integer_series_data_item import StringIntegerSeriesDataItem
+    from .string_integer_series_data_key_type import StringIntegerSeriesDataKeyType
+    from .string_integer_series_data_value_type import StringIntegerSeriesDataValueType
     from .submit_answers_result import SubmitAnswersResult
     from .submit_target_response_result import SubmitTargetResponseResult
     from .suggested_rule import SuggestedRule
@@ -687,6 +813,18 @@ if typing.TYPE_CHECKING:
     from .target_model_response import TargetModelResponse
     from .text_part import TextPart
     from .threat_level import ThreatLevel
+    from .threat_level_timeseries_response import ThreatLevelTimeseriesResponse
+    from .threat_level_timeseries_response_series_item import ThreatLevelTimeseriesResponseSeriesItem
+    from .threat_level_timeseries_response_series_item_one import ThreatLevelTimeseriesResponseSeriesItemOne
+    from .threat_level_timeseries_response_series_item_one_name import ThreatLevelTimeseriesResponseSeriesItemOneName
+    from .threat_level_timeseries_response_series_item_three import ThreatLevelTimeseriesResponseSeriesItemThree
+    from .threat_level_timeseries_response_series_item_three_name import (
+        ThreatLevelTimeseriesResponseSeriesItemThreeName,
+    )
+    from .threat_level_timeseries_response_series_item_two import ThreatLevelTimeseriesResponseSeriesItemTwo
+    from .threat_level_timeseries_response_series_item_two_name import ThreatLevelTimeseriesResponseSeriesItemTwoName
+    from .threat_level_timeseries_response_series_item_zero import ThreatLevelTimeseriesResponseSeriesItemZero
+    from .threat_level_timeseries_response_series_item_zero_name import ThreatLevelTimeseriesResponseSeriesItemZeroName
     from .threat_modeling_list_results_response import ThreatModelingListResultsResponse
     from .threat_modeling_report import ThreatModelingReport
     from .threat_modeling_result import ThreatModelingResult
@@ -700,10 +838,72 @@ if typing.TYPE_CHECKING:
     from .time_series_response_v3 import TimeSeriesResponseV3
     from .time_series_response_v3aggregations import TimeSeriesResponseV3Aggregations
     from .time_series_response_v3timeseries_item import TimeSeriesResponseV3TimeseriesItem
+    from .timeseries_control_actions_request_project_id import TimeseriesControlActionsRequestProjectId
+    from .timeseries_control_actions_request_requester_id import TimeseriesControlActionsRequestRequesterId
+    from .timeseries_control_actions_request_threat_level import TimeseriesControlActionsRequestThreatLevel
+    from .timeseries_threat_levels_request_project_id import TimeseriesThreatLevelsRequestProjectId
+    from .timeseries_threat_levels_request_requester_id import TimeseriesThreatLevelsRequestRequesterId
+    from .timeseries_threat_levels_request_threat_level import TimeseriesThreatLevelsRequestThreatLevel
+    from .timeseries_traffic_request_project_id import TimeseriesTrafficRequestProjectId
+    from .timeseries_traffic_request_requester_id import TimeseriesTrafficRequestRequesterId
+    from .timeseries_traffic_request_threat_level import TimeseriesTrafficRequestThreatLevel
     from .tool_base import ToolBase
+    from .tool_interaction_count_series import ToolInteractionCountSeries
+    from .tool_interaction_count_series_data_item import ToolInteractionCountSeriesDataItem
+    from .tool_interaction_count_series_data_key_type import ToolInteractionCountSeriesDataKeyType
+    from .tool_interaction_count_series_data_value_type import ToolInteractionCountSeriesDataValueType
+    from .tool_interaction_value import ToolInteractionValue
     from .tool_result_part import ToolResultPart
     from .tool_use_part import ToolUsePart
     from .tool_use_part_tool_input import ToolUsePartToolInput
+    from .top_models_by_interaction_response import TopModelsByInteractionResponse
+    from .top_models_by_interaction_response_series_item import TopModelsByInteractionResponseSeriesItem
+    from .top_models_by_interaction_response_series_item_data_item import (
+        TopModelsByInteractionResponseSeriesItemDataItem,
+    )
+    from .top_models_by_interaction_response_series_item_data_item_value import (
+        TopModelsByInteractionResponseSeriesItemDataItemValue,
+    )
+    from .top_models_by_interaction_response_series_item_data_key_type import (
+        TopModelsByInteractionResponseSeriesItemDataKeyType,
+    )
+    from .top_models_by_interaction_response_series_item_data_value_type import (
+        TopModelsByInteractionResponseSeriesItemDataValueType,
+    )
+    from .top_models_by_interaction_response_series_item_name import TopModelsByInteractionResponseSeriesItemName
+    from .top_models_interactions_request_project_id import TopModelsInteractionsRequestProjectId
+    from .top_models_interactions_request_requester_id import TopModelsInteractionsRequestRequesterId
+    from .top_models_interactions_request_threat_level import TopModelsInteractionsRequestThreatLevel
+    from .top_requesters_by_detection_interactions_request_project_id import (
+        TopRequestersByDetectionInteractionsRequestProjectId,
+    )
+    from .top_requesters_by_detection_interactions_request_requester_id import (
+        TopRequestersByDetectionInteractionsRequestRequesterId,
+    )
+    from .top_requesters_by_detection_interactions_request_threat_level import (
+        TopRequestersByDetectionInteractionsRequestThreatLevel,
+    )
+    from .top_requesters_by_detection_response import TopRequestersByDetectionResponse
+    from .top_requesters_by_detection_response_series_item import TopRequestersByDetectionResponseSeriesItem
+    from .top_requesters_by_detection_response_series_item_data_item import (
+        TopRequestersByDetectionResponseSeriesItemDataItem,
+    )
+    from .top_requesters_by_detection_response_series_item_data_item_value import (
+        TopRequestersByDetectionResponseSeriesItemDataItemValue,
+    )
+    from .top_requesters_by_detection_response_series_item_data_key_type import (
+        TopRequestersByDetectionResponseSeriesItemDataKeyType,
+    )
+    from .top_requesters_by_detection_response_series_item_data_value_type import (
+        TopRequestersByDetectionResponseSeriesItemDataValueType,
+    )
+    from .top_requesters_by_detection_response_series_item_name import TopRequestersByDetectionResponseSeriesItemName
+    from .top_tools_interactions_request_project_id import TopToolsInteractionsRequestProjectId
+    from .top_tools_interactions_request_requester_id import TopToolsInteractionsRequestRequesterId
+    from .top_tools_interactions_request_threat_level import TopToolsInteractionsRequestThreatLevel
+    from .top_tools_response import TopToolsResponse
+    from .top_tools_response_series_item import TopToolsResponseSeriesItem
+    from .top_tools_response_series_item_name import TopToolsResponseSeriesItemName
     from .triage_alert_spread import TriageAlertSpread
     from .triage_issue import TriageIssue
     from .triage_issue_detail import TriageIssueDetail
@@ -734,10 +934,17 @@ if typing.TYPE_CHECKING:
     from .unknown_file_attributes import UnknownFileAttributes
     from .unprocessable_entity_error_body import UnprocessableEntityErrorBody
     from .upsert_rule_set_settings_result import UpsertRuleSetSettingsResult
+    from .usage import Usage
     from .use_policy import UsePolicy
     from .user import User
     from .user_base import UserBase
     from .user_request_body import UserRequestBody
+    from .v2interactions_data import V2InteractionsData
+    from .v2interactions_messages import V2InteractionsMessages
+    from .v2interactions_text_message import V2InteractionsTextMessage
+    from .v2interactions_text_message_content import V2InteractionsTextMessageContent
+    from .v2interactions_text_message_content_text import V2InteractionsTextMessageContentText
+    from .v2interactions_text_message_content_text_type import V2InteractionsTextMessageContentTextType
     from .validation_error import ValidationError
     from .validation_error_loc_item import ValidationErrorLocItem
     from .validation_error_model import ValidationErrorModel
@@ -796,8 +1003,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AuthenticationErrorModel": ".authentication_error_model",
     "AvailableMutationsResponse": ".available_mutations_response",
     "BadRequestErrorBody": ".bad_request_error_body",
+    "BaseSeriesItem": ".base_series_item",
     "BlockConfig": ".block_config",
     "BulkEvaluationResults": ".bulk_evaluation_results",
+    "ByRuleDetectionsRequestProjectId": ".by_rule_detections_request_project_id",
+    "ByRuleDetectionsRequestRequesterId": ".by_rule_detections_request_requester_id",
+    "ByRuleDetectionsRequestThreatLevel": ".by_rule_detections_request_threat_level",
     "CanonicalInteraction": ".canonical_interaction",
     "CanonicalInteractionMessage": ".canonical_interaction_message",
     "CanonicalInteractionMessageTimestamp": ".canonical_interaction_message_timestamp",
@@ -816,6 +1027,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ContentPart_ToolResult": ".content_part",
     "ContentPart_ToolUse": ".content_part",
     "Contributor": ".contributor",
+    "ControlActionsResponse": ".control_actions_response",
+    "ControlActionsResponseSeriesItem": ".control_actions_response_series_item",
+    "ControlActionsResponseSeriesItemOne": ".control_actions_response_series_item_one",
+    "ControlActionsResponseSeriesItemOneName": ".control_actions_response_series_item_one_name",
+    "ControlActionsResponseSeriesItemThree": ".control_actions_response_series_item_three",
+    "ControlActionsResponseSeriesItemThreeName": ".control_actions_response_series_item_three_name",
+    "ControlActionsResponseSeriesItemTwo": ".control_actions_response_series_item_two",
+    "ControlActionsResponseSeriesItemTwoName": ".control_actions_response_series_item_two_name",
+    "ControlActionsResponseSeriesItemZero": ".control_actions_response_series_item_zero",
+    "ControlActionsResponseSeriesItemZeroName": ".control_actions_response_series_item_zero_name",
     "ConvictionTimeseriesResponseV2": ".conviction_timeseries_response_v2",
     "ConvictionTimeseriesResponseV3": ".conviction_timeseries_response_v3",
     "ConvictionTimeseriesResponseV3Aggregations": ".conviction_timeseries_response_v3aggregations",
@@ -830,13 +1051,28 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CredentialsWithSecret": ".credentials_with_secret",
     "CredentialsWithoutSecret": ".credentials_without_secret",
     "Cursors": ".cursors",
+    "DataPoint": ".data_point",
+    "DateRange": ".date_range",
+    "DateTimeIntegerSeries": ".date_time_integer_series",
+    "DateTimeIntegerSeriesDataItem": ".date_time_integer_series_data_item",
+    "DateTimeIntegerSeriesDataKeyType": ".date_time_integer_series_data_key_type",
+    "DateTimeIntegerSeriesDataValueType": ".date_time_integer_series_data_value_type",
     "DecisionAnswerPart": ".decision_answer_part",
     "DecisionQuestionPart": ".decision_question_part",
     "DecisionType": ".decision_type",
     "DecisionTypeZero": ".decision_type_zero",
     "DeprecatedScanPropertiesV3": ".deprecated_scan_properties_v3",
     "DetectConfig": ".detect_config",
+    "Detection": ".detection",
+    "DetectionRisk": ".detection_risk",
+    "DetectionRule": ".detection_rule",
+    "DetectionRuleType": ".detection_rule_type",
+    "DetectionsByRuleResponse": ".detections_by_rule_response",
+    "DetectionsByRuleResponseSeriesItem": ".detections_by_rule_response_series_item",
+    "DetectionsByRuleResponseSeriesItemName": ".detections_by_rule_response_series_item_name",
     "Embed": ".embed",
+    "EmbeddedExpressionDefinition": ".embedded_expression_definition",
+    "EmbeddedPolicy": ".embedded_policy",
     "EncodingType": ".encoding_type",
     "EnrichedAnalysis": ".enriched_analysis",
     "EnrichedAnalysisConfiguration": ".enriched_analysis_configuration",
@@ -848,6 +1084,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EnrichedMetadata": ".enriched_metadata",
     "EnrichedModifiedData": ".enriched_modified_data",
     "EnrichedResponse": ".enriched_response",
+    "EnrichmentStatus": ".enrichment_status",
     "EulaResponseStatus": ".eula_response_status",
     "EulaResponseValue": ".eula_response_value",
     "EulaVersion": ".eula_version",
@@ -868,6 +1105,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ForbiddenErrorBody": ".forbidden_error_body",
     "ForbiddenErrorModel": ".forbidden_error_model",
     "FrameworkItem": ".framework_item",
+    "FrameworkLabel": ".framework_label",
+    "FrameworkMappings": ".framework_mappings",
     "GeographicRegionCount": ".geographic_region_count",
     "GetProjectItem": ".get_project_item",
     "GetRuleSetItem": ".get_rule_set_item",
@@ -922,6 +1161,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InferenceTimeseriesResponseV3": ".inference_timeseries_response_v3",
     "InferenceTimeseriesResponseV3Aggregations": ".inference_timeseries_response_v3aggregations",
     "InferenceTimeseriesResponseV3TimeseriesItem": ".inference_timeseries_response_v3timeseries_item",
+    "InteractionDocument": ".interaction_document",
+    "InteractionDocumentAssets": ".interaction_document_assets",
+    "InteractionDocumentContentPart": ".interaction_document_content_part",
+    "InteractionDocumentEvaluation": ".interaction_document_evaluation",
+    "InteractionDocumentMessage": ".interaction_document_message",
+    "InteractionDocumentMessageTimestamp": ".interaction_document_message_timestamp",
+    "InteractionDocumentMessageTimestampOrigin": ".interaction_document_message_timestamp_origin",
+    "InteractionDocumentMetadata": ".interaction_document_metadata",
+    "InteractionDocumentRequest": ".interaction_document_request",
+    "InteractionDocumentResponse": ".interaction_document_response",
+    "InteractionDocumentSkill": ".interaction_document_skill",
     "InteractionEvaluationDetection": ".interaction_evaluation_detection",
     "InteractionEvaluationOutcome": ".interaction_evaluation_outcome",
     "InteractionEvaluationOutcomeEffectiveInteraction": ".interaction_evaluation_outcome_effective_interaction",
@@ -931,8 +1181,22 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InteractionEvaluationResponseMetadata": ".interaction_evaluation_response_metadata",
     "InteractionMessageAnalysis": ".interaction_message_analysis",
     "InteractionMessageBase": ".interaction_message_base",
+    "InteractionMetadataProject": ".interaction_metadata_project",
+    "InteractionMetadataWorkstation": ".interaction_metadata_workstation",
+    "InteractionMetadataWorkstationUser": ".interaction_metadata_workstation_user",
     "InteractionPayload": ".interaction_payload",
     "InteractionPayloadMessage": ".interaction_payload_message",
+    "InteractionQueryListResponse": ".interaction_query_list_response",
+    "InteractionSearchFilters": ".interaction_search_filters",
+    "InteractionSearchFiltersMessageRoleItem": ".interaction_search_filters_message_role_item",
+    "InteractionSearchFiltersModel": ".interaction_search_filters_model",
+    "InteractionSearchFiltersProjectId": ".interaction_search_filters_project_id",
+    "InteractionSearchFiltersProvider": ".interaction_search_filters_provider",
+    "InteractionSearchFiltersRequester": ".interaction_search_filters_requester",
+    "InteractionSearchFiltersSessionId": ".interaction_search_filters_session_id",
+    "InteractionSearchFiltersWorkstationAssetId": ".interaction_search_filters_workstation_asset_id",
+    "InteractionSearchFiltersWorkstationUserAssetId": ".interaction_search_filters_workstation_user_asset_id",
+    "InteractionSkillDisposition": ".interaction_skill_disposition",
     "InteractionsInput": ".interactions_input",
     "InteractionsMetadata": ".interactions_metadata",
     "InteractionsOutput": ".interactions_output",
@@ -957,6 +1221,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListCardsRequestModelCreated": ".list_cards_request_model_created",
     "ListCardsRequestModelName": ".list_cards_request_model_name",
     "ListCardsRequestSource": ".list_cards_request_source",
+    "ListDetectionRulesRequestCreatedAt": ".list_detection_rules_request_created_at",
+    "ListDetectionRulesRequestCreatedBy": ".list_detection_rules_request_created_by",
+    "ListDetectionRulesRequestRulePackId": ".list_detection_rules_request_rule_pack_id",
+    "ListDetectionRulesRequestType": ".list_detection_rules_request_type",
     "ListJobsRequestModelName": ".list_jobs_request_model_name",
     "ListJobsRequestSeverity": ".list_jobs_request_severity",
     "ListJobsRequestSource": ".list_jobs_request_source",
@@ -1007,6 +1275,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListV3CardsRequestModelCreated": ".list_v3cards_request_model_created",
     "ListV3CardsRequestModelName": ".list_v3cards_request_model_name",
     "ListV3CardsRequestSource": ".list_v3cards_request_source",
+    "MessageAnalysis": ".message_analysis",
     "MitreAtlas": ".mitre_atlas",
     "MitreAtlasItem": ".mitre_atlas_item",
     "MitreAtlasSubTechniqueIdsV1": ".mitre_atlas_sub_technique_ids_v1",
@@ -1028,6 +1297,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ModelLicense": ".model_license",
     "ModelUsagePolicy": ".model_usage_policy",
     "MutationType": ".mutation_type",
+    "NamedExpression": ".named_expression",
     "NamedObject": ".named_object",
     "NextActionResponse": ".next_action_response",
     "NullablePolicyStatus": ".nullable_policy_status",
@@ -1063,15 +1333,37 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProblemDetailsWithStatusErrorsItem": ".problem_details_with_status_errors_item",
     "Project": ".project",
     "ProjectAlias": ".project_alias",
+    "ProjectCustomTags": ".project_custom_tags",
     "ProjectDetails": ".project_details",
     "ProjectDetailsEscalationDetails": ".project_details_escalation_details",
     "ProjectId": ".project_id",
+    "ProjectIndexItem": ".project_index_item",
+    "ProjectIndexPolicyPack": ".project_index_policy_pack",
+    "ProjectIndexSection": ".project_index_section",
+    "ProjectInventory": ".project_inventory",
     "ProjectPolicyPack": ".project_policy_pack",
+    "ProjectRisk": ".project_risk",
     "ProjectRiskLevel": ".project_risk_level",
+    "ProjectRuntime": ".project_runtime",
+    "ProjectSearchFilters": ".project_search_filters",
+    "ProjectSearchFiltersHasRuntimeTraffic": ".project_search_filters_has_runtime_traffic",
+    "ProjectSearchFiltersHighestSeverity": ".project_search_filters_highest_severity",
+    "ProjectSearchFiltersPolicyCoverage": ".project_search_filters_policy_coverage",
+    "ProjectSearchFiltersPolicyCoverageInItem": ".project_search_filters_policy_coverage_in_item",
+    "ProjectSearchFiltersRisk": ".project_search_filters_risk",
+    "ProjectSearchFiltersScanCoverage": ".project_search_filters_scan_coverage",
+    "ProjectSearchFiltersScanCoverageInItem": ".project_search_filters_scan_coverage_in_item",
+    "ProjectSearchFiltersTags": ".project_search_filters_tags",
+    "ProjectSearchResponse": ".project_search_response",
+    "ProjectSearchResponseSectionsItem": ".project_search_response_sections_item",
+    "ProjectSupplyChain": ".project_supply_chain",
+    "ProjectTagPair": ".project_tag_pair",
+    "ProjectsRuntimeSecurityRequestProjectId": ".projects_runtime_security_request_project_id",
     "PromptSetReferenceStatus": ".prompt_set_reference_status",
     "PromptSetStatus": ".prompt_set_status",
     "PromptSetSummary": ".prompt_set_summary",
     "PromptSetsResponse": ".prompt_sets_response",
+    "ProtectionMode": ".protection_mode",
     "Provider": ".provider",
     "ProviderCounts": ".provider_counts",
     "ProviderDetails": ".provider_details",
@@ -1248,6 +1540,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RelationshipTypeResponse": ".relationship_type_response",
     "RepoRevision": ".repo_revision",
     "Repository": ".repository",
+    "ResourceIdResponse": ".resource_id_response",
     "Role": ".role",
     "Rule": ".rule",
     "RulePack": ".rule_pack",
@@ -1263,9 +1556,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RuleSetSettingsIdCollection": ".rule_set_settings_id_collection",
     "RuleSetSettingsIdCollectionSettingsItem": ".rule_set_settings_id_collection_settings_item",
     "RuntimeAction": ".runtime_action",
+    "RuntimeProjectCountsResponse": ".runtime_project_counts_response",
+    "RuntimeProjectCountsResponseItemsItem": ".runtime_project_counts_response_items_item",
+    "RuntimeProjectCountsResponseTotals": ".runtime_project_counts_response_totals",
+    "RuntimeSecurityTrafficResponse": ".runtime_security_traffic_response",
+    "RuntimeSecurityTrafficResponseSeriesItem": ".runtime_security_traffic_response_series_item",
+    "RuntimeSecurityTrafficResponseSeriesItemOne": ".runtime_security_traffic_response_series_item_one",
+    "RuntimeSecurityTrafficResponseSeriesItemOneName": ".runtime_security_traffic_response_series_item_one_name",
+    "RuntimeSecurityTrafficResponseSeriesItemZero": ".runtime_security_traffic_response_series_item_zero",
+    "RuntimeSecurityTrafficResponseSeriesItemZeroName": ".runtime_security_traffic_response_series_item_zero_name",
     "SamlIdentityProvider": ".saml_identity_provider",
     "SamlServiceProvider": ".saml_service_provider",
     "SamlSigningCertificate": ".saml_signing_certificate",
+    "SavedQuery": ".saved_query",
+    "SavedQueryListResponse": ".saved_query_list_response",
     "ScanAdvisoryV3": ".scan_advisory_v3",
     "ScanDetectionSeverity": ".scan_detection_severity",
     "ScanDetectionV3": ".scan_detection_v3",
@@ -1322,6 +1626,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ScanTimeseriesResponseV3TimeseriesItem": ".scan_timeseries_response_v3timeseries_item",
     "ScanTimeseriesResponseV3TimeseriesItemThreatLevelSafe": ".scan_timeseries_response_v3timeseries_item_threat_level_safe",
     "ScanTopThreatType": ".scan_top_threat_type",
+    "Scope": ".scope",
+    "SearchExpressionFilter": ".search_expression_filter",
     "SearchResponse": ".search_response",
     "SearchResult": ".search_result",
     "SearchResultMatchType": ".search_result_match_type",
@@ -1339,6 +1645,26 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SensorSorQueryResponse": ".sensor_sor_query_response",
     "SensorSorUpdateResponseModel": ".sensor_sor_update_response_model",
     "ServiceError": ".service_error",
+    "Session": ".session",
+    "SessionModelsItem": ".session_models_item",
+    "SessionPolicy": ".session_policy",
+    "SessionQueryListResponse": ".session_query_list_response",
+    "SessionSearchFilters": ".session_search_filters",
+    "SessionSearchFiltersExternalSessionId": ".session_search_filters_external_session_id",
+    "SessionSearchFiltersExternalSessionSource": ".session_search_filters_external_session_source",
+    "SessionSearchFiltersHighestThreatLevel": ".session_search_filters_highest_threat_level",
+    "SessionSearchFiltersModel": ".session_search_filters_model",
+    "SessionSearchFiltersMostSevereAction": ".session_search_filters_most_severe_action",
+    "SessionSearchFiltersMostSevereEffectiveAction": ".session_search_filters_most_severe_effective_action",
+    "SessionSearchFiltersMostSevereEvaluatedAction": ".session_search_filters_most_severe_evaluated_action",
+    "SessionSearchFiltersProjectId": ".session_search_filters_project_id",
+    "SessionSearchFiltersProvider": ".session_search_filters_provider",
+    "SessionSearchFiltersSkillAssetId": ".session_search_filters_skill_asset_id",
+    "SessionSearchFiltersSkillDisposition": ".session_search_filters_skill_disposition",
+    "SessionSearchFiltersWorkstationAssetId": ".session_search_filters_workstation_asset_id",
+    "SessionSearchFiltersWorkstationUserAssetId": ".session_search_filters_workstation_user_asset_id",
+    "SessionSkill": ".session_skill",
+    "SessionWorkstation": ".session_workstation",
     "Settings": ".settings",
     "SettingsDetails": ".settings_details",
     "SettingsDetailsWithSchema": ".settings_details_with_schema",
@@ -1348,6 +1674,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SettingsOverlay": ".settings_overlay",
     "SeverityMapping": ".severity_mapping",
     "ShortLivedTokenResponse": ".short_lived_token_response",
+    "SignalDetails": ".signal_details",
     "Source": ".source",
     "SsoIntegrationBase": ".sso_integration_base",
     "SsoIntegrationBaseStatus": ".sso_integration_base_status",
@@ -1368,6 +1695,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "StaticApiKeyWithValue": ".static_api_key_with_value",
     "Status": ".status",
     "StrideCategory": ".stride_category",
+    "StringIntegerSeries": ".string_integer_series",
+    "StringIntegerSeriesDataItem": ".string_integer_series_data_item",
+    "StringIntegerSeriesDataKeyType": ".string_integer_series_data_key_type",
+    "StringIntegerSeriesDataValueType": ".string_integer_series_data_value_type",
     "SubmitAnswersResult": ".submit_answers_result",
     "SubmitTargetResponseResult": ".submit_target_response_result",
     "SuggestedRule": ".suggested_rule",
@@ -1412,6 +1743,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetModelResponse": ".target_model_response",
     "TextPart": ".text_part",
     "ThreatLevel": ".threat_level",
+    "ThreatLevelTimeseriesResponse": ".threat_level_timeseries_response",
+    "ThreatLevelTimeseriesResponseSeriesItem": ".threat_level_timeseries_response_series_item",
+    "ThreatLevelTimeseriesResponseSeriesItemOne": ".threat_level_timeseries_response_series_item_one",
+    "ThreatLevelTimeseriesResponseSeriesItemOneName": ".threat_level_timeseries_response_series_item_one_name",
+    "ThreatLevelTimeseriesResponseSeriesItemThree": ".threat_level_timeseries_response_series_item_three",
+    "ThreatLevelTimeseriesResponseSeriesItemThreeName": ".threat_level_timeseries_response_series_item_three_name",
+    "ThreatLevelTimeseriesResponseSeriesItemTwo": ".threat_level_timeseries_response_series_item_two",
+    "ThreatLevelTimeseriesResponseSeriesItemTwoName": ".threat_level_timeseries_response_series_item_two_name",
+    "ThreatLevelTimeseriesResponseSeriesItemZero": ".threat_level_timeseries_response_series_item_zero",
+    "ThreatLevelTimeseriesResponseSeriesItemZeroName": ".threat_level_timeseries_response_series_item_zero_name",
     "ThreatModelingListResultsResponse": ".threat_modeling_list_results_response",
     "ThreatModelingReport": ".threat_modeling_report",
     "ThreatModelingResult": ".threat_modeling_result",
@@ -1425,10 +1766,50 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TimeSeriesResponseV3": ".time_series_response_v3",
     "TimeSeriesResponseV3Aggregations": ".time_series_response_v3aggregations",
     "TimeSeriesResponseV3TimeseriesItem": ".time_series_response_v3timeseries_item",
+    "TimeseriesControlActionsRequestProjectId": ".timeseries_control_actions_request_project_id",
+    "TimeseriesControlActionsRequestRequesterId": ".timeseries_control_actions_request_requester_id",
+    "TimeseriesControlActionsRequestThreatLevel": ".timeseries_control_actions_request_threat_level",
+    "TimeseriesThreatLevelsRequestProjectId": ".timeseries_threat_levels_request_project_id",
+    "TimeseriesThreatLevelsRequestRequesterId": ".timeseries_threat_levels_request_requester_id",
+    "TimeseriesThreatLevelsRequestThreatLevel": ".timeseries_threat_levels_request_threat_level",
+    "TimeseriesTrafficRequestProjectId": ".timeseries_traffic_request_project_id",
+    "TimeseriesTrafficRequestRequesterId": ".timeseries_traffic_request_requester_id",
+    "TimeseriesTrafficRequestThreatLevel": ".timeseries_traffic_request_threat_level",
     "ToolBase": ".tool_base",
+    "ToolInteractionCountSeries": ".tool_interaction_count_series",
+    "ToolInteractionCountSeriesDataItem": ".tool_interaction_count_series_data_item",
+    "ToolInteractionCountSeriesDataKeyType": ".tool_interaction_count_series_data_key_type",
+    "ToolInteractionCountSeriesDataValueType": ".tool_interaction_count_series_data_value_type",
+    "ToolInteractionValue": ".tool_interaction_value",
     "ToolResultPart": ".tool_result_part",
     "ToolUsePart": ".tool_use_part",
     "ToolUsePartToolInput": ".tool_use_part_tool_input",
+    "TopModelsByInteractionResponse": ".top_models_by_interaction_response",
+    "TopModelsByInteractionResponseSeriesItem": ".top_models_by_interaction_response_series_item",
+    "TopModelsByInteractionResponseSeriesItemDataItem": ".top_models_by_interaction_response_series_item_data_item",
+    "TopModelsByInteractionResponseSeriesItemDataItemValue": ".top_models_by_interaction_response_series_item_data_item_value",
+    "TopModelsByInteractionResponseSeriesItemDataKeyType": ".top_models_by_interaction_response_series_item_data_key_type",
+    "TopModelsByInteractionResponseSeriesItemDataValueType": ".top_models_by_interaction_response_series_item_data_value_type",
+    "TopModelsByInteractionResponseSeriesItemName": ".top_models_by_interaction_response_series_item_name",
+    "TopModelsInteractionsRequestProjectId": ".top_models_interactions_request_project_id",
+    "TopModelsInteractionsRequestRequesterId": ".top_models_interactions_request_requester_id",
+    "TopModelsInteractionsRequestThreatLevel": ".top_models_interactions_request_threat_level",
+    "TopRequestersByDetectionInteractionsRequestProjectId": ".top_requesters_by_detection_interactions_request_project_id",
+    "TopRequestersByDetectionInteractionsRequestRequesterId": ".top_requesters_by_detection_interactions_request_requester_id",
+    "TopRequestersByDetectionInteractionsRequestThreatLevel": ".top_requesters_by_detection_interactions_request_threat_level",
+    "TopRequestersByDetectionResponse": ".top_requesters_by_detection_response",
+    "TopRequestersByDetectionResponseSeriesItem": ".top_requesters_by_detection_response_series_item",
+    "TopRequestersByDetectionResponseSeriesItemDataItem": ".top_requesters_by_detection_response_series_item_data_item",
+    "TopRequestersByDetectionResponseSeriesItemDataItemValue": ".top_requesters_by_detection_response_series_item_data_item_value",
+    "TopRequestersByDetectionResponseSeriesItemDataKeyType": ".top_requesters_by_detection_response_series_item_data_key_type",
+    "TopRequestersByDetectionResponseSeriesItemDataValueType": ".top_requesters_by_detection_response_series_item_data_value_type",
+    "TopRequestersByDetectionResponseSeriesItemName": ".top_requesters_by_detection_response_series_item_name",
+    "TopToolsInteractionsRequestProjectId": ".top_tools_interactions_request_project_id",
+    "TopToolsInteractionsRequestRequesterId": ".top_tools_interactions_request_requester_id",
+    "TopToolsInteractionsRequestThreatLevel": ".top_tools_interactions_request_threat_level",
+    "TopToolsResponse": ".top_tools_response",
+    "TopToolsResponseSeriesItem": ".top_tools_response_series_item",
+    "TopToolsResponseSeriesItemName": ".top_tools_response_series_item_name",
     "TriageAlertSpread": ".triage_alert_spread",
     "TriageIssue": ".triage_issue",
     "TriageIssueDetail": ".triage_issue_detail",
@@ -1457,10 +1838,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UnknownFileAttributes": ".unknown_file_attributes",
     "UnprocessableEntityErrorBody": ".unprocessable_entity_error_body",
     "UpsertRuleSetSettingsResult": ".upsert_rule_set_settings_result",
+    "Usage": ".usage",
     "UsePolicy": ".use_policy",
     "User": ".user",
     "UserBase": ".user_base",
     "UserRequestBody": ".user_request_body",
+    "V2InteractionsData": ".v2interactions_data",
+    "V2InteractionsMessages": ".v2interactions_messages",
+    "V2InteractionsTextMessage": ".v2interactions_text_message",
+    "V2InteractionsTextMessageContent": ".v2interactions_text_message_content",
+    "V2InteractionsTextMessageContentText": ".v2interactions_text_message_content_text",
+    "V2InteractionsTextMessageContentTextType": ".v2interactions_text_message_content_text_type",
     "ValidationError": ".validation_error",
     "ValidationErrorLocItem": ".validation_error_loc_item",
     "ValidationErrorModel": ".validation_error_model",
@@ -1543,8 +1931,12 @@ __all__ = [
     "AuthenticationErrorModel",
     "AvailableMutationsResponse",
     "BadRequestErrorBody",
+    "BaseSeriesItem",
     "BlockConfig",
     "BulkEvaluationResults",
+    "ByRuleDetectionsRequestProjectId",
+    "ByRuleDetectionsRequestRequesterId",
+    "ByRuleDetectionsRequestThreatLevel",
     "CanonicalInteraction",
     "CanonicalInteractionMessage",
     "CanonicalInteractionMessageTimestamp",
@@ -1563,6 +1955,16 @@ __all__ = [
     "ContentPart_ToolResult",
     "ContentPart_ToolUse",
     "Contributor",
+    "ControlActionsResponse",
+    "ControlActionsResponseSeriesItem",
+    "ControlActionsResponseSeriesItemOne",
+    "ControlActionsResponseSeriesItemOneName",
+    "ControlActionsResponseSeriesItemThree",
+    "ControlActionsResponseSeriesItemThreeName",
+    "ControlActionsResponseSeriesItemTwo",
+    "ControlActionsResponseSeriesItemTwoName",
+    "ControlActionsResponseSeriesItemZero",
+    "ControlActionsResponseSeriesItemZeroName",
     "ConvictionTimeseriesResponseV2",
     "ConvictionTimeseriesResponseV3",
     "ConvictionTimeseriesResponseV3Aggregations",
@@ -1577,13 +1979,28 @@ __all__ = [
     "CredentialsWithSecret",
     "CredentialsWithoutSecret",
     "Cursors",
+    "DataPoint",
+    "DateRange",
+    "DateTimeIntegerSeries",
+    "DateTimeIntegerSeriesDataItem",
+    "DateTimeIntegerSeriesDataKeyType",
+    "DateTimeIntegerSeriesDataValueType",
     "DecisionAnswerPart",
     "DecisionQuestionPart",
     "DecisionType",
     "DecisionTypeZero",
     "DeprecatedScanPropertiesV3",
     "DetectConfig",
+    "Detection",
+    "DetectionRisk",
+    "DetectionRule",
+    "DetectionRuleType",
+    "DetectionsByRuleResponse",
+    "DetectionsByRuleResponseSeriesItem",
+    "DetectionsByRuleResponseSeriesItemName",
     "Embed",
+    "EmbeddedExpressionDefinition",
+    "EmbeddedPolicy",
     "EncodingType",
     "EnrichedAnalysis",
     "EnrichedAnalysisConfiguration",
@@ -1595,6 +2012,7 @@ __all__ = [
     "EnrichedMetadata",
     "EnrichedModifiedData",
     "EnrichedResponse",
+    "EnrichmentStatus",
     "EulaResponseStatus",
     "EulaResponseValue",
     "EulaVersion",
@@ -1615,6 +2033,8 @@ __all__ = [
     "ForbiddenErrorBody",
     "ForbiddenErrorModel",
     "FrameworkItem",
+    "FrameworkLabel",
+    "FrameworkMappings",
     "GeographicRegionCount",
     "GetProjectItem",
     "GetRuleSetItem",
@@ -1669,6 +2089,17 @@ __all__ = [
     "InferenceTimeseriesResponseV3",
     "InferenceTimeseriesResponseV3Aggregations",
     "InferenceTimeseriesResponseV3TimeseriesItem",
+    "InteractionDocument",
+    "InteractionDocumentAssets",
+    "InteractionDocumentContentPart",
+    "InteractionDocumentEvaluation",
+    "InteractionDocumentMessage",
+    "InteractionDocumentMessageTimestamp",
+    "InteractionDocumentMessageTimestampOrigin",
+    "InteractionDocumentMetadata",
+    "InteractionDocumentRequest",
+    "InteractionDocumentResponse",
+    "InteractionDocumentSkill",
     "InteractionEvaluationDetection",
     "InteractionEvaluationOutcome",
     "InteractionEvaluationOutcomeEffectiveInteraction",
@@ -1678,8 +2109,22 @@ __all__ = [
     "InteractionEvaluationResponseMetadata",
     "InteractionMessageAnalysis",
     "InteractionMessageBase",
+    "InteractionMetadataProject",
+    "InteractionMetadataWorkstation",
+    "InteractionMetadataWorkstationUser",
     "InteractionPayload",
     "InteractionPayloadMessage",
+    "InteractionQueryListResponse",
+    "InteractionSearchFilters",
+    "InteractionSearchFiltersMessageRoleItem",
+    "InteractionSearchFiltersModel",
+    "InteractionSearchFiltersProjectId",
+    "InteractionSearchFiltersProvider",
+    "InteractionSearchFiltersRequester",
+    "InteractionSearchFiltersSessionId",
+    "InteractionSearchFiltersWorkstationAssetId",
+    "InteractionSearchFiltersWorkstationUserAssetId",
+    "InteractionSkillDisposition",
     "InteractionsInput",
     "InteractionsMetadata",
     "InteractionsOutput",
@@ -1704,6 +2149,10 @@ __all__ = [
     "ListCardsRequestModelCreated",
     "ListCardsRequestModelName",
     "ListCardsRequestSource",
+    "ListDetectionRulesRequestCreatedAt",
+    "ListDetectionRulesRequestCreatedBy",
+    "ListDetectionRulesRequestRulePackId",
+    "ListDetectionRulesRequestType",
     "ListJobsRequestModelName",
     "ListJobsRequestSeverity",
     "ListJobsRequestSource",
@@ -1754,6 +2203,7 @@ __all__ = [
     "ListV3CardsRequestModelCreated",
     "ListV3CardsRequestModelName",
     "ListV3CardsRequestSource",
+    "MessageAnalysis",
     "MitreAtlas",
     "MitreAtlasItem",
     "MitreAtlasSubTechniqueIdsV1",
@@ -1775,6 +2225,7 @@ __all__ = [
     "ModelLicense",
     "ModelUsagePolicy",
     "MutationType",
+    "NamedExpression",
     "NamedObject",
     "NextActionResponse",
     "NullablePolicyStatus",
@@ -1810,15 +2261,37 @@ __all__ = [
     "ProblemDetailsWithStatusErrorsItem",
     "Project",
     "ProjectAlias",
+    "ProjectCustomTags",
     "ProjectDetails",
     "ProjectDetailsEscalationDetails",
     "ProjectId",
+    "ProjectIndexItem",
+    "ProjectIndexPolicyPack",
+    "ProjectIndexSection",
+    "ProjectInventory",
     "ProjectPolicyPack",
+    "ProjectRisk",
     "ProjectRiskLevel",
+    "ProjectRuntime",
+    "ProjectSearchFilters",
+    "ProjectSearchFiltersHasRuntimeTraffic",
+    "ProjectSearchFiltersHighestSeverity",
+    "ProjectSearchFiltersPolicyCoverage",
+    "ProjectSearchFiltersPolicyCoverageInItem",
+    "ProjectSearchFiltersRisk",
+    "ProjectSearchFiltersScanCoverage",
+    "ProjectSearchFiltersScanCoverageInItem",
+    "ProjectSearchFiltersTags",
+    "ProjectSearchResponse",
+    "ProjectSearchResponseSectionsItem",
+    "ProjectSupplyChain",
+    "ProjectTagPair",
+    "ProjectsRuntimeSecurityRequestProjectId",
     "PromptSetReferenceStatus",
     "PromptSetStatus",
     "PromptSetSummary",
     "PromptSetsResponse",
+    "ProtectionMode",
     "Provider",
     "ProviderCounts",
     "ProviderDetails",
@@ -1995,6 +2468,7 @@ __all__ = [
     "RelationshipTypeResponse",
     "RepoRevision",
     "Repository",
+    "ResourceIdResponse",
     "Role",
     "Rule",
     "RulePack",
@@ -2010,9 +2484,20 @@ __all__ = [
     "RuleSetSettingsIdCollection",
     "RuleSetSettingsIdCollectionSettingsItem",
     "RuntimeAction",
+    "RuntimeProjectCountsResponse",
+    "RuntimeProjectCountsResponseItemsItem",
+    "RuntimeProjectCountsResponseTotals",
+    "RuntimeSecurityTrafficResponse",
+    "RuntimeSecurityTrafficResponseSeriesItem",
+    "RuntimeSecurityTrafficResponseSeriesItemOne",
+    "RuntimeSecurityTrafficResponseSeriesItemOneName",
+    "RuntimeSecurityTrafficResponseSeriesItemZero",
+    "RuntimeSecurityTrafficResponseSeriesItemZeroName",
     "SamlIdentityProvider",
     "SamlServiceProvider",
     "SamlSigningCertificate",
+    "SavedQuery",
+    "SavedQueryListResponse",
     "ScanAdvisoryV3",
     "ScanDetectionSeverity",
     "ScanDetectionV3",
@@ -2069,6 +2554,8 @@ __all__ = [
     "ScanTimeseriesResponseV3TimeseriesItem",
     "ScanTimeseriesResponseV3TimeseriesItemThreatLevelSafe",
     "ScanTopThreatType",
+    "Scope",
+    "SearchExpressionFilter",
     "SearchResponse",
     "SearchResult",
     "SearchResultMatchType",
@@ -2086,6 +2573,26 @@ __all__ = [
     "SensorSorQueryResponse",
     "SensorSorUpdateResponseModel",
     "ServiceError",
+    "Session",
+    "SessionModelsItem",
+    "SessionPolicy",
+    "SessionQueryListResponse",
+    "SessionSearchFilters",
+    "SessionSearchFiltersExternalSessionId",
+    "SessionSearchFiltersExternalSessionSource",
+    "SessionSearchFiltersHighestThreatLevel",
+    "SessionSearchFiltersModel",
+    "SessionSearchFiltersMostSevereAction",
+    "SessionSearchFiltersMostSevereEffectiveAction",
+    "SessionSearchFiltersMostSevereEvaluatedAction",
+    "SessionSearchFiltersProjectId",
+    "SessionSearchFiltersProvider",
+    "SessionSearchFiltersSkillAssetId",
+    "SessionSearchFiltersSkillDisposition",
+    "SessionSearchFiltersWorkstationAssetId",
+    "SessionSearchFiltersWorkstationUserAssetId",
+    "SessionSkill",
+    "SessionWorkstation",
     "Settings",
     "SettingsDetails",
     "SettingsDetailsWithSchema",
@@ -2095,6 +2602,7 @@ __all__ = [
     "SettingsOverlay",
     "SeverityMapping",
     "ShortLivedTokenResponse",
+    "SignalDetails",
     "Source",
     "SsoIntegrationBase",
     "SsoIntegrationBaseStatus",
@@ -2115,6 +2623,10 @@ __all__ = [
     "StaticApiKeyWithValue",
     "Status",
     "StrideCategory",
+    "StringIntegerSeries",
+    "StringIntegerSeriesDataItem",
+    "StringIntegerSeriesDataKeyType",
+    "StringIntegerSeriesDataValueType",
     "SubmitAnswersResult",
     "SubmitTargetResponseResult",
     "SuggestedRule",
@@ -2159,6 +2671,16 @@ __all__ = [
     "TargetModelResponse",
     "TextPart",
     "ThreatLevel",
+    "ThreatLevelTimeseriesResponse",
+    "ThreatLevelTimeseriesResponseSeriesItem",
+    "ThreatLevelTimeseriesResponseSeriesItemOne",
+    "ThreatLevelTimeseriesResponseSeriesItemOneName",
+    "ThreatLevelTimeseriesResponseSeriesItemThree",
+    "ThreatLevelTimeseriesResponseSeriesItemThreeName",
+    "ThreatLevelTimeseriesResponseSeriesItemTwo",
+    "ThreatLevelTimeseriesResponseSeriesItemTwoName",
+    "ThreatLevelTimeseriesResponseSeriesItemZero",
+    "ThreatLevelTimeseriesResponseSeriesItemZeroName",
     "ThreatModelingListResultsResponse",
     "ThreatModelingReport",
     "ThreatModelingResult",
@@ -2172,10 +2694,50 @@ __all__ = [
     "TimeSeriesResponseV3",
     "TimeSeriesResponseV3Aggregations",
     "TimeSeriesResponseV3TimeseriesItem",
+    "TimeseriesControlActionsRequestProjectId",
+    "TimeseriesControlActionsRequestRequesterId",
+    "TimeseriesControlActionsRequestThreatLevel",
+    "TimeseriesThreatLevelsRequestProjectId",
+    "TimeseriesThreatLevelsRequestRequesterId",
+    "TimeseriesThreatLevelsRequestThreatLevel",
+    "TimeseriesTrafficRequestProjectId",
+    "TimeseriesTrafficRequestRequesterId",
+    "TimeseriesTrafficRequestThreatLevel",
     "ToolBase",
+    "ToolInteractionCountSeries",
+    "ToolInteractionCountSeriesDataItem",
+    "ToolInteractionCountSeriesDataKeyType",
+    "ToolInteractionCountSeriesDataValueType",
+    "ToolInteractionValue",
     "ToolResultPart",
     "ToolUsePart",
     "ToolUsePartToolInput",
+    "TopModelsByInteractionResponse",
+    "TopModelsByInteractionResponseSeriesItem",
+    "TopModelsByInteractionResponseSeriesItemDataItem",
+    "TopModelsByInteractionResponseSeriesItemDataItemValue",
+    "TopModelsByInteractionResponseSeriesItemDataKeyType",
+    "TopModelsByInteractionResponseSeriesItemDataValueType",
+    "TopModelsByInteractionResponseSeriesItemName",
+    "TopModelsInteractionsRequestProjectId",
+    "TopModelsInteractionsRequestRequesterId",
+    "TopModelsInteractionsRequestThreatLevel",
+    "TopRequestersByDetectionInteractionsRequestProjectId",
+    "TopRequestersByDetectionInteractionsRequestRequesterId",
+    "TopRequestersByDetectionInteractionsRequestThreatLevel",
+    "TopRequestersByDetectionResponse",
+    "TopRequestersByDetectionResponseSeriesItem",
+    "TopRequestersByDetectionResponseSeriesItemDataItem",
+    "TopRequestersByDetectionResponseSeriesItemDataItemValue",
+    "TopRequestersByDetectionResponseSeriesItemDataKeyType",
+    "TopRequestersByDetectionResponseSeriesItemDataValueType",
+    "TopRequestersByDetectionResponseSeriesItemName",
+    "TopToolsInteractionsRequestProjectId",
+    "TopToolsInteractionsRequestRequesterId",
+    "TopToolsInteractionsRequestThreatLevel",
+    "TopToolsResponse",
+    "TopToolsResponseSeriesItem",
+    "TopToolsResponseSeriesItemName",
     "TriageAlertSpread",
     "TriageIssue",
     "TriageIssueDetail",
@@ -2204,10 +2766,17 @@ __all__ = [
     "UnknownFileAttributes",
     "UnprocessableEntityErrorBody",
     "UpsertRuleSetSettingsResult",
+    "Usage",
     "UsePolicy",
     "User",
     "UserBase",
     "UserRequestBody",
+    "V2InteractionsData",
+    "V2InteractionsMessages",
+    "V2InteractionsTextMessage",
+    "V2InteractionsTextMessageContent",
+    "V2InteractionsTextMessageContentText",
+    "V2InteractionsTextMessageContentTextType",
     "ValidationError",
     "ValidationErrorLocItem",
     "ValidationErrorModel",

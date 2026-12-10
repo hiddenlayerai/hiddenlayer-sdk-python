@@ -8,6 +8,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from .raw_client import AsyncRawGovernanceClient, RawGovernanceClient
 
 if typing.TYPE_CHECKING:
+    from .detection_rules.client import AsyncDetectionRulesClient, DetectionRulesClient
     from .evaluations.client import AsyncEvaluationsClient, EvaluationsClient
     from .licenses.client import AsyncLicensesClient, LicensesClient
     from .policy_packs.client import AsyncPolicyPacksClient, PolicyPacksClient
@@ -22,6 +23,7 @@ class GovernanceClient:
         self._evaluations: typing.Optional[EvaluationsClient] = None
         self._licenses: typing.Optional[LicensesClient] = None
         self._rule_sets: typing.Optional[RuleSetsClient] = None
+        self._detection_rules: typing.Optional[DetectionRulesClient] = None
         self._policy_packs: typing.Optional[PolicyPacksClient] = None
         self._rule_packs: typing.Optional[RulePacksClient] = None
 
@@ -61,6 +63,14 @@ class GovernanceClient:
         return self._rule_sets
 
     @property
+    def detection_rules(self):
+        if self._detection_rules is None:
+            from .detection_rules.client import DetectionRulesClient  # noqa: E402
+
+            self._detection_rules = DetectionRulesClient(client_wrapper=self._client_wrapper)
+        return self._detection_rules
+
+    @property
     def policy_packs(self):
         if self._policy_packs is None:
             from .policy_packs.client import PolicyPacksClient  # noqa: E402
@@ -84,6 +94,7 @@ class AsyncGovernanceClient:
         self._evaluations: typing.Optional[AsyncEvaluationsClient] = None
         self._licenses: typing.Optional[AsyncLicensesClient] = None
         self._rule_sets: typing.Optional[AsyncRuleSetsClient] = None
+        self._detection_rules: typing.Optional[AsyncDetectionRulesClient] = None
         self._policy_packs: typing.Optional[AsyncPolicyPacksClient] = None
         self._rule_packs: typing.Optional[AsyncRulePacksClient] = None
 
@@ -121,6 +132,14 @@ class AsyncGovernanceClient:
 
             self._rule_sets = AsyncRuleSetsClient(client_wrapper=self._client_wrapper)
         return self._rule_sets
+
+    @property
+    def detection_rules(self):
+        if self._detection_rules is None:
+            from .detection_rules.client import AsyncDetectionRulesClient  # noqa: E402
+
+            self._detection_rules = AsyncDetectionRulesClient(client_wrapper=self._client_wrapper)
+        return self._detection_rules
 
     @property
     def policy_packs(self):

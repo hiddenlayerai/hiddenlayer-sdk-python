@@ -25,7 +25,6 @@ from ...errors.unauthorized_error import UnauthorizedError
 from ...errors.unprocessable_entity_error import UnprocessableEntityError
 from ...types.limit import Limit
 from ...types.list_red_team_v2request_project_id import ListRedTeamV2RequestProjectId
-from ...types.problem_details_v2 import ProblemDetailsV2
 from ...types.red_team_create_run_request import RedTeamCreateRunRequest
 from ...types.red_team_next_action import RedTeamNextAction
 from ...types.red_team_run import RedTeamRun
@@ -282,9 +281,9 @@ class RawRedTeamV2Client:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ProblemDetailsV2,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ProblemDetailsV2,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -398,9 +397,9 @@ class RawRedTeamV2Client:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ProblemDetailsV2,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ProblemDetailsV2,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1439,9 +1438,9 @@ class AsyncRawRedTeamV2Client:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ProblemDetailsV2,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ProblemDetailsV2,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1555,9 +1554,9 @@ class AsyncRawRedTeamV2Client:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ProblemDetailsV2,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ProblemDetailsV2,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

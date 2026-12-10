@@ -6,16 +6,19 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from . import evaluations, licenses, policy_packs, rule_packs, rule_sets
+    from . import detection_rules, evaluations, licenses, policy_packs, rule_packs, rule_sets
+    from .detection_rules import ListDetectionRulesResponse
     from .licenses import ListLicensesResponse
     from .policy_packs import ListPolicyPacksResponse
     from .rule_packs import ListRulePacksResponse
     from .rule_sets import ListRuleSetsResponse
 _dynamic_imports: typing.Dict[str, str] = {
+    "ListDetectionRulesResponse": ".detection_rules",
     "ListLicensesResponse": ".licenses",
     "ListPolicyPacksResponse": ".policy_packs",
     "ListRulePacksResponse": ".rule_packs",
     "ListRuleSetsResponse": ".rule_sets",
+    "detection_rules": ".detection_rules",
     "evaluations": ".evaluations",
     "licenses": ".licenses",
     "policy_packs": ".policy_packs",
@@ -46,10 +49,12 @@ def __dir__():
 
 
 __all__ = [
+    "ListDetectionRulesResponse",
     "ListLicensesResponse",
     "ListPolicyPacksResponse",
     "ListRulePacksResponse",
     "ListRuleSetsResponse",
+    "detection_rules",
     "evaluations",
     "licenses",
     "policy_packs",

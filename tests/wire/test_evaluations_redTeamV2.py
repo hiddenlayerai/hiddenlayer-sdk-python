@@ -148,7 +148,7 @@ def test_evaluations_redTeamV2_create_throws_content_too_large_error() -> None:
             ),
         )
     assert exc_info.value.status_code == 413
-    assert jsonable_encoder(exc_info.value.body) == {"errors": [{}, {}]}
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/evaluations/v2/red-team", None, 1)
 
 
@@ -250,7 +250,7 @@ def test_evaluations_redTeamV2_simulated_throws_content_too_large_error() -> Non
             ),
         )
     assert exc_info.value.status_code == 413
-    assert jsonable_encoder(exc_info.value.body) == {"errors": [{}, {}]}
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/evaluations/v2/red-team/simulated", None, 1)
 
 

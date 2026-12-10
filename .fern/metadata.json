@@ -33,7 +33,7 @@
       ]
     }
   },
-  "originGitCommit": "e194d67bf72f91366d19c4589f1767b1ff5a3f70",
+  "originGitCommit": "ba6479449cb11bdc1448fa5ecd17d0d73f779fca",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "requestedVersion": "6.0.0",
