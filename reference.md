@@ -8263,6 +8263,113 @@ client.compliance.projects.delete(
 </dl>
 </details>
 
+## Compliance ProjectSearches
+<details><summary><code>client.compliance.project_searches.<a href="src/hiddenlayer/compliance/project_searches/client.py#L33-L88">create</a>(...) -> ProjectSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Use this instead of `GET /compliance/v1/projects` to filter by risk, tags,
+scan coverage, policy coverage, severity, or runtime status, or to group results into the
+requested lens.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.compliance.project_searches.create()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` — Case-insensitive substring match on the project name, or on any tag name or value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filters:** `typing.Optional[ProjectSearchFilters]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**organize_by:** `typing.Optional[ProjectSearchRequestOrganizeBy]` — Groups items into sections and fixes their order. risk orders by noncompliant_asset_count, then name. runtime and none order by risk, noncompliant_asset_count, then name. date_added orders newest first, then name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Opaque. Valid only with the request body that produced it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Compliance RuleSets
 <details><summary><code>client.compliance.rule_sets.<a href="src/hiddenlayer/compliance/rule_sets/client.py#L41-L115">list</a>(...) -> ListRuleSetsResponse</code></summary>
 <dl>
@@ -9142,6 +9249,954 @@ client.compliance.rule_sets.settings.delete(
 <dd>
 
 **settings_id:** `str` — A settings ID in the request URI
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection Interactions
+<details><summary><code>client.detection.interactions.<a href="src/hiddenlayer/detection/interactions/client.py#L31-L108">create</a>(...) -> CreateInteractionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies Runtime project policies to text interactions in the V1 input/output
+format, returning detector-oriented analysis and the original and effective payloads.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer, InteractionsMetadata, V2InteractionsMessages, V2InteractionsTextMessage, V2InteractionsTextMessageContentText
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.interactions.create(
+    hl_project_id="internal-search-chatbot",
+    metadata=InteractionsMetadata(
+        model="gpt-5",
+        requester_id="user-1234",
+        provider="openai",
+    ),
+    input=V2InteractionsMessages(
+        messages=[
+            V2InteractionsTextMessage(
+                role="user",
+                content="What is the largest moon of Jupiter?",
+            )
+        ],
+    ),
+    output=V2InteractionsMessages(
+        messages=[
+            V2InteractionsTextMessage(
+                role="assistant",
+                content=V2InteractionsTextMessageContentText(
+                    type="text",
+                    text="The largest moon of Jupiter is Ganymede.",
+                ),
+            )
+        ],
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metadata:** `InteractionsMetadata` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**hl_project_id:** `typing.Optional[str]` — The ID or alias for the Project to govern the request processing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**input:** `typing.Optional[V2InteractionsMessages]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**output:** `typing.Optional[V2InteractionsMessages]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection SavedQueries
+<details><summary><code>client.detection.saved_queries.<a href="src/hiddenlayer/detection/saved_queries/client.py#L32-L92">list</a>(...) -> SavedQueryListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the tenant-scoped saved queries and the user-scoped saved queries that the caller created.
+The caller never sees a user-scoped saved query of a different user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.saved_queries.list(
+    sort="-created_at,+name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — Filter by query name. The filter ignores case and matches the value anywhere in the name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scope:** `typing.Optional[Scope]` — Filter by scope. A value that is not `tenant` or `user` gets a 422 response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor for the next or previous page of results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Maximum number of items to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[str]` 
+
+Comma-separated sort fields. Supported fields: `created_at` and `name`. Use the prefix `+` (encoded as `%2B`)
+for ascending order or `-` for descending order. A field without a prefix sorts in descending order.
+When you do not send `sort`, the results sort by `created_at` descending, then by `name` ascending.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.saved_queries.<a href="src/hiddenlayer/detection/saved_queries/client.py#L94-L141">create</a>(...) -> SavedQuery</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a saved query that the caller owns. A `user` scope makes the saved query visible only to the caller.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.saved_queries.create(
+    name="name",
+    query="query",
+    scope="tenant",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scope:** `Scope` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.saved_queries.<a href="src/hiddenlayer/detection/saved_queries/client.py#L143-L171">get</a>(...) -> SavedQuery</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.saved_queries.get(
+    saved_query_id="saved_query_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**saved_query_id:** `str` — Unique identifier for the saved query. A value that is not a UUID gets a 400 response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.saved_queries.<a href="src/hiddenlayer/detection/saved_queries/client.py#L173-L231">update</a>(...) -> SavedQuery</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields that the request body contains. These permission rules apply:
+
+- **Permission:** the caller needs `runtime:w` or `runtime:shared:w`.
+- **Saved query of a different user:** the caller needs `runtime:shared:w`. The caller cannot set `scope` to `user`.
+- **User-scoped saved query of a different user:** the response is 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.saved_queries.update(
+    saved_query_id="saved_query_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**saved_query_id:** `str` — Unique identifier for the saved query. A value that is not a UUID gets a 400 response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scope:** `typing.Optional[Scope]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.saved_queries.<a href="src/hiddenlayer/detection/saved_queries/client.py#L233-L266">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+These permission rules apply:
+
+- **Permission:** the caller needs `runtime:d` or `runtime:shared:d`.
+- **Saved query of a different user:** the caller needs `runtime:shared:d`.
+- **User-scoped saved query of a different user:** the response is 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.saved_queries.delete(
+    saved_query_id="saved_query_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**saved_query_id:** `str` — Unique identifier for the saved query. A value that is not a UUID gets a 400 response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection InteractionSearches
+<details><summary><code>client.detection.interaction_searches.<a href="src/hiddenlayer/detection/interaction_searches/client.py#L32-L124">create</a>(...) -> InteractionQueryListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the interactions that match all of the filters and the free-text query `q`.
+Each item is one message. Do not send `anchor_interaction_id` together with `cursor` or
+`filters.expression`, because the server rejects these combinations with a 422 response.
+
+**Example CEL expressions (when using filters.expression):**
+- `message.role == "user"` - Find all user messages
+- `metadata.provider == "openai" && metadata.model == "gpt-4"` - Find GPT-4 interactions from OpenAI
+- `message.evaluation.action == "BLOCK"` - Find blocked interactions
+
+**Available CEL fields include:**
+- `metadata.session_id`, `metadata.model`, `metadata.provider`, `metadata.requester_id`
+- `message.message_id`, `message.role`
+- `message.evaluation.action`, `message.evaluation.policy_id`
+- `message.timestamp.value`, `message.timestamp.origin`
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.interaction_searches.create(
+    q="user@example.com",
+    limit=25,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` 
+
+Free text search query. Searches across message text, requesters, session IDs, model names, provider names,
+tool names, content part IDs, and project fields (ID, name, and alias).
+After the server removes leading and trailing spaces, a query that is not empty must have a minimum of 3 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filters:** `typing.Optional[InteractionSearchFilters]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[str]` 
+
+Sort order for results. Use one field name with an optional prefix: `+` for ascending, `-` for descending.
+A field name without a prefix sorts in descending order. When you do not send `sort`, the results
+sort by `timestamp` in descending order.
+Supported fields: `timestamp`, `threat_level`, `evaluated_action`, `effective_action`,
+`project_name`, and the deprecated `action`.
+
+`evaluated_action` and `effective_action` sort by severity (NONE, DETECT, REDACT, BLOCK),
+not alphabetically. `action` is a deprecated alias for `evaluated_action`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor for retrieving the next and prev page of results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**anchor_interaction_id:** `typing.Optional[str]` 
+
+Interaction ID to center the initial result window around. Cannot be used with `cursor`
+or `filters.expression`. When additional interactions exist before or after the
+returned window, the response includes `prev` and/or `next` cursors.
+If no interaction with this ID matches the filters and the query, the response is 404.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Maximum number of results to return per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection SessionSearches
+<details><summary><code>client.detection.session_searches.<a href="src/hiddenlayer/detection/session_searches/client.py#L32-L119">create</a>(...) -> SessionQueryListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the sessions that match all of the filters and the free-text query `q`.
+A session matches `filters.expression` when one or more of its interactions match the CEL expression.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.session_searches.create(
+    q="user@example.com",
+    limit=25,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` 
+
+Free text search query. Searches across requesters, session IDs, model names, tool names, and project fields (ID, name, and alias).
+The search ignores case and also finds values that differ by one character.
+After the server removes leading and trailing spaces, a query that is not empty must have a minimum of 3 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filters:** `typing.Optional[SessionSearchFilters]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[str]` 
+
+Sort order for results. Use one field name with an optional prefix: `+` for ascending, `-` for descending.
+A field name without a prefix sorts in descending order. When you do not send `sort`, the results
+sort by `latest_interaction_at` in descending order.
+Supported fields: `highest_threat_level`, `most_severe_evaluated_action`,
+`most_severe_effective_action`, `latest_interaction_at`, `interaction_count`,
+`evaluated_detect_count`, `evaluated_redact_count`, `evaluated_block_count`,
+`effective_action_count`, `effective_detect_count`, `effective_redact_count`,
+`effective_block_count`, `effective_detect_evaluated_redact_count`,
+`effective_detect_evaluated_block_count`, `effective_block_evaluated_redact_count`,
+`unique_detection_count`, `unique_skill_count`, `unsafe_skill_count`, `review_skill_count`,
+`not_scanned_skill_count`, `project_name`.
+
+Sessions not written since the skill fields were added sort as 0 on `unique_skill_count`,
+`unsafe_skill_count`, `review_skill_count` and `not_scanned_skill_count`.
+
+Deprecated aliases, still accepted: `most_severe_action` (use
+`most_severe_evaluated_action`), `detected_count` (use `evaluated_detect_count`),
+`blocked_count` (use `evaluated_block_count`), `redacted_count` (use
+`evaluated_redact_count`), `integration_limited_promote_count` and
+`integration_limited_observe_count` (sum the per-divergence counts instead).
+
+Every sort is made total by a secondary key on `session_id`, so paging is stable. A
+session may hold several projects, so a `project_name` sort orders each session by its
+lowest name ascending and its highest descending; pair it with a `project_id` filter to
+narrow which projects the value is drawn from.
+
+`most_severe_evaluated_action` and `most_severe_effective_action` sort by severity
+(NONE, DETECT, REDACT, BLOCK), not alphabetically.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor for retrieving the next page of results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Maximum number of results to return per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection Sessions
+<details><summary><code>client.detection.sessions.<a href="src/hiddenlayer/detection/sessions/client.py#L26-L56">get</a>(...) -> Session</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a single session by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.detection.sessions.get(
+    session_id="session_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**session_id:** `str` — Unique identifier for the session.
     
 </dd>
 </dl>
@@ -14715,8 +15770,8 @@ client.governance.rule_sets.delete(
 </dl>
 </details>
 
-## Governance PolicyPacks
-<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L43-L117">list</a>(...) -> ListPolicyPacksResponse</code></summary>
+## Governance DetectionRules
+<details><summary><code>client.governance.detection_rules.<a href="src/hiddenlayer/governance/detection_rules/client.py#L37-L121">list</a>(...) -> ListDetectionRulesResponse</code></summary>
 <dl>
 <dd>
 
@@ -14728,7 +15783,550 @@ client.governance.rule_sets.delete(
 <dl>
 <dd>
 
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
+Returns the custom rules of the tenant and the system rules (`is_system: true`) in one list.
+Use `embed=expression` to include the expression of each rule. Use `embed=policies` to include the policies that use each rule.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.governance.detection_rules.list(
+    embed="expression,policies",
+    page_size=50,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` — Search detection rule name and description. The search is not case-sensitive and matches part of a value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `typing.Optional[ListDetectionRulesRequestType]` — Filter detection rules by who authored them. For `in`, repeat the key or comma-separate the values.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**created_by:** `typing.Optional[ListDetectionRulesRequestCreatedBy]` — Filter detection rules by the user who created them; system rules have no creator and never match, so use `type` to select them. For `in`, repeat the key or comma-separate the values.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**created_at:** `typing.Optional[ListDetectionRulesRequestCreatedAt]` — Filter detection rules by when they were created; both bounds are inclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rule_pack_id:** `typing.Optional[ListDetectionRulesRequestRulePackId]` — Filter to detection rules in the latest version of any of the given rule packs; rule packs contain only system rules. For `in`, repeat the key or comma-separate the values.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**embed:** `typing.Optional[str]` — Comma-separated list of optional resources to embed. Use `expression` to include the expression of each rule. Use `policies` to include the policy definitions of the tenant that use each rule.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of items to return in each page. The server uses 100 for a larger value and 25 for a value that is not a positive integer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Cursor for pagination, used to navigate through pages of results
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[str]` — Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detection_rules.<a href="src/hiddenlayer/governance/detection_rules/client.py#L123-L188">create</a>(...) -> ResourceIdResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates the rule and a new expression for it. The server makes the expression name from the rule name.
+Returns 409 when the rule name or the expression name is already in use in the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.governance.detection_rules.create(
+    name="name",
+    expression="expression",
+    content_schema_id="urn:threatdr:schema:runtime-security:session:0.6.0",
+    risk_level="LOW",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` 
+
+Name of the detection rule. It must be unique in the tenant and must not start with `[System]`.
+The server makes the expression name from this name. It changes the name to lowercase and replaces each sequence of other characters with one underscore.
+The expression name must also be unique in the tenant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expression:** `str` 
+
+The CEL expression. The server compiles it against the content schema in `content_schema_id`.
+The expression can use only the content schema fields that are available to the tenant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**content_schema_id:** `str` 
+
+Content schema reference for the expression. Use an exact version or a major version only, for example `urn:threatdr:schema:runtime-security:session:0`.
+The server stores the exact version that the reference resolves to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**risk_level:** `ThreatLevel` — Risk severity level
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detection_rules.<a href="src/hiddenlayer/governance/detection_rules/client.py#L190-L230">get</a>(...) -> DetectionRule</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a custom rule of the tenant or a system rule.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.governance.detection_rules.get(
+    detection_rule_id="detection_rule_id",
+    embed="expression,policies",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**detection_rule_id:** `str` — Unique identifier for the detection rule
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**embed:** `typing.Optional[str]` — Comma-separated list of optional resources to embed. Use `expression` to include the expression of each rule. Use `policies` to include the policy definitions of the tenant that use each rule.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detection_rules.<a href="src/hiddenlayer/governance/detection_rules/client.py#L232-L301">update</a>(...) -> ResourceIdResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields in the request. Send `expression` and `content_schema_id` together.
+A new `name` does not change the expression name. Returns 403 for a system rule (`is_system: true`).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.governance.detection_rules.update(
+    detection_rule_id="detection_rule_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**detection_rule_id:** `str` — Unique identifier for the detection rule
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — New name of the detection rule. It must be unique in the tenant and must not start with `[System]`. The expression name does not change.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expression:** `typing.Optional[str]` 
+
+New CEL expression. Send `content_schema_id` with it. The server compiles the expression against that content schema.
+The expression can use only the content schema fields that are available to the tenant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**content_schema_id:** `typing.Optional[str]` — Content schema reference for `expression`. Send it only with `expression`. Use an exact version or a major version only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expression_definition_id:** `typing.Optional[str]` — Link this rule to a different expression definition of the tenant
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**risk_level:** `typing.Optional[ThreatLevel]` — Risk severity level
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detection_rules.<a href="src/hiddenlayer/governance/detection_rules/client.py#L303-L333">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Also removes the rule from the `block` and `detect` conditions of each policy definition and policy pack that uses it.
+Returns 403 for a system rule (`is_system: true`).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.governance.detection_rules.delete(
+    detection_rule_id="detection_rule_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**detection_rule_id:** `str` — Unique identifier for the detection rule
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Governance PolicyPacks
+<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L43-L115">list</a>(...) -> ListPolicyPacksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
 
 Returns pack summaries without `settings` or `detection_rules`. To read those, get the policy pack by ID.
 </dd>
@@ -14840,7 +16438,7 @@ client.governance.policy_packs.list(
 </dl>
 </details>
 
-<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L119-L188">create</a>(...) -> PolicyPack</code></summary>
+<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L117-L184">create</a>(...) -> PolicyPack</code></summary>
 <dl>
 <dd>
 
@@ -14851,8 +16449,6 @@ client.governance.policy_packs.list(
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 Creates a custom policy pack from the rule packs, individual rules, redaction configuration, and settings in the request.
 </dd>
@@ -14924,7 +16520,7 @@ client.governance.policy_packs.create(
 </dl>
 </details>
 
-<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L190-L239">recommendations</a>(...) -> PolicyPackRecommendation</code></summary>
+<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L186-L233">recommendations</a>(...) -> PolicyPackRecommendation</code></summary>
 <dl>
 <dd>
 
@@ -14935,8 +16531,6 @@ client.governance.policy_packs.create(
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 To apply the recommendation, set the returned `id` as the project's `policy_pack_id`.
 </dd>
@@ -15016,23 +16610,9 @@ client.governance.policy_packs.recommendations(
 </dl>
 </details>
 
-<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L241-L271">get</a>(...) -> PolicyPack</code></summary>
+<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L235-L263">get</a>(...) -> PolicyPack</code></summary>
 <dl>
 <dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-</dd>
-</dl>
-</dd>
-</dl>
 
 #### 🔌 Usage
 
@@ -15090,7 +16670,7 @@ client.governance.policy_packs.get(
 </dl>
 </details>
 
-<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L273-L348">update</a>(...) -> PolicyPack</code></summary>
+<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L265-L338">update</a>(...) -> PolicyPack</code></summary>
 <dl>
 <dd>
 
@@ -15101,8 +16681,6 @@ client.governance.policy_packs.get(
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 Replaces the entire pack, including `settings`; omitted optional fields are cleared.
 </dd>
@@ -15183,7 +16761,7 @@ client.governance.policy_packs.update(
 </dl>
 </details>
 
-<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L350-L382">delete</a>(...)</code></summary>
+<details><summary><code>client.governance.policy_packs.<a href="src/hiddenlayer/governance/policy_packs/client.py#L340-L370">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -15194,8 +16772,6 @@ client.governance.policy_packs.update(
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 Projects using the pack are moved to the pack assigned to the tenant's default project. The pack's policy, ruleset, and ruleset settings are also deleted unless another project or pack still references them.
 Returns 403 when the pack is HiddenLayer-authored; only custom packs can be deleted.
@@ -15261,7 +16837,7 @@ client.governance.policy_packs.delete(
 </details>
 
 ## Governance RulePacks
-<details><summary><code>client.governance.rule_packs.<a href="src/hiddenlayer/governance/rule_packs/client.py#L30-L83">list</a>(...) -> ListRulePacksResponse</code></summary>
+<details><summary><code>client.governance.rule_packs.<a href="src/hiddenlayer/governance/rule_packs/client.py#L30-L81">list</a>(...) -> ListRulePacksResponse</code></summary>
 <dl>
 <dd>
 
@@ -15272,8 +16848,6 @@ client.governance.policy_packs.delete(
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 Returns the latest version of each rule pack.
 </dd>
@@ -17464,6 +19038,969 @@ client.models.versions.locations.update(
 <dd>
 
 **request:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity
+<details><summary><code>client.reporting.runtime_security.<a href="src/hiddenlayer/reporting/runtime_security/client.py#L40-L114">projects</a>(...) -> RuntimeProjectCountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one item for each project with a session in the time range, in ascending project ID order. To get only the `totals`, send `limit=1`. The `first`, `prev`, and `next` cursors are empty strings when that page does not exist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.projects(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    limit=50,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` 
+
+The point in time to end the time series. If not provided, the current time is used.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[ProjectsRuntimeSecurityRequestProjectId]` — Return only these projects. Send the project IDs as one comma-separated value, for example `project_id[in]=<id1>,<id2>`. The server reads only the first `project_id[in]` key, so do not repeat the key. Omit this parameter to get all projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Cursor for pagination, used to navigate through pages of results
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[Limit]` — Limit the number of items returned
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Detections
+<details><summary><code>client.reporting.runtime_security.detections.<a href="src/hiddenlayer/reporting/runtime_security/detections/client.py#L37-L109">by_rule</a>(...) -> DetectionsByRuleResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `rule_detection_count` series. Each point is a detection rule name and its number of detections, in descending order of count. Detections with no rule name are not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.detections.by_rule(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` — The end of the time range, in RFC 3339 format. The range includes this time. Empty values default to the current time.  When this time is at the start of a bucket, the response has one more bucket. That bucket counts only the data at exactly this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_id:** `typing.Optional[ByRuleDetectionsRequestRequesterId]` — Limits the chart to interactions from the given requesters. Use `requester_id[eq]=<id>` or a comma-separated `requester_id[in]=<id>,<id>`. Empty values are ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[ByRuleDetectionsRequestProjectId]` — Limits the chart to interactions in the given projects, matched on project ID (a UUID). Use `project_id[eq]=<id>` or a comma-separated `project_id[in]=<id>,<id>`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threat_level:** `typing.Optional[ByRuleDetectionsRequestThreatLevel]` — Limits the chart to interactions with at least one detection at the given threat levels. Detection counts (including the threat level and rule breakdowns) count only detections at those levels. Use `threat_level[eq]=HIGH` or a comma-separated `threat_level[in]=CRITICAL,HIGH`. Unknown threat levels return 400.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — The maximum number of rules to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Interactions
+<details><summary><code>client.reporting.runtime_security.interactions.<a href="src/hiddenlayer/reporting/runtime_security/interactions/client.py#L51-L123">top_tools</a>(...) -> TopToolsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `tool_interaction_count` series, in descending order of detections. The server ranks only the tools with the most calls, at most 10 times `limit` tools. Thus a tool with few calls can be missing from the result. Tool calls with no tool name are not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.interactions.top_tools(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` — The end of the time range, in RFC 3339 format. The range includes this time. Empty values default to the current time.  When this time is at the start of a bucket, the response has one more bucket. That bucket counts only the data at exactly this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_id:** `typing.Optional[TopToolsInteractionsRequestRequesterId]` — Limits the chart to interactions from the given requesters. Use `requester_id[eq]=<id>` or a comma-separated `requester_id[in]=<id>,<id>`. Empty values are ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[TopToolsInteractionsRequestProjectId]` — Limits the chart to interactions in the given projects, matched on project ID (a UUID). Use `project_id[eq]=<id>` or a comma-separated `project_id[in]=<id>,<id>`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threat_level:** `typing.Optional[TopToolsInteractionsRequestThreatLevel]` — Limits the chart to interactions with at least one detection at the given threat levels. Detection counts (including the threat level and rule breakdowns) count only detections at those levels. Use `threat_level[eq]=HIGH` or a comma-separated `threat_level[in]=CRITICAL,HIGH`. Unknown threat levels return 400.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — The maximum number of tools to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reporting.runtime_security.interactions.<a href="src/hiddenlayer/reporting/runtime_security/interactions/client.py#L125-L197">top_requesters_by_detection</a>(...) -> TopRequestersByDetectionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `top_requesters_by_detection` series, in descending order of total detections. Each point is a requester ID and its detections for each policy outcome. A requester with no detections, or with an empty ID, is not included. An unknown outcome counts as `NONE`. A detection in an interaction with no policy outcome changes the order, but is not in the counts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.interactions.top_requesters_by_detection(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` — The end of the time range, in RFC 3339 format. The range includes this time. Empty values default to the current time.  When this time is at the start of a bucket, the response has one more bucket. That bucket counts only the data at exactly this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_id:** `typing.Optional[TopRequestersByDetectionInteractionsRequestRequesterId]` — Limits the chart to interactions from the given requesters. Use `requester_id[eq]=<id>` or a comma-separated `requester_id[in]=<id>,<id>`. Empty values are ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[TopRequestersByDetectionInteractionsRequestProjectId]` — Limits the chart to interactions in the given projects, matched on project ID (a UUID). Use `project_id[eq]=<id>` or a comma-separated `project_id[in]=<id>,<id>`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threat_level:** `typing.Optional[TopRequestersByDetectionInteractionsRequestThreatLevel]` — Limits the chart to interactions with at least one detection at the given threat levels. Detection counts (including the threat level and rule breakdowns) count only detections at those levels. Use `threat_level[eq]=HIGH` or a comma-separated `threat_level[in]=CRITICAL,HIGH`. Unknown threat levels return 400.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — The maximum number of requesters to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reporting.runtime_security.interactions.<a href="src/hiddenlayer/reporting/runtime_security/interactions/client.py#L199-L271">top_models</a>(...) -> TopModelsByInteractionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `model_interaction_count` series, in descending order of `total`. Each point is a model name, its number of interactions, and that number for each policy outcome. An interaction with an empty model name is not counted. An unknown outcome counts as `NONE`. An interaction with no policy outcome counts in `total` only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.interactions.top_models(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` — The end of the time range, in RFC 3339 format. The range includes this time. Empty values default to the current time.  When this time is at the start of a bucket, the response has one more bucket. That bucket counts only the data at exactly this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_id:** `typing.Optional[TopModelsInteractionsRequestRequesterId]` — Limits the chart to interactions from the given requesters. Use `requester_id[eq]=<id>` or a comma-separated `requester_id[in]=<id>,<id>`. Empty values are ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[TopModelsInteractionsRequestProjectId]` — Limits the chart to interactions in the given projects, matched on project ID (a UUID). Use `project_id[eq]=<id>` or a comma-separated `project_id[in]=<id>,<id>`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threat_level:** `typing.Optional[TopModelsInteractionsRequestThreatLevel]` — Limits the chart to interactions with at least one detection at the given threat levels. Detection counts (including the threat level and rule breakdowns) count only detections at those levels. Use `threat_level[eq]=HIGH` or a comma-separated `threat_level[in]=CRITICAL,HIGH`. Unknown threat levels return 400.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — The maximum number of models to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Detections ThreatLevels
+<details><summary><code>client.reporting.runtime_security.detections.threat_levels.<a href="src/hiddenlayer/reporting/runtime_security/detections/threat_levels/client.py#L31-L103">timeseries</a>(...) -> ThreatLevelTimeseriesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the `low_count`, `medium_count`, `high_count`, and `critical_count` series, with one point for each UTC time bucket. A bucket with no data has the value 0. A detection with a different risk level, or with no risk level, is not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.detections.threat_levels.timeseries(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` — The end of the time range, in RFC 3339 format. The range includes this time. Empty values default to the current time.  When this time is at the start of a bucket, the response has one more bucket. That bucket counts only the data at exactly this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bin_size:** `typing.Optional[TimeseriesThreatLevelsRequestBinSize]` — The size of each time bucket. The server ignores letter case.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_id:** `typing.Optional[TimeseriesThreatLevelsRequestRequesterId]` — Limits the chart to interactions from the given requesters. Use `requester_id[eq]=<id>` or a comma-separated `requester_id[in]=<id>,<id>`. Empty values are ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[TimeseriesThreatLevelsRequestProjectId]` — Limits the chart to interactions in the given projects, matched on project ID (a UUID). Use `project_id[eq]=<id>` or a comma-separated `project_id[in]=<id>,<id>`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threat_level:** `typing.Optional[TimeseriesThreatLevelsRequestThreatLevel]` — Limits the chart to interactions with at least one detection at the given threat levels. Detection counts (including the threat level and rule breakdowns) count only detections at those levels. Use `threat_level[eq]=HIGH` or a comma-separated `threat_level[in]=CRITICAL,HIGH`. Unknown threat levels return 400.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Interactions Traffic
+<details><summary><code>client.reporting.runtime_security.interactions.traffic.<a href="src/hiddenlayer/reporting/runtime_security/interactions/traffic/client.py#L38-L110">timeseries</a>(...) -> RuntimeSecurityTrafficResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns an `interaction_count` series and a `detection_count` series, with one point for each UTC time bucket. A bucket with no data has the value 0. `detection_count` counts each detection, so one interaction can add more than 1. Each point key is the start of a calendar bucket, so the first key can be earlier than `start_timestamp`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.interactions.traffic.timeseries(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` — The end of the time range, in RFC 3339 format. The range includes this time. Empty values default to the current time.  When this time is at the start of a bucket, the response has one more bucket. That bucket counts only the data at exactly this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bin_size:** `typing.Optional[TimeseriesTrafficRequestBinSize]` — The size of each time bucket. The server ignores letter case.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_id:** `typing.Optional[TimeseriesTrafficRequestRequesterId]` — Limits the chart to interactions from the given requesters. Use `requester_id[eq]=<id>` or a comma-separated `requester_id[in]=<id>,<id>`. Empty values are ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[TimeseriesTrafficRequestProjectId]` — Limits the chart to interactions in the given projects, matched on project ID (a UUID). Use `project_id[eq]=<id>` or a comma-separated `project_id[in]=<id>,<id>`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threat_level:** `typing.Optional[TimeseriesTrafficRequestThreatLevel]` — Limits the chart to interactions with at least one detection at the given threat levels. Detection counts (including the threat level and rule breakdowns) count only detections at those levels. Use `threat_level[eq]=HIGH` or a comma-separated `threat_level[in]=CRITICAL,HIGH`. Unknown threat levels return 400.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Interactions Traffic ControlActions
+<details><summary><code>client.reporting.runtime_security.interactions.traffic.control_actions.<a href="src/hiddenlayer/reporting/runtime_security/interactions/traffic/control_actions/client.py#L31-L103">timeseries</a>(...) -> ControlActionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the `NONE`, `DETECT`, `REDACT`, and `BLOCK` series, in that order, with one point for each UTC time bucket. A bucket with no data has the value 0. The control action is the action that the integration applied. It can be different from the policy outcome, for example in monitor mode. An unknown action counts as `NONE`. An interaction with no control action is not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from hiddenlayer import HiddenLayer
+from hiddenlayer.environment import HiddenLayerEnvironment
+import datetime
+
+client = HiddenLayer(
+    client_id="<clientId>",
+    client_secret="<clientSecret>",
+    environment=HiddenLayerEnvironment.PROD_US,
+)
+
+client.reporting.runtime_security.interactions.traffic.control_actions.timeseries(
+    start_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+    end_timestamp=datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_timestamp:** `datetime.datetime` 
+
+The point in time to start the time series. The specified time must be 90 days or less from the current time.
+
+[ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_timestamp:** `typing.Optional[datetime.datetime]` — The end of the time range, in RFC 3339 format. The range includes this time. Empty values default to the current time.  When this time is at the start of a bucket, the response has one more bucket. That bucket counts only the data at exactly this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bin_size:** `typing.Optional[TimeseriesControlActionsRequestBinSize]` — The size of each time bucket. The server ignores letter case.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_id:** `typing.Optional[TimeseriesControlActionsRequestRequesterId]` — Limits the chart to interactions from the given requesters. Use `requester_id[eq]=<id>` or a comma-separated `requester_id[in]=<id>,<id>`. Empty values are ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_id:** `typing.Optional[TimeseriesControlActionsRequestProjectId]` — Limits the chart to interactions in the given projects, matched on project ID (a UUID). Use `project_id[eq]=<id>` or a comma-separated `project_id[in]=<id>,<id>`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threat_level:** `typing.Optional[TimeseriesControlActionsRequestThreatLevel]` — Limits the chart to interactions with at least one detection at the given threat levels. Detection counts (including the threat level and rule breakdowns) count only detections at those levels. Use `threat_level[eq]=HIGH` or a comma-separated `threat_level[in]=CRITICAL,HIGH`. Unknown threat levels return 400.
     
 </dd>
 </dl>

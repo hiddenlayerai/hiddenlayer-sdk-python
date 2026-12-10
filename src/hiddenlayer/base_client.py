@@ -18,6 +18,7 @@ if typing.TYPE_CHECKING:
     from .audit.client import AsyncAuditClient, AuditClient
     from .compliance.client import AsyncComplianceClient, ComplianceClient
     from .credentials.client import AsyncCredentialsClient, CredentialsClient
+    from .detection.client import AsyncDetectionClient, DetectionClient
     from .eula_responses.client import AsyncEulaResponsesClient, EulaResponsesClient
     from .evaluations.client import AsyncEvaluationsClient, EvaluationsClient
     from .governance.client import AsyncGovernanceClient, GovernanceClient
@@ -30,6 +31,7 @@ if typing.TYPE_CHECKING:
     from .oauth2.client import AsyncOauth2Client, Oauth2Client
     from .permissions.client import AsyncPermissionsClient, PermissionsClient
     from .prompt_analyzer.client import AsyncPromptAnalyzerClient, PromptAnalyzerClient
+    from .reporting.client import AsyncReportingClient, ReportingClient
     from .roles.client import AsyncRolesClient, RolesClient
     from .runtime.client import AsyncRuntimeClient, RuntimeClient
     from .scan_indices.client import AsyncScanIndicesClient, ScanIndicesClient
@@ -231,12 +233,14 @@ class BaseClient:
         self._asset_inventory: typing.Optional[AssetInventoryClient] = None
         self._audit: typing.Optional[AuditClient] = None
         self._compliance: typing.Optional[ComplianceClient] = None
+        self._detection: typing.Optional[DetectionClient] = None
         self._evaluations: typing.Optional[EvaluationsClient] = None
         self._governance: typing.Optional[GovernanceClient] = None
         self._integrations: typing.Optional[IntegrationsClient] = None
         self._metrics: typing.Optional[MetricsClient] = None
         self._mitre: typing.Optional[MitreClient] = None
         self._model_intel: typing.Optional[ModelIntelClient] = None
+        self._reporting: typing.Optional[ReportingClient] = None
         self._scan_indices: typing.Optional[ScanIndicesClient] = None
         self._scans: typing.Optional[ScansClient] = None
         self._supply_chain: typing.Optional[SupplyChainClient] = None
@@ -371,6 +375,14 @@ class BaseClient:
         return self._compliance
 
     @property
+    def detection(self):
+        if self._detection is None:
+            from .detection.client import DetectionClient  # noqa: E402
+
+            self._detection = DetectionClient(client_wrapper=self._client_wrapper)
+        return self._detection
+
+    @property
     def evaluations(self):
         if self._evaluations is None:
             from .evaluations.client import EvaluationsClient  # noqa: E402
@@ -417,6 +429,14 @@ class BaseClient:
 
             self._model_intel = ModelIntelClient(client_wrapper=self._client_wrapper)
         return self._model_intel
+
+    @property
+    def reporting(self):
+        if self._reporting is None:
+            from .reporting.client import ReportingClient  # noqa: E402
+
+            self._reporting = ReportingClient(client_wrapper=self._client_wrapper)
+        return self._reporting
 
     @property
     def scan_indices(self):
@@ -677,12 +697,14 @@ class AsyncBaseClient:
         self._asset_inventory: typing.Optional[AsyncAssetInventoryClient] = None
         self._audit: typing.Optional[AsyncAuditClient] = None
         self._compliance: typing.Optional[AsyncComplianceClient] = None
+        self._detection: typing.Optional[AsyncDetectionClient] = None
         self._evaluations: typing.Optional[AsyncEvaluationsClient] = None
         self._governance: typing.Optional[AsyncGovernanceClient] = None
         self._integrations: typing.Optional[AsyncIntegrationsClient] = None
         self._metrics: typing.Optional[AsyncMetricsClient] = None
         self._mitre: typing.Optional[AsyncMitreClient] = None
         self._model_intel: typing.Optional[AsyncModelIntelClient] = None
+        self._reporting: typing.Optional[AsyncReportingClient] = None
         self._scan_indices: typing.Optional[AsyncScanIndicesClient] = None
         self._scans: typing.Optional[AsyncScansClient] = None
         self._supply_chain: typing.Optional[AsyncSupplyChainClient] = None
@@ -817,6 +839,14 @@ class AsyncBaseClient:
         return self._compliance
 
     @property
+    def detection(self):
+        if self._detection is None:
+            from .detection.client import AsyncDetectionClient  # noqa: E402
+
+            self._detection = AsyncDetectionClient(client_wrapper=self._client_wrapper)
+        return self._detection
+
+    @property
     def evaluations(self):
         if self._evaluations is None:
             from .evaluations.client import AsyncEvaluationsClient  # noqa: E402
@@ -863,6 +893,14 @@ class AsyncBaseClient:
 
             self._model_intel = AsyncModelIntelClient(client_wrapper=self._client_wrapper)
         return self._model_intel
+
+    @property
+    def reporting(self):
+        if self._reporting is None:
+            from .reporting.client import AsyncReportingClient  # noqa: E402
+
+            self._reporting = AsyncReportingClient(client_wrapper=self._client_wrapper)
+        return self._reporting
 
     @property
     def scan_indices(self):

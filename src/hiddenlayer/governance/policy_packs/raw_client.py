@@ -57,8 +57,6 @@ class RawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[PolicyPackSummary, ListPolicyPacksResponse]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Returns pack summaries without `settings` or `detection_rules`. To read those, get the policy pack by ID.
 
         Parameters
@@ -211,8 +209,6 @@ class RawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[PolicyPack]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Creates a custom policy pack from the rule packs, individual rules, redaction configuration, and settings in the request.
 
         Parameters
@@ -369,8 +365,6 @@ class RawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[PolicyPackRecommendation]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         To apply the recommendation, set the returned `id` as the project's `policy_pack_id`.
 
         Parameters
@@ -494,8 +488,6 @@ class RawPolicyPacksClient:
         self, policy_pack_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[PolicyPack]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Parameters
         ----------
         policy_pack_id : str
@@ -612,8 +604,6 @@ class RawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[PolicyPack]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Replaces the entire pack, including `settings`; omitted optional fields are cleared.
 
         Parameters
@@ -779,8 +769,6 @@ class RawPolicyPacksClient:
         self, policy_pack_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[None]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Projects using the pack are moved to the pack assigned to the tenant's default project. The pack's policy, ruleset, and ruleset settings are also deleted unless another project or pack still references them.
         Returns 403 when the pack is HiddenLayer-authored; only custom packs can be deleted.
 
@@ -908,8 +896,6 @@ class AsyncRawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[PolicyPackSummary, ListPolicyPacksResponse]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Returns pack summaries without `settings` or `detection_rules`. To read those, get the policy pack by ID.
 
         Parameters
@@ -1065,8 +1051,6 @@ class AsyncRawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[PolicyPack]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Creates a custom policy pack from the rule packs, individual rules, redaction configuration, and settings in the request.
 
         Parameters
@@ -1223,8 +1207,6 @@ class AsyncRawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[PolicyPackRecommendation]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         To apply the recommendation, set the returned `id` as the project's `policy_pack_id`.
 
         Parameters
@@ -1348,8 +1330,6 @@ class AsyncRawPolicyPacksClient:
         self, policy_pack_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[PolicyPack]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Parameters
         ----------
         policy_pack_id : str
@@ -1466,8 +1446,6 @@ class AsyncRawPolicyPacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[PolicyPack]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Replaces the entire pack, including `settings`; omitted optional fields are cleared.
 
         Parameters
@@ -1633,8 +1611,6 @@ class AsyncRawPolicyPacksClient:
         self, policy_pack_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[None]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Projects using the pack are moved to the pack assigned to the tenant's default project. The pack's policy, ruleset, and ruleset settings are also deleted unless another project or pack still references them.
         Returns 403 when the pack is HiddenLayer-authored; only custom packs can be deleted.
 

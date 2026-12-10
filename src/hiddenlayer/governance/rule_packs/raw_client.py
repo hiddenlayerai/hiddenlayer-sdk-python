@@ -36,8 +36,6 @@ class RawRulePacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[RulePack, ListRulePacksResponse]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Returns the latest version of each rule pack.
 
         Parameters
@@ -174,8 +172,6 @@ class AsyncRawRulePacksClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[RulePack, ListRulePacksResponse]:
         """
-        [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
         Returns the latest version of each rule pack.
 
         Parameters

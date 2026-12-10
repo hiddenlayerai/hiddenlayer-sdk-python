@@ -8,6 +8,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from .raw_client import AsyncRawComplianceClient, RawComplianceClient
 
 if typing.TYPE_CHECKING:
+    from .project_searches.client import AsyncProjectSearchesClient, ProjectSearchesClient
     from .projects.client import AsyncProjectsClient, ProjectsClient
     from .rule_sets.client import AsyncRuleSetsClient, RuleSetsClient
 
@@ -17,6 +18,7 @@ class ComplianceClient:
         self._raw_client = RawComplianceClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
         self._projects: typing.Optional[ProjectsClient] = None
+        self._project_searches: typing.Optional[ProjectSearchesClient] = None
         self._rule_sets: typing.Optional[RuleSetsClient] = None
 
     @property
@@ -39,6 +41,14 @@ class ComplianceClient:
         return self._projects
 
     @property
+    def project_searches(self):
+        if self._project_searches is None:
+            from .project_searches.client import ProjectSearchesClient  # noqa: E402
+
+            self._project_searches = ProjectSearchesClient(client_wrapper=self._client_wrapper)
+        return self._project_searches
+
+    @property
     def rule_sets(self):
         if self._rule_sets is None:
             from .rule_sets.client import RuleSetsClient  # noqa: E402
@@ -52,6 +62,7 @@ class AsyncComplianceClient:
         self._raw_client = AsyncRawComplianceClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
         self._projects: typing.Optional[AsyncProjectsClient] = None
+        self._project_searches: typing.Optional[AsyncProjectSearchesClient] = None
         self._rule_sets: typing.Optional[AsyncRuleSetsClient] = None
 
     @property
@@ -72,6 +83,14 @@ class AsyncComplianceClient:
 
             self._projects = AsyncProjectsClient(client_wrapper=self._client_wrapper)
         return self._projects
+
+    @property
+    def project_searches(self):
+        if self._project_searches is None:
+            from .project_searches.client import AsyncProjectSearchesClient  # noqa: E402
+
+            self._project_searches = AsyncProjectSearchesClient(client_wrapper=self._client_wrapper)
+        return self._project_searches
 
     @property
     def rule_sets(self):

@@ -1019,6 +1019,429 @@
       },
       {
         "method": "GET",
+        "path": "/reporting/v2/runtime-security/interactions/traffic/timeseries",
+        "operation_id": "get_runtime_security_interactions_traffic_timeseries",
+        "group": [
+          "reporting",
+          "runtime_security",
+          "interactions",
+          "traffic"
+        ],
+        "name": "timeseries",
+        "parameters": [
+          {
+            "name": "bin_size",
+            "in": "query",
+            "required": false,
+            "type": "enum"
+          },
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "requester_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "threat_level",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/reporting/v2/runtime-security/detections/by-rule",
+        "operation_id": "get_runtime_security_detections_by_rule",
+        "group": [
+          "reporting",
+          "runtime_security",
+          "detections"
+        ],
+        "name": "by_rule",
+        "parameters": [
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "integer(int32)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "requester_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "threat_level",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/reporting/v2/runtime-security/detections/threat-levels/timeseries",
+        "operation_id": "get_runtime_security_detections_threat_levels_timeseries",
+        "group": [
+          "reporting",
+          "runtime_security",
+          "detections",
+          "threat_levels"
+        ],
+        "name": "timeseries",
+        "parameters": [
+          {
+            "name": "bin_size",
+            "in": "query",
+            "required": false,
+            "type": "enum"
+          },
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "requester_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "threat_level",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/reporting/v2/runtime-security/interactions/top-tools",
+        "operation_id": "get_runtime_security_interactions_top_tools",
+        "group": [
+          "reporting",
+          "runtime_security",
+          "interactions"
+        ],
+        "name": "top_tools",
+        "parameters": [
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "integer(int32)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "requester_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "threat_level",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/reporting/v2/runtime-security/interactions/traffic/control-actions/timeseries",
+        "operation_id": "get_runtime_security_interactions_control_actions_timeseries",
+        "group": [
+          "reporting",
+          "runtime_security",
+          "interactions",
+          "traffic",
+          "control_actions"
+        ],
+        "name": "timeseries",
+        "parameters": [
+          {
+            "name": "bin_size",
+            "in": "query",
+            "required": false,
+            "type": "enum"
+          },
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "requester_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "threat_level",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/reporting/v2/runtime-security/interactions/top-requesters-by-detection",
+        "operation_id": "get_runtime_security_interactions_top_requesters_by_detection",
+        "group": [
+          "reporting",
+          "runtime_security",
+          "interactions"
+        ],
+        "name": "top_requesters_by_detection",
+        "parameters": [
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "integer(int32)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "requester_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "threat_level",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/reporting/v2/runtime-security/interactions/top-models",
+        "operation_id": "get_runtime_security_interactions_top_models",
+        "group": [
+          "reporting",
+          "runtime_security",
+          "interactions"
+        ],
+        "name": "top_models",
+        "parameters": [
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "integer(int32)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "requester_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "threat_level",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/reporting/v2/runtime-security/projects",
+        "operation_id": "get_runtime_project_counts",
+        "group": [
+          "reporting",
+          "runtime_security"
+        ],
+        "name": "projects",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "type": "string(date-time)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "Limit"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "type": "string(date-time)"
+          }
+        ],
+        "pagination": {
+          "kind": "cursor",
+          "request": {
+            "cursor": "cursor"
+          },
+          "response": {
+            "items": "items",
+            "next": "next"
+          }
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
         "path": "/asset-inventory/v1/assets",
         "operation_id": "list_ai_assets",
         "group": [
@@ -2945,6 +3368,65 @@
         "ignore": false
       },
       {
+        "method": "POST",
+        "path": "/compliance/v1/project-searches",
+        "operation_id": "search_projects",
+        "group": [
+          "compliance",
+          "project_searches"
+        ],
+        "name": "create",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters",
+            "in": "body",
+            "required": false,
+            "type": "ProjectSearchFilters"
+          },
+          {
+            "name": "limit",
+            "in": "body",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "organize_by",
+            "in": "body",
+            "required": false,
+            "type": "enum"
+          },
+          {
+            "name": "q",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "request_body": {
+          "type": "ProjectSearchRequest",
+          "required": true
+        },
+        "pagination": {
+          "kind": "cursor",
+          "request": {
+            "cursor": "cursor"
+          },
+          "response": {
+            "items": "items",
+            "next": "next"
+          }
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
         "method": "GET",
         "path": "/compliance/v1/rule-sets",
         "operation_id": "get_rule_sets",
@@ -3170,7 +3652,7 @@
           }
         ],
         "beta": false,
-        "deprecated": true,
+        "deprecated": false,
         "ignore": false
       },
       {
@@ -3703,6 +4185,243 @@
       },
       {
         "method": "GET",
+        "path": "/governance/v2/detection-rules",
+        "operation_id": "list_detection_rules",
+        "group": [
+          "governance",
+          "detection_rules"
+        ],
+        "name": "list",
+        "parameters": [
+          {
+            "name": "created_at",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer(int32)"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "rule_pack_id",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "type": "object"
+          }
+        ],
+        "pagination": {
+          "kind": "cursor",
+          "request": {
+            "cursor": "cursor"
+          },
+          "response": {
+            "items": "items",
+            "next": "next"
+          }
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "POST",
+        "path": "/governance/v2/detection-rules",
+        "operation_id": "create_detection_rule",
+        "group": [
+          "governance",
+          "detection_rules"
+        ],
+        "name": "create",
+        "parameters": [
+          {
+            "name": "content_schema_id",
+            "in": "body",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "expression",
+            "in": "body",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "body",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "risk_level",
+            "in": "body",
+            "required": true,
+            "type": "ThreatLevel"
+          }
+        ],
+        "request_body": {
+          "type": "DetectionRuleCreateRequest",
+          "required": true
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/governance/v2/detection-rules/{detection_rule_id}",
+        "operation_id": "get_detection_rule",
+        "group": [
+          "governance",
+          "detection_rules"
+        ],
+        "name": "get",
+        "parameters": [
+          {
+            "name": "detection_rule_id",
+            "in": "path",
+            "required": true,
+            "type": "string(uuid)"
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "PUT",
+        "path": "/governance/v2/detection-rules/{detection_rule_id}",
+        "operation_id": "update_detection_rule",
+        "group": [
+          "governance",
+          "detection_rules"
+        ],
+        "name": "update",
+        "parameters": [
+          {
+            "name": "content_schema_id",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "expression",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "expression_definition_id",
+            "in": "body",
+            "required": false,
+            "type": "string(uuid)"
+          },
+          {
+            "name": "name",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "risk_level",
+            "in": "body",
+            "required": false,
+            "type": "ThreatLevel"
+          },
+          {
+            "name": "detection_rule_id",
+            "in": "path",
+            "required": true,
+            "type": "string(uuid)"
+          }
+        ],
+        "request_body": {
+          "type": "DetectionRuleUpdateRequest",
+          "required": true
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/governance/v2/detection-rules/{detection_rule_id}",
+        "operation_id": "delete_detection_rule",
+        "group": [
+          "governance",
+          "detection_rules"
+        ],
+        "name": "delete",
+        "parameters": [
+          {
+            "name": "detection_rule_id",
+            "in": "path",
+            "required": true,
+            "type": "string(uuid)"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
         "path": "/governance/v2/policy-packs",
         "operation_id": "list_policy_packs",
         "group": [
@@ -3764,7 +4483,7 @@
             "next": "next"
           }
         },
-        "beta": true,
+        "beta": false,
         "deprecated": false,
         "ignore": false
       },
@@ -3819,7 +4538,7 @@
           "type": "PolicyPackWriteRequest",
           "required": true
         },
-        "beta": true,
+        "beta": false,
         "deprecated": false,
         "ignore": false
       },
@@ -3856,7 +4575,7 @@
           "type": "PolicyPackRecommendationRequest",
           "required": true
         },
-        "beta": true,
+        "beta": false,
         "deprecated": false,
         "ignore": false
       },
@@ -3877,7 +4596,7 @@
             "type": "string(uuid)"
           }
         ],
-        "beta": true,
+        "beta": false,
         "deprecated": false,
         "ignore": false
       },
@@ -3938,7 +4657,7 @@
           "type": "PolicyPackWriteRequest",
           "required": true
         },
-        "beta": true,
+        "beta": false,
         "deprecated": false,
         "ignore": false
       },
@@ -3959,7 +4678,7 @@
             "type": "string(uuid)"
           }
         ],
-        "beta": true,
+        "beta": false,
         "deprecated": false,
         "ignore": false
       },
@@ -4008,7 +4727,7 @@
             "next": "next"
           }
         },
-        "beta": true,
+        "beta": false,
         "deprecated": false,
         "ignore": false
       },
@@ -4144,7 +4863,7 @@
           "required": true
         },
         "beta": false,
-        "deprecated": false,
+        "deprecated": true,
         "ignore": false
       },
       {
@@ -4189,6 +4908,49 @@
         ],
         "request_body": {
           "type": "PromptAnalyzerRequest",
+          "required": true
+        },
+        "beta": false,
+        "deprecated": true,
+        "ignore": false
+      },
+      {
+        "method": "POST",
+        "path": "/detection/v2/interactions",
+        "operation_id": "detection_analyze_interactions",
+        "group": [
+          "detection",
+          "interactions"
+        ],
+        "name": "create",
+        "parameters": [
+          {
+            "name": "input",
+            "in": "body",
+            "required": false,
+            "type": "V2InteractionsMessages"
+          },
+          {
+            "name": "metadata",
+            "in": "body",
+            "required": true,
+            "type": "InteractionsMetadata"
+          },
+          {
+            "name": "output",
+            "in": "body",
+            "required": false,
+            "type": "V2InteractionsMessages"
+          },
+          {
+            "name": "HL-Project-Id",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "request_body": {
+          "type": "V2InteractionsRequest",
           "required": true
         },
         "beta": false,
@@ -4287,6 +5049,340 @@
           "type": "ProviderPayload",
           "required": true
         },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/detection/v2/saved-queries",
+        "operation_id": "detection_saved_queries_list",
+        "group": [
+          "detection",
+          "saved_queries"
+        ],
+        "name": "list",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "type": "Scope"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "pagination": {
+          "kind": "cursor",
+          "request": {
+            "cursor": "cursor"
+          },
+          "response": {
+            "items": "items",
+            "next": "next"
+          }
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "POST",
+        "path": "/detection/v2/saved-queries",
+        "operation_id": "detection_saved_queries_create",
+        "group": [
+          "detection",
+          "saved_queries"
+        ],
+        "name": "create",
+        "parameters": [
+          {
+            "name": "description",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "body",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "query",
+            "in": "body",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "body",
+            "required": true,
+            "type": "Scope"
+          }
+        ],
+        "request_body": {
+          "type": "SavedQueryCreateRequest",
+          "required": true
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/detection/v2/saved-queries/{saved_query_id}",
+        "operation_id": "detection_saved_queries_get",
+        "group": [
+          "detection",
+          "saved_queries"
+        ],
+        "name": "get",
+        "parameters": [
+          {
+            "name": "saved_query_id",
+            "in": "path",
+            "required": true,
+            "type": "string(uuid)"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "PUT",
+        "path": "/detection/v2/saved-queries/{saved_query_id}",
+        "operation_id": "detection_saved_queries_update",
+        "group": [
+          "detection",
+          "saved_queries"
+        ],
+        "name": "update",
+        "parameters": [
+          {
+            "name": "description",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "query",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "body",
+            "required": false,
+            "type": "Scope"
+          },
+          {
+            "name": "saved_query_id",
+            "in": "path",
+            "required": true,
+            "type": "string(uuid)"
+          }
+        ],
+        "request_body": {
+          "type": "SavedQueryUpdateRequest",
+          "required": true
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/detection/v2/saved-queries/{saved_query_id}",
+        "operation_id": "detection_saved_queries_delete",
+        "group": [
+          "detection",
+          "saved_queries"
+        ],
+        "name": "delete",
+        "parameters": [
+          {
+            "name": "saved_query_id",
+            "in": "path",
+            "required": true,
+            "type": "string(uuid)"
+          }
+        ],
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "POST",
+        "path": "/detection/v2/interaction-searches",
+        "operation_id": "detection_interactions_search",
+        "group": [
+          "detection",
+          "interaction_searches"
+        ],
+        "name": "create",
+        "parameters": [
+          {
+            "name": "anchor_interaction_id",
+            "in": "body",
+            "required": false,
+            "type": "string(uuid)"
+          },
+          {
+            "name": "cursor",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters",
+            "in": "body",
+            "required": false,
+            "type": "InteractionSearchFilters"
+          },
+          {
+            "name": "limit",
+            "in": "body",
+            "required": false,
+            "type": "integer(int32)"
+          },
+          {
+            "name": "q",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "request_body": {
+          "type": "InteractionSearchRequest",
+          "required": true
+        },
+        "pagination": {
+          "kind": "cursor",
+          "request": {
+            "cursor": "cursor"
+          },
+          "response": {
+            "items": "items",
+            "next": "next"
+          }
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "POST",
+        "path": "/detection/v2/session-searches",
+        "operation_id": "detection_sessions_search",
+        "group": [
+          "detection",
+          "session_searches"
+        ],
+        "name": "create",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters",
+            "in": "body",
+            "required": false,
+            "type": "SessionSearchFilters"
+          },
+          {
+            "name": "limit",
+            "in": "body",
+            "required": false,
+            "type": "integer(int32)"
+          },
+          {
+            "name": "q",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "in": "body",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "request_body": {
+          "type": "SessionSearchRequest",
+          "required": true
+        },
+        "pagination": {
+          "kind": "cursor",
+          "request": {
+            "cursor": "cursor"
+          },
+          "response": {
+            "items": "items",
+            "next": "next"
+          }
+        },
+        "beta": false,
+        "deprecated": false,
+        "ignore": false
+      },
+      {
+        "method": "GET",
+        "path": "/detection/v2/sessions/{session_id}",
+        "operation_id": "detection_sessions_get",
+        "group": [
+          "detection",
+          "sessions"
+        ],
+        "name": "get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "type": "string(uuid)"
+          }
+        ],
         "beta": false,
         "deprecated": false,
         "ignore": false
@@ -8183,6 +9279,7 @@
         "members": {},
         "locations": [
           "/components/schemas/PolicyPackType",
+          "/components/schemas/ProjectIndexPolicyPack/properties/type",
           "/components/schemas/ProjectPolicyPack/properties/type"
         ]
       },
@@ -8246,6 +9343,32 @@
         "members": {},
         "locations": [
           "/components/schemas/RelationshipType"
+        ]
+      },
+      {
+        "values": [
+          "SYSTEM",
+          "USER",
+          "TOOL",
+          "ASSISTANT"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/InteractionSearchFilters/properties/message_role/items"
+        ]
+      },
+      {
+        "name": "ProtectionMode",
+        "values": [
+          "AS_CONFIGURED",
+          "INTEGRATION_LIMITED_OBSERVE",
+          "INTEGRATION_LIMITED_PROMOTE",
+          "MONITOR_MODE"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/InteractionDocumentEvaluation/properties/protection_mode",
+          "/components/schemas/InteractionSearchFilters/properties/protection_mode/items"
         ]
       },
       {
@@ -8368,7 +9491,8 @@
         ],
         "members": {},
         "locations": [
-          "/components/headers/HLRuntimeAction/schema"
+          "/components/headers/HLRuntimeAction/schema",
+          "/components/schemas/ControlActionsResponse/properties/series/items/oneOf/3/allOf/1/properties/name"
         ]
       },
       {
@@ -8463,6 +9587,30 @@
         "members": {},
         "locations": [
           "/components/schemas/PolicyPackApplicationType"
+        ]
+      },
+      {
+        "name": "InteractionSkillDisposition",
+        "values": [
+          "CLEAR",
+          "REVIEW",
+          "UNSAFE",
+          "NOT_SCANNED",
+          "UNKNOWN"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/InteractionSkillDisposition"
+        ]
+      },
+      {
+        "values": [
+          "CLIENT",
+          "SYSTEM"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/InteractionDocumentMessage/properties/timestamp/properties/origin"
         ]
       },
       {
@@ -8628,10 +9776,14 @@
           "/components/schemas/APEObjective/properties/default_severity",
           "/components/schemas/CreateCustomObjectiveRequest/properties/default_severity",
           "/components/schemas/InteractionEvaluationOutcome/properties/threat_level",
+          "/components/schemas/InteractionSearchFilters/properties/threat_level/items",
+          "/components/schemas/MessageAnalysis/properties/highest_threat_level",
           "/components/schemas/RedTeamObjectiveReport/properties/severity",
           "/components/schemas/RedTeamResultItem/properties/highest_severity",
           "/components/schemas/RedTeamRunListItem/properties/highest_severity/oneOf/0",
           "/components/schemas/RedTeamSeverityMapping/additionalProperties",
+          "/components/schemas/Session/properties/highest_threat_level",
+          "/components/schemas/SessionSearchFilters/properties/highest_threat_level/properties/in/items",
           "/components/schemas/SeverityMapping/additionalProperties",
           "/components/schemas/UpdateCustomObjectiveRequest/properties/default_severity"
         ]
@@ -8664,6 +9816,17 @@
         ]
       },
       {
+        "name": "DetectionRuleType",
+        "values": [
+          "SYSTEM",
+          "CUSTOM"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/DetectionRuleType"
+        ]
+      },
+      {
         "values": [
           "None",
           "Low",
@@ -8693,6 +9856,18 @@
       },
       {
         "values": [
+          "DAY",
+          "HOUR",
+          "WEEK",
+          "MONTH"
+        ],
+        "members": {},
+        "locations": [
+          "/components/parameters/CalendarBinSize/schema"
+        ]
+      },
+      {
+        "values": [
           "PUT",
           "DELETE"
         ],
@@ -8714,6 +9889,15 @@
         "members": {},
         "locations": [
           "/components/schemas/StrideCategory"
+        ]
+      },
+      {
+        "values": [
+          "DETECT"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ControlActionsResponse/properties/series/items/oneOf/1/allOf/1/properties/name"
         ]
       },
       {
@@ -8919,6 +10103,15 @@
         ]
       },
       {
+        "values": [
+          "NONE"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ControlActionsResponse/properties/series/items/oneOf/0/allOf/1/properties/name"
+        ]
+      },
+      {
         "name": "RedTeamDefenseEvasionGroup",
         "values": [
           "OBFUSCATED",
@@ -8963,6 +10156,15 @@
         "members": {},
         "locations": [
           "/components/schemas/RedTeamCreateRandomRun/properties/execution_strategy_type"
+        ]
+      },
+      {
+        "values": [
+          "REDACT"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ControlActionsResponse/properties/series/items/oneOf/2/allOf/1/properties/name"
         ]
       },
       {
@@ -9164,6 +10366,34 @@
         ]
       },
       {
+        "name": "ProjectIndexSection",
+        "values": [
+          "at_risk",
+          "needs_attention",
+          "healthy",
+          "runtime_traffic",
+          "no_runtime_traffic",
+          "recently_added",
+          "earlier"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ProjectIndexSection"
+        ]
+      },
+      {
+        "name": "ProjectRisk",
+        "values": [
+          "at_risk",
+          "needs_attention",
+          "healthy"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ProjectRisk"
+        ]
+      },
+      {
         "name": "ContentKind",
         "values": [
           "binary",
@@ -9257,6 +10487,44 @@
         "members": {},
         "locations": [
           "/components/schemas/AccessTokenRequest/properties/grant_type"
+        ]
+      },
+      {
+        "values": [
+          "prompt_injection",
+          "personally_identifiable_information",
+          "code",
+          "url",
+          "denial_of_service",
+          "language",
+          "guardrails"
+        ],
+        "members": {},
+        "locations": [
+          "/paths/~1detection~1v2~1interactions/post/responses/200/content/application~1json/schema/properties/analysis/items/properties/name"
+        ]
+      },
+      {
+        "values": [
+          "complete",
+          "incomplete"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ProjectSearchFilters/properties/scan_coverage/properties/in/items"
+        ]
+      },
+      {
+        "name": "EnrichmentStatus",
+        "values": [
+          "complete",
+          "pending",
+          "unavailable"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/InteractionMetadataWorkstation/properties/enrichment_status",
+          "/components/schemas/InteractionMetadataWorkstationUser/properties/enrichment_status"
         ]
       },
       {
@@ -9362,6 +10630,36 @@
       },
       {
         "values": [
+          "critical_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ThreatLevelTimeseriesResponse/properties/series/items/oneOf/3/allOf/1/properties/name"
+        ]
+      },
+      {
+        "values": [
+          "risk",
+          "runtime",
+          "date_added",
+          "none"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ProjectSearchRequest/properties/organize_by"
+        ]
+      },
+      {
+        "values": [
+          "datetime"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/DateTimeIntegerSeries/allOf/1/properties/data_key_type"
+        ]
+      },
+      {
+        "values": [
           "decision_answer"
         ],
         "members": {},
@@ -9376,6 +10674,15 @@
         "members": {},
         "locations": [
           "/components/schemas/DecisionQuestionPart/properties/type"
+        ]
+      },
+      {
+        "values": [
+          "detection_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/RuntimeSecurityTrafficResponse/properties/series/items/oneOf/1/allOf/1/properties/name"
         ]
       },
       {
@@ -9466,6 +10773,16 @@
       },
       {
         "values": [
+          "governed",
+          "unprotected"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ProjectSearchFilters/properties/policy_coverage/properties/in/items"
+        ]
+      },
+      {
+        "values": [
           "high",
           "medium",
           "low",
@@ -9503,6 +10820,15 @@
       },
       {
         "values": [
+          "high_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ThreatLevelTimeseriesResponse/properties/series/items/oneOf/2/allOf/1/properties/name"
+        ]
+      },
+      {
+        "values": [
           "https://json-schema.org/draft/2020-12/schema"
         ],
         "members": {},
@@ -9522,6 +10848,25 @@
       },
       {
         "values": [
+          "integer"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/DateTimeIntegerSeries/allOf/1/properties/data_value_type",
+          "/components/schemas/StringIntegerSeries/allOf/1/properties/data_value_type"
+        ]
+      },
+      {
+        "values": [
+          "interaction_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/RuntimeSecurityTrafficResponse/properties/series/items/oneOf/0/allOf/1/properties/name"
+        ]
+      },
+      {
+        "values": [
           "table",
           "objective_mapping",
           "judge"
@@ -9529,6 +10874,33 @@
         "members": {},
         "locations": [
           "/components/schemas/RedTeamFrameworkEntry/properties/source"
+        ]
+      },
+      {
+        "values": [
+          "low_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ThreatLevelTimeseriesResponse/properties/series/items/oneOf/0/allOf/1/properties/name"
+        ]
+      },
+      {
+        "values": [
+          "medium_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ThreatLevelTimeseriesResponse/properties/series/items/oneOf/1/allOf/1/properties/name"
+        ]
+      },
+      {
+        "values": [
+          "model_interaction_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/TopModelsByInteractionResponse/properties/series/items/allOf/1/properties/name"
         ]
       },
       {
@@ -9543,6 +10915,17 @@
         "locations": [
           "/components/schemas/ModelCardBaseResponse/properties/attack_monitoring_threat_level",
           "/components/schemas/ModelCardBaseResponse/properties/model_scan_threat_level"
+        ]
+      },
+      {
+        "values": [
+          "object"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/ToolInteractionCountSeries/allOf/1/properties/data_value_type",
+          "/components/schemas/TopModelsByInteractionResponse/properties/series/items/allOf/1/properties/data_value_type",
+          "/components/schemas/TopRequestersByDetectionResponse/properties/series/items/allOf/1/properties/data_value_type"
         ]
       },
       {
@@ -9577,6 +10960,15 @@
       },
       {
         "values": [
+          "rule_detection_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/DetectionsByRuleResponse/properties/series/items/allOf/1/properties/name"
+        ]
+      },
+      {
+        "values": [
           "saml_v2",
           "unknown"
         ],
@@ -9596,11 +10988,37 @@
       },
       {
         "values": [
+          "string"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/StringIntegerSeries/allOf/1/properties/data_key_type",
+          "/components/schemas/ToolInteractionCountSeries/allOf/1/properties/data_key_type",
+          "/components/schemas/TopModelsByInteractionResponse/properties/series/items/allOf/1/properties/data_key_type",
+          "/components/schemas/TopRequestersByDetectionResponse/properties/series/items/allOf/1/properties/data_key_type"
+        ]
+      },
+      {
+        "values": [
           "tags"
         ],
         "members": {},
         "locations": [
           "/paths/~1asset-inventory~1v2~1annotations~1{annotating_service}~1{annotating_service_key}/get/parameters/embed/schema/items"
+        ]
+      },
+      {
+        "name": "Scope",
+        "values": [
+          "tenant",
+          "user"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/SavedQuery/properties/scope",
+          "/components/schemas/SavedQueryCreateRequest/properties/scope",
+          "/components/schemas/SavedQueryUpdateRequest/properties/scope",
+          "/paths/~1detection~1v2~1saved-queries/get/parameters/scope/schema"
         ]
       },
       {
@@ -9610,6 +11028,15 @@
         "members": {},
         "locations": [
           "/components/schemas/TextPart/properties/type"
+        ]
+      },
+      {
+        "values": [
+          "tool_interaction_count"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/TopToolsResponse/properties/series/items/allOf/1/properties/name"
         ]
       },
       {
@@ -9628,6 +11055,15 @@
         "members": {},
         "locations": [
           "/components/schemas/ToolUsePart/properties/type"
+        ]
+      },
+      {
+        "values": [
+          "top_requesters_by_detection"
+        ],
+        "members": {},
+        "locations": [
+          "/components/schemas/TopRequestersByDetectionResponse/properties/series/items/allOf/1/properties/name"
         ]
       },
       {
@@ -9657,19 +11093,12 @@
       "/components/parameters/AssetSort",
       "/components/parameters/AssetTypeFilter",
       "/components/parameters/AttributesFilter",
-      "/components/parameters/DetectionRuleIdQuery",
       "/components/parameters/IssueID",
       "/components/parameters/ModelID",
       "/components/parameters/ModelName",
-      "/components/parameters/PackSort",
-      "/components/parameters/PolicyPackId",
-      "/components/parameters/PolicyPackIsEnabledQuery",
-      "/components/parameters/PolicyPackSearchQuery",
-      "/components/parameters/PolicyPackTypeQuery",
       "/components/parameters/PolicyStatusFilter",
       "/components/parameters/ProjectIDFilter",
       "/components/parameters/RelatedToFilter",
-      "/components/parameters/RulePackTypeQuery",
       "/components/parameters/ScanStartedAt",
       "/components/parameters/SessionID",
       "/components/parameters/StaticApiKeyIfMatch",
@@ -9679,11 +11108,6 @@
       "/components/responses/BadRequestResponseProblemDetailsV2",
       "/components/responses/ConflictResponseProblemDetailsV2",
       "/components/responses/ContentTooLarge",
-      "/components/responses/GovernanceBadRequest",
-      "/components/responses/GovernanceConflict",
-      "/components/responses/GovernanceInternalServerError",
-      "/components/responses/GovernanceNotFound",
-      "/components/responses/GovernanceReadOnlyForbidden",
       "/components/responses/InternalError",
       "/components/responses/InternalServerErrorResponseProblemDetailsV2",
       "/components/responses/InvalidWorkflowID",
@@ -9711,18 +11135,15 @@
       "/components/schemas/AttributeCondition",
       "/components/schemas/AttributeFilter",
       "/components/schemas/AvailableMutationsResponse",
-      "/components/schemas/BlockConfig",
       "/components/schemas/BulkCustomTagJobRequestV2",
       "/components/schemas/ClientRedTeamBody",
       "/components/schemas/CompletedJob",
-      "/components/schemas/ConditionConfig",
       "/components/schemas/CountryCount",
       "/components/schemas/CreateCustomObjectiveRequest",
       "/components/schemas/CreatePromptRequest",
       "/components/schemas/CreatePromptSetRequest",
       "/components/schemas/CreatePromptSetResponse",
       "/components/schemas/CreateRedTeamConfigRequest",
-      "/components/schemas/DetectConfig",
       "/components/schemas/EncodingType",
       "/components/schemas/EvaluationRequestSource",
       "/components/schemas/FailedJob",
@@ -9738,17 +11159,6 @@
       "/components/schemas/Permission",
       "/components/schemas/PermissionArea",
       "/components/schemas/PermissionAreaElement",
-      "/components/schemas/PolicyPack",
-      "/components/schemas/PolicyPackApplicationExposure",
-      "/components/schemas/PolicyPackApplicationType",
-      "/components/schemas/PolicyPackDeploymentStage",
-      "/components/schemas/PolicyPackRecommendation",
-      "/components/schemas/PolicyPackRecommendationRequest",
-      "/components/schemas/PolicyPackRuleAssignment",
-      "/components/schemas/PolicyPackSummary",
-      "/components/schemas/PolicyPackType",
-      "/components/schemas/PolicyPackWriteRequest",
-      "/components/schemas/ProblemDetailsV2",
       "/components/schemas/ProblemDetailsWithStatus",
       "/components/schemas/PromptSetReferenceStatus",
       "/components/schemas/PromptSetStatus",
@@ -9893,14 +11303,9 @@
       "/components/schemas/RedTeamVerdictNotMeasuredReason",
       "/components/schemas/RedTeamWorkflowStatus",
       "/components/schemas/RedTeamWorkflowType",
-      "/components/schemas/RedactConditionConfig",
-      "/components/schemas/RedactConfig",
       "/components/schemas/RegionCounts",
       "/components/schemas/RelationshipType",
       "/components/schemas/RelationshipTypeResponse",
-      "/components/schemas/RulePack",
-      "/components/schemas/RulePackDetectionRule",
-      "/components/schemas/RulePackType",
       "/components/schemas/SemanticType",
       "/components/schemas/SeverityMapping",
       "/components/schemas/StartRedTeamBody",
@@ -9981,6 +11386,7 @@
       "DELETE /compliance/v1/projects/{id}": "map<string, any>",
       "DELETE /compliance/v1/rule-sets/{id}": "map<string, any>",
       "DELETE /compliance/v1/rule-sets/{id}/settings/{settings_id}": "map<string, any>",
+      "DELETE /detection/v2/saved-queries/{saved_query_id}": "none",
       "DELETE /evaluations/v1/prompt-sets/{prompt_set_id}": "none",
       "DELETE /evaluations/v1/red-team/configs/{config_id}": "none",
       "DELETE /evaluations/v1/red-team/objectives/{objective_id}": "none",
@@ -9990,6 +11396,7 @@
       "DELETE /evaluations/v2/red-team/{workflow_id}": "none",
       "DELETE /governance/v1/rule-sets/{rule_set_id}": "none",
       "DELETE /governance/v1/rule-sets/{rule_set_id}/rules/{rule_id}": "RuleSet",
+      "DELETE /governance/v2/detection-rules/{detection_rule_id}": "none",
       "DELETE /governance/v2/policy-packs/{policy_pack_id}": "none",
       "DELETE /models/v4/{model_id}/policy-compliance": "none",
       "GET /access/v2/api-keys": "access/apiKeys:ListApiKeysResponse",
@@ -10051,6 +11458,9 @@
       "GET /compliance/v1/rule-sets/settings": "compliance/ruleSets/settings:ListSettingsResponse",
       "GET /compliance/v1/rule-sets/{id}": "GetRuleSetItem",
       "GET /compliance/v1/rule-sets/{id}/settings/{settings_id}": "SettingsDetailsWithSchema",
+      "GET /detection/v2/saved-queries": "SavedQueryListResponse",
+      "GET /detection/v2/saved-queries/{saved_query_id}": "SavedQuery",
+      "GET /detection/v2/sessions/{session_id}": "Session",
       "GET /evaluations/v1/prompt-sets": "PromptSetsResponse",
       "GET /evaluations/v1/prompt-sets/mutations": "AvailableMutationsResponse",
       "GET /evaluations/v1/prompt-sets/{prompt_set_id}/csv": "file",
@@ -10084,6 +11494,8 @@
       "GET /governance/v1/licenses": "governance/licenses:ListLicensesResponse",
       "GET /governance/v1/rule-sets": "governance/ruleSets:ListRuleSetsResponse",
       "GET /governance/v1/rule-sets/{rule_set_id}": "RuleSetResponse",
+      "GET /governance/v2/detection-rules": "governance/detectionRules:ListDetectionRulesResponse",
+      "GET /governance/v2/detection-rules/{detection_rule_id}": "DetectionRule",
       "GET /governance/v2/policy-packs": "governance/policyPacks:ListPolicyPacksResponse",
       "GET /governance/v2/policy-packs/{policy_pack_id}": "PolicyPack",
       "GET /governance/v2/rule-packs": "governance/rulePacks:ListRulePacksResponse",
@@ -10098,6 +11510,14 @@
       "GET /models/v3/cards": "ModelCardV3QueryResponse",
       "GET /models/v3/cards/suggestions": "models/cards:SuggestionsCardsResponse",
       "GET /models/v4/cards": "ModelCardV4QueryResponse",
+      "GET /reporting/v2/runtime-security/detections/by-rule": "DetectionsByRuleResponse",
+      "GET /reporting/v2/runtime-security/detections/threat-levels/timeseries": "ThreatLevelTimeseriesResponse",
+      "GET /reporting/v2/runtime-security/interactions/top-models": "TopModelsByInteractionResponse",
+      "GET /reporting/v2/runtime-security/interactions/top-requesters-by-detection": "TopRequestersByDetectionResponse",
+      "GET /reporting/v2/runtime-security/interactions/top-tools": "TopToolsResponse",
+      "GET /reporting/v2/runtime-security/interactions/traffic/control-actions/timeseries": "ControlActionsResponse",
+      "GET /reporting/v2/runtime-security/interactions/traffic/timeseries": "RuntimeSecurityTrafficResponse",
+      "GET /reporting/v2/runtime-security/projects": "RuntimeProjectCountsResponse",
       "GET /scan/v3/reports": "scans/reports:ListReportsResponse",
       "GET /scan/v3/reports/csv/{report_id}": "file",
       "GET /scan/v3/reports/supply-chain/csv/{report_id}": "file",
@@ -10131,13 +11551,18 @@
       "POST /api/v2/sso-integrations": "SsoIntegrationSamlV2",
       "POST /api/v2/users": "users:CreateUsersResponse",
       "POST /asset-inventory/v2/jobs/custom-tags": "SyncJob",
+      "POST /compliance/v1/project-searches": "ProjectSearchResponse",
       "POST /compliance/v1/projects": "ProjectId",
       "POST /compliance/v1/rule-sets": "RuleSetId",
       "POST /compliance/v1/rule-sets/{id}/settings": "UpsertRuleSetSettingsResult",
       "POST /detection/v1/interactions": "EnrichedResponse",
       "POST /detection/v2/interaction-evaluations": "InteractionEvaluationResponse",
+      "POST /detection/v2/interaction-searches": "InteractionQueryListResponse",
+      "POST /detection/v2/interactions": "detection/interactions:CreateInteractionsResponse",
       "POST /detection/v2/request-evaluations": "ProviderPayload",
       "POST /detection/v2/response-evaluations": "ProviderPayload",
+      "POST /detection/v2/saved-queries": "SavedQuery",
+      "POST /detection/v2/session-searches": "SessionQueryListResponse",
       "POST /evaluations/v1/jobs/{workflow_id}/termination": "none",
       "POST /evaluations/v1/prompt-sets": "CreatePromptSetResponse",
       "POST /evaluations/v1/red-team": "StartWorkflowResponse",
@@ -10153,6 +11578,7 @@
       "POST /evaluations/v2/red-team/{workflow_id}/target-response": "RedTeamTargetResponseResult",
       "POST /governance/v1/rule-sets": "RuleSetResponse",
       "POST /governance/v1/rule-sets/{rule_set_id}/rules": "RuleSet",
+      "POST /governance/v2/detection-rules": "ResourceIdResponse",
       "POST /governance/v2/policy-packs": "PolicyPack",
       "POST /governance/v2/policy-packs/recommendations": "PolicyPackRecommendation",
       "POST /integrations/v1/assets/{asset_id}/scans": "AssetScanTriggerResponse",
@@ -10174,7 +11600,9 @@
       "PUT /compliance/v1/projects/{id}": "ProjectId",
       "PUT /compliance/v1/rule-sets/{id}": "RuleSetId",
       "PUT /compliance/v1/rule-sets/{id}/settings/{settings_id}": "UpsertRuleSetSettingsResult",
+      "PUT /detection/v2/saved-queries/{saved_query_id}": "SavedQuery",
       "PUT /governance/v1/rule-sets/{rule_set_id}/rules/{rule_id}": "RuleSet",
+      "PUT /governance/v2/detection-rules/{detection_rule_id}": "ResourceIdResponse",
       "PUT /governance/v2/policy-packs/{policy_pack_id}": "PolicyPack",
       "PUT /models/v4/{model_id}/policy-compliance": "none"
     },
@@ -10831,6 +12259,101 @@
         "extends": [],
         "extra_properties": false
       },
+      "ControlActionsResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "series": "list<ControlActionsResponseSeriesItem>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ControlActionsResponseSeriesItem": {
+        "kind": "union",
+        "inline": true,
+        "members": [
+          "ControlActionsResponseSeriesItemOne",
+          "ControlActionsResponseSeriesItemThree",
+          "ControlActionsResponseSeriesItemTwo",
+          "ControlActionsResponseSeriesItemZero"
+        ]
+      },
+      "ControlActionsResponseSeriesItemOne": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ControlActionsResponseSeriesItemOneName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ControlActionsResponseSeriesItemOneName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "DETECT"
+        ]
+      },
+      "ControlActionsResponseSeriesItemThree": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ControlActionsResponseSeriesItemThreeName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ControlActionsResponseSeriesItemThreeName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "BLOCK"
+        ]
+      },
+      "ControlActionsResponseSeriesItemTwo": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ControlActionsResponseSeriesItemTwoName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ControlActionsResponseSeriesItemTwoName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "REDACT"
+        ]
+      },
+      "ControlActionsResponseSeriesItemZero": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ControlActionsResponseSeriesItemZeroName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ControlActionsResponseSeriesItemZeroName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "NONE"
+        ]
+      },
       "ConvictionTimeseriesResponseV2": {
         "kind": "alias",
         "inline": false,
@@ -10934,6 +12457,30 @@
         "extends": [],
         "extra_properties": false
       },
+      "DateTimeIntegerSeriesDataItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "key": "date_time",
+          "value": "long"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "DateTimeIntegerSeriesDataKeyType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "datetime"
+        ]
+      },
+      "DateTimeIntegerSeriesDataValueType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "integer"
+        ]
+      },
       "DecisionAnswerPart": {
         "kind": "object",
         "inline": false,
@@ -10992,6 +12539,101 @@
         "inline": false,
         "properties": {
           "condition": "optional<ConditionConfig>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "Detection": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "active": "optional<boolean>",
+          "detection": "string",
+          "evidence": "optional<map<string, any>>",
+          "risk": "DetectionRisk",
+          "timestamp": "date_time"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "DetectionRisk": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "level": "ThreatLevel",
+          "score": "optional<float>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "DetectionRule": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "content_schema_id": "string",
+          "created_at": "optional<date_time>",
+          "created_by": "optional<string>",
+          "description": "optional<string>",
+          "expression": "optional<EmbeddedExpressionDefinition>",
+          "expression_definition_id": "string",
+          "id": "optional<string>",
+          "is_default": "optional<boolean>",
+          "is_deprecated": "optional<boolean>",
+          "is_system": "optional<boolean>",
+          "name": "string",
+          "policies": "optional<list<EmbeddedPolicy>>",
+          "risk_level": "ThreatLevel",
+          "updated_at": "optional<date_time>",
+          "updated_by": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "DetectionsByRuleResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "series": "list<DetectionsByRuleResponseSeriesItem>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "DetectionsByRuleResponseSeriesItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<StringIntegerSeriesDataItem>",
+          "data_key_type": "StringIntegerSeriesDataKeyType",
+          "data_value_type": "StringIntegerSeriesDataValueType",
+          "name": "DetectionsByRuleResponseSeriesItemName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "DetectionsByRuleResponseSeriesItemName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "rule_detection_count"
+        ]
+      },
+      "EmbeddedExpressionDefinition": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "expression": "string",
+          "id": "optional<string>",
+          "name": "string"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "EmbeddedPolicy": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "id": "optional<string>",
+          "name": "optional<string>"
         },
         "extends": [],
         "extra_properties": false
@@ -11105,6 +12747,15 @@
         },
         "extends": [],
         "extra_properties": false
+      },
+      "EnrichmentStatus": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "complete",
+          "pending",
+          "unavailable"
+        ]
       },
       "EulaResponseStatus": {
         "kind": "enum",
@@ -11285,6 +12936,21 @@
         },
         "extends": [],
         "extra_properties": false
+      },
+      "FrameworkLabel": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "label": "string",
+          "name": "string"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "FrameworkMappings": {
+        "kind": "alias",
+        "inline": false,
+        "of": "map<string, list<FrameworkLabel>>"
       },
       "GeographicRegionCount": {
         "kind": "object",
@@ -11865,6 +13531,146 @@
         "extends": [],
         "extra_properties": false
       },
+      "InteractionDocument": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "message": "optional<InteractionDocumentMessage>",
+          "metadata": "optional<InteractionDocumentMetadata>",
+          "request": "optional<InteractionDocumentRequest>",
+          "response": "optional<InteractionDocumentResponse>",
+          "tools_available": "optional<list<ToolBase>>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentAssets": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "skills": "optional<list<InteractionDocumentSkill>>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentContentPart": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "decision_answer_payload": "optional<map<string, any>>",
+          "decision_answer_payload_raw": "optional<string>",
+          "decision_name": "optional<string>",
+          "decision_question_payload": "optional<map<string, any>>",
+          "decision_question_payload_raw": "optional<string>",
+          "decision_type": "optional<string>",
+          "id": "optional<string>",
+          "result": "optional<string>",
+          "text": "optional<string>",
+          "text_hash": "optional<string>",
+          "tool_input": "optional<map<string, any>>",
+          "tool_input_raw": "optional<string>",
+          "tool_name": "optional<string>",
+          "type": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentEvaluation": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "action": "optional<RuntimeAction>",
+          "effective_action": "optional<RuntimeAction>",
+          "evaluated_action": "optional<RuntimeAction>",
+          "policy_id": "optional<string>",
+          "protection_mode": "optional<ProtectionMode>",
+          "ruleset_id": "optional<string>",
+          "ruleset_version": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentMessage": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "assets": "optional<InteractionDocumentAssets>",
+          "content": "optional<list<InteractionDocumentContentPart>>",
+          "evaluation": "optional<InteractionDocumentEvaluation>",
+          "message_analysis": "optional<MessageAnalysis>",
+          "message_id": "optional<string>",
+          "role": "string",
+          "timestamp": "optional<InteractionDocumentMessageTimestamp>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentMessageTimestamp": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "origin": "optional<InteractionDocumentMessageTimestampOrigin>",
+          "value": "optional<date_time>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentMessageTimestampOrigin": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "CLIENT",
+          "SYSTEM"
+        ]
+      },
+      "InteractionDocumentMetadata": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "model": "optional<string>",
+          "processing_time_ms": "optional<double>",
+          "project": "optional<InteractionMetadataProject>",
+          "provider": "optional<string>",
+          "requester_id": "optional<string>",
+          "session_id": "string",
+          "workstation": "optional<InteractionMetadataWorkstation>",
+          "workstation_user": "optional<InteractionMetadataWorkstationUser>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentRequest": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "max_tokens": "optional<integer>",
+          "system": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentResponse": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "id": "optional<string>",
+          "stop_reason": "optional<string>",
+          "usage": "optional<Usage>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionDocumentSkill": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "asset_id": "string",
+          "disposition": "InteractionSkillDisposition",
+          "name": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
       "InteractionEvaluationDetection": {
         "kind": "object",
         "inline": false,
@@ -11953,6 +13759,42 @@
         "extends": [],
         "extra_properties": false
       },
+      "InteractionMetadataProject": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "project_alias": "optional<string>",
+          "project_id": "string",
+          "project_name": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionMetadataWorkstation": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "asset_id": "optional<string>",
+          "device_id": "optional<string>",
+          "enrichment_status": "optional<EnrichmentStatus>",
+          "hostname": "optional<string>",
+          "source": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "InteractionMetadataWorkstationUser": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "asset_id": "optional<string>",
+          "enrichment_status": "optional<EnrichmentStatus>",
+          "source": "optional<string>",
+          "user_id": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
       "InteractionPayload": {
         "kind": "object",
         "inline": false,
@@ -11973,6 +13815,29 @@
           "CanonicalInteractionMessage"
         ],
         "extra_properties": false
+      },
+      "InteractionQueryListResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "items": "list<InteractionDocument>",
+          "total_count": "long"
+        },
+        "extends": [
+          "Cursors"
+        ],
+        "extra_properties": false
+      },
+      "InteractionSkillDisposition": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "CLEAR",
+          "NOT_SCANNED",
+          "REVIEW",
+          "UNKNOWN",
+          "UNSAFE"
+        ]
       },
       "InteractionsInput": {
         "kind": "object",
@@ -12077,6 +13942,18 @@
         "extends": [
           "Cursors"
         ],
+        "extra_properties": false
+      },
+      "MessageAnalysis": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "detections": "optional<list<Detection>>",
+          "frameworks": "optional<FrameworkMappings>",
+          "highest_threat_level": "optional<HighestSeverity>",
+          "signals": "optional<map<string, SignalDetails>>"
+        },
+        "extends": [],
         "extra_properties": false
       },
       "MitreAtlas": {
@@ -12512,6 +14389,11 @@
         "extends": [],
         "extra_properties": false
       },
+      "ProjectCustomTags": {
+        "kind": "alias",
+        "inline": false,
+        "of": "map<string, string>"
+      },
       "ProjectDetailsEscalationDetails": {
         "kind": "object",
         "inline": true,
@@ -12532,6 +14414,66 @@
         "extends": [],
         "extra_properties": false
       },
+      "ProjectIndexItem": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "created_at": "date_time",
+          "custom_tags": "ProjectCustomTags",
+          "inventory": "ProjectInventory",
+          "monitor_mode": "boolean",
+          "name": "string",
+          "policy_pack": "nullable<ProjectIndexPolicyPack>",
+          "project_id": "string",
+          "runtime": "ProjectRuntime",
+          "section": "nullable<ProjectIndexSection>",
+          "supply_chain": "ProjectSupplyChain"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ProjectIndexPolicyPack": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "block_rule_count": "integer",
+          "description": "optional<string>",
+          "detect_rule_count": "integer",
+          "id": "string",
+          "name": "string",
+          "redact_entity_type_count": "integer",
+          "type": "PolicyPackType"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ProjectIndexSection": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "at_risk",
+          "earlier",
+          "healthy",
+          "needs_attention",
+          "no_runtime_traffic",
+          "recently_added",
+          "runtime_traffic"
+        ]
+      },
+      "ProjectInventory": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "asset_count": "integer",
+          "cloud_providers": "list<string>",
+          "integration_ids": "list<string>",
+          "manual_asset_count": "integer",
+          "selection_tag_asset_count": "integer",
+          "skill_count": "integer"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
       "ProjectPolicyPack": {
         "kind": "object",
         "inline": false,
@@ -12548,6 +14490,15 @@
         "extends": [],
         "extra_properties": false
       },
+      "ProjectRisk": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "at_risk",
+          "healthy",
+          "needs_attention"
+        ]
+      },
       "ProjectRiskLevel": {
         "kind": "enum",
         "inline": false,
@@ -12556,6 +14507,55 @@
           "low",
           "medium"
         ]
+      },
+      "ProjectRuntime": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "has_runtime_traffic": "boolean",
+          "latest_session_at": "nullable<date_time>",
+          "session_count": "long"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ProjectSearchResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "items": "list<ProjectIndexItem>",
+          "sections": "list<ProjectSearchResponseSectionsItem>"
+        },
+        "extends": [
+          "Cursors"
+        ],
+        "extra_properties": false
+      },
+      "ProjectSearchResponseSectionsItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "count": "integer",
+          "key": "ProjectIndexSection"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ProjectSupplyChain": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "affected_asset_count": "integer",
+          "assessed_asset_count": "integer",
+          "detection_count": "integer",
+          "eligible_asset_count": "integer",
+          "governed_asset_count": "integer",
+          "highest_severity": "nullable<ScanHighestDetectionSeverity>",
+          "noncompliant_asset_count": "integer",
+          "risk": "ProjectRisk"
+        },
+        "extends": [],
+        "extra_properties": false
       },
       "PromptSetReferenceStatus": {
         "kind": "enum",
@@ -12600,6 +14600,16 @@
         },
         "extends": [],
         "extra_properties": false
+      },
+      "ProtectionMode": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "AS_CONFIGURED",
+          "INTEGRATION_LIMITED_OBSERVE",
+          "INTEGRATION_LIMITED_PROMOTE",
+          "MONITOR_MODE"
+        ]
       },
       "Provider": {
         "kind": "enum",
@@ -14539,6 +16549,15 @@
         "extends": [],
         "extra_properties": false
       },
+      "ResourceIdResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "id": "string"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
       "Role": {
         "kind": "object",
         "inline": false,
@@ -14704,6 +16723,96 @@
           "REDACT"
         ]
       },
+      "RuntimeProjectCountsResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "items": "list<RuntimeProjectCountsResponseItemsItem>",
+          "totals": "RuntimeProjectCountsResponseTotals",
+          "window_end": "date_time",
+          "window_start": "date_time"
+        },
+        "extends": [
+          "Cursors"
+        ],
+        "extra_properties": false
+      },
+      "RuntimeProjectCountsResponseItemsItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "project_id": "string"
+        },
+        "extends": [
+          "ProjectRuntime"
+        ],
+        "extra_properties": false
+      },
+      "RuntimeProjectCountsResponseTotals": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "runtime_traffic_project_count": "long",
+          "session_count": "long"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "RuntimeSecurityTrafficResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "series": "list<RuntimeSecurityTrafficResponseSeriesItem>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "RuntimeSecurityTrafficResponseSeriesItem": {
+        "kind": "union",
+        "inline": true,
+        "members": [
+          "RuntimeSecurityTrafficResponseSeriesItemOne",
+          "RuntimeSecurityTrafficResponseSeriesItemZero"
+        ]
+      },
+      "RuntimeSecurityTrafficResponseSeriesItemOne": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "RuntimeSecurityTrafficResponseSeriesItemOneName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "RuntimeSecurityTrafficResponseSeriesItemOneName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "detection_count"
+        ]
+      },
+      "RuntimeSecurityTrafficResponseSeriesItemZero": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "RuntimeSecurityTrafficResponseSeriesItemZeroName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "RuntimeSecurityTrafficResponseSeriesItemZeroName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "interaction_count"
+        ]
+      },
       "SamlIdentityProvider": {
         "kind": "object",
         "inline": false,
@@ -14740,6 +16849,33 @@
           "issuer": "optional<string>"
         },
         "extends": [],
+        "extra_properties": false
+      },
+      "SavedQuery": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "created_at": "optional<date_time>",
+          "description": "optional<string>",
+          "name": "string",
+          "query": "string",
+          "saved_query_id": "optional<string>",
+          "scope": "Scope",
+          "tenant_id": "optional<string>",
+          "user_id": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "SavedQueryListResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "items": "list<SavedQuery>"
+        },
+        "extends": [
+          "Cursors"
+        ],
         "extra_properties": false
       },
       "ScanAdvisoryV3": {
@@ -15391,6 +17527,14 @@
           "vulnerable"
         ]
       },
+      "Scope": {
+        "kind": "enum",
+        "inline": false,
+        "values": [
+          "tenant",
+          "user"
+        ]
+      },
       "SearchResponse": {
         "kind": "object",
         "inline": false,
@@ -15523,6 +17667,107 @@
         "extends": [],
         "extra_properties": false
       },
+      "Session": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "blocked_count": "integer",
+          "created_at": "optional<date_time>",
+          "detected_count": "integer",
+          "effective_action_count": "integer",
+          "effective_block_count": "integer",
+          "effective_block_evaluated_redact_count": "integer",
+          "effective_detect_count": "integer",
+          "effective_detect_evaluated_block_count": "integer",
+          "effective_detect_evaluated_redact_count": "integer",
+          "effective_redact_count": "integer",
+          "evaluated_block_count": "integer",
+          "evaluated_detect_count": "integer",
+          "evaluated_redact_count": "integer",
+          "highest_threat_level": "HighestSeverity",
+          "integration_limited_observe_count": "integer",
+          "integration_limited_promote_count": "integer",
+          "interaction_count": "integer",
+          "latest_interaction_at": "date_time",
+          "models": "list<SessionModelsItem>",
+          "most_severe_action": "RuntimeAction",
+          "most_severe_effective_action": "RuntimeAction",
+          "most_severe_evaluated_action": "RuntimeAction",
+          "not_scanned_skill_count": "integer",
+          "policies": "optional<list<SessionPolicy>>",
+          "projects": "optional<list<InteractionMetadataProject>>",
+          "redacted_count": "integer",
+          "requesters": "list<string>",
+          "review_skill_count": "integer",
+          "session_id": "optional<string>",
+          "skills": "optional<list<SessionSkill>>",
+          "tenant_id": "optional<string>",
+          "tool_calls_count": "optional<long>",
+          "unique_detection_count": "integer",
+          "unique_detections": "optional<list<string>>",
+          "unique_skill_count": "integer",
+          "unsafe_skill_count": "integer",
+          "workstations": "optional<list<SessionWorkstation>>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "SessionModelsItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "model": "optional<string>",
+          "provider": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "SessionPolicy": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "policy_id": "string",
+          "policy_name": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "SessionQueryListResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "items": "list<Session>"
+        },
+        "extends": [
+          "Cursors"
+        ],
+        "extra_properties": false
+      },
+      "SessionSkill": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "asset_id": "string",
+          "disposition": "InteractionSkillDisposition",
+          "interaction_count": "integer",
+          "name": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "SessionWorkstation": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "first_seen_at": "date_time",
+          "interaction_count": "integer",
+          "last_seen_at": "date_time",
+          "workstation": "InteractionMetadataWorkstation",
+          "workstation_user": "optional<InteractionMetadataWorkstationUser>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
       "Settings": {
         "kind": "object",
         "inline": false,
@@ -15590,6 +17835,16 @@
         "properties": {
           "expires_in": "optional<string>",
           "token": "string"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "SignalDetails": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "findings": "optional<map<string, any>>",
+          "processing_time_ms": "optional<double>"
         },
         "extends": [],
         "extra_properties": false
@@ -15758,6 +18013,30 @@
           "TAMPERING"
         ]
       },
+      "StringIntegerSeriesDataItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "key": "string",
+          "value": "long"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "StringIntegerSeriesDataKeyType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "string"
+        ]
+      },
+      "StringIntegerSeriesDataValueType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "integer"
+        ]
+      },
       "SubmitAnswersResult": {
         "kind": "object",
         "inline": false,
@@ -15915,6 +18194,101 @@
           "MEDIUM"
         ]
       },
+      "ThreatLevelTimeseriesResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "series": "list<ThreatLevelTimeseriesResponseSeriesItem>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ThreatLevelTimeseriesResponseSeriesItem": {
+        "kind": "union",
+        "inline": true,
+        "members": [
+          "ThreatLevelTimeseriesResponseSeriesItemOne",
+          "ThreatLevelTimeseriesResponseSeriesItemThree",
+          "ThreatLevelTimeseriesResponseSeriesItemTwo",
+          "ThreatLevelTimeseriesResponseSeriesItemZero"
+        ]
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemOne": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ThreatLevelTimeseriesResponseSeriesItemOneName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemOneName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "medium_count"
+        ]
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemThree": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ThreatLevelTimeseriesResponseSeriesItemThreeName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemThreeName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "critical_count"
+        ]
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemTwo": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ThreatLevelTimeseriesResponseSeriesItemTwoName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemTwoName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "high_count"
+        ]
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemZero": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<DateTimeIntegerSeriesDataItem>",
+          "data_key_type": "DateTimeIntegerSeriesDataKeyType",
+          "data_value_type": "DateTimeIntegerSeriesDataValueType",
+          "name": "ThreatLevelTimeseriesResponseSeriesItemZeroName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ThreatLevelTimeseriesResponseSeriesItemZeroName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "low_count"
+        ]
+      },
       "ThreatModelingListResultsResponse": {
         "kind": "object",
         "inline": false,
@@ -16028,6 +18402,41 @@
         "extends": [],
         "extra_properties": false
       },
+      "ToolInteractionCountSeriesDataItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "key": "string",
+          "value": "ToolInteractionValue"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "ToolInteractionCountSeriesDataKeyType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "string"
+        ]
+      },
+      "ToolInteractionCountSeriesDataValueType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "object"
+        ]
+      },
+      "ToolInteractionValue": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "calls": "long",
+          "detections": "long",
+          "unique_requesters": "long"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
       "ToolResultPart": {
         "kind": "object",
         "inline": false,
@@ -16057,6 +18466,160 @@
         "members": [
           "map<string, any>",
           "string"
+        ]
+      },
+      "TopModelsByInteractionResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "series": "list<TopModelsByInteractionResponseSeriesItem>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopModelsByInteractionResponseSeriesItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<TopModelsByInteractionResponseSeriesItemDataItem>",
+          "data_key_type": "TopModelsByInteractionResponseSeriesItemDataKeyType",
+          "data_value_type": "TopModelsByInteractionResponseSeriesItemDataValueType",
+          "name": "TopModelsByInteractionResponseSeriesItemName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopModelsByInteractionResponseSeriesItemDataItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "key": "string",
+          "value": "TopModelsByInteractionResponseSeriesItemDataItemValue"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopModelsByInteractionResponseSeriesItemDataItemValue": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "by_policy_action": "map<string, long>",
+          "total": "long"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopModelsByInteractionResponseSeriesItemDataKeyType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "string"
+        ]
+      },
+      "TopModelsByInteractionResponseSeriesItemDataValueType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "object"
+        ]
+      },
+      "TopModelsByInteractionResponseSeriesItemName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "model_interaction_count"
+        ]
+      },
+      "TopRequestersByDetectionResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "series": "list<TopRequestersByDetectionResponseSeriesItem>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopRequestersByDetectionResponseSeriesItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<TopRequestersByDetectionResponseSeriesItemDataItem>",
+          "data_key_type": "TopRequestersByDetectionResponseSeriesItemDataKeyType",
+          "data_value_type": "TopRequestersByDetectionResponseSeriesItemDataValueType",
+          "name": "TopRequestersByDetectionResponseSeriesItemName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopRequestersByDetectionResponseSeriesItemDataItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "key": "string",
+          "value": "TopRequestersByDetectionResponseSeriesItemDataItemValue"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopRequestersByDetectionResponseSeriesItemDataItemValue": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "BLOCK": "long",
+          "DETECT": "long",
+          "NONE": "long",
+          "REDACT": "long"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopRequestersByDetectionResponseSeriesItemDataKeyType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "string"
+        ]
+      },
+      "TopRequestersByDetectionResponseSeriesItemDataValueType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "object"
+        ]
+      },
+      "TopRequestersByDetectionResponseSeriesItemName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "top_requesters_by_detection"
+        ]
+      },
+      "TopToolsResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "series": "list<TopToolsResponseSeriesItem>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopToolsResponseSeriesItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "data": "list<ToolInteractionCountSeriesDataItem>",
+          "data_key_type": "ToolInteractionCountSeriesDataKeyType",
+          "data_value_type": "ToolInteractionCountSeriesDataValueType",
+          "name": "TopToolsResponseSeriesItemName"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "TopToolsResponseSeriesItemName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "tool_interaction_count"
         ]
       },
       "TriageAlertSpread": {
@@ -16291,6 +18854,16 @@
         "extends": [],
         "extra_properties": false
       },
+      "Usage": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "input_tokens": "optional<integer>",
+          "output_tokens": "optional<integer>"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
       "UsePolicy": {
         "kind": "object",
         "inline": false,
@@ -16322,6 +18895,60 @@
         },
         "extends": [],
         "extra_properties": false
+      },
+      "V2InteractionsData": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "input": "V2InteractionsMessages",
+          "output": "V2InteractionsMessages"
+        },
+        "extends": [],
+        "extra_properties": true
+      },
+      "V2InteractionsMessages": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "messages": "optional<list<V2InteractionsTextMessage>>"
+        },
+        "extends": [],
+        "extra_properties": true
+      },
+      "V2InteractionsTextMessage": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "content": "V2InteractionsTextMessageContent",
+          "role": "optional<string>"
+        },
+        "extends": [],
+        "extra_properties": true
+      },
+      "V2InteractionsTextMessageContent": {
+        "kind": "union",
+        "inline": true,
+        "members": [
+          "V2InteractionsTextMessageContentText",
+          "string"
+        ]
+      },
+      "V2InteractionsTextMessageContentText": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "text": "string",
+          "type": "V2InteractionsTextMessageContentTextType"
+        },
+        "extends": [],
+        "extra_properties": true
+      },
+      "V2InteractionsTextMessageContentTextType": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "text"
+        ]
       },
       "WorkflowResultResponse": {
         "kind": "object",
@@ -16522,6 +19149,46 @@
         "extends": [],
         "extra_properties": false
       },
+      "detection/interactions:CreateInteractionsResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "analysis": "list<detection/interactions:CreateInteractionsResponseAnalysisItem>",
+          "analyzed_data": "V2InteractionsData",
+          "evaluation": "optional<EnrichedEvaluation>",
+          "metadata": "EnrichedMetadata",
+          "modified_data": "V2InteractionsData"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "detection/interactions:CreateInteractionsResponseAnalysisItem": {
+        "kind": "object",
+        "inline": true,
+        "properties": {
+          "detected": "boolean",
+          "findings": "EnrichedAnalysisFindings",
+          "id": "optional<string>",
+          "name": "detection/interactions:CreateInteractionsResponseAnalysisItemName",
+          "processing_time_ms": "double",
+          "version": "string"
+        },
+        "extends": [],
+        "extra_properties": false
+      },
+      "detection/interactions:CreateInteractionsResponseAnalysisItemName": {
+        "kind": "enum",
+        "inline": true,
+        "values": [
+          "code",
+          "denial_of_service",
+          "guardrails",
+          "language",
+          "personally_identifiable_information",
+          "prompt_injection",
+          "url"
+        ]
+      },
       "eulaResponses:SelfEulaResponsesResponse": {
         "kind": "object",
         "inline": false,
@@ -16532,6 +19199,17 @@
         },
         "extends": [
           "EulaVersion"
+        ],
+        "extra_properties": false
+      },
+      "governance/detectionRules:ListDetectionRulesResponse": {
+        "kind": "object",
+        "inline": false,
+        "properties": {
+          "items": "list<DetectionRule>"
+        },
+        "extends": [
+          "Cursors"
         ],
         "extra_properties": false
       },
