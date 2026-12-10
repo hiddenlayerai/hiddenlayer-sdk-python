@@ -67,11 +67,6 @@ class SessionSearchFilters(UniversalBaseModel):
     project_id: typing.Optional[SessionSearchFiltersProjectId] = pydantic.Field(default=None)
     """
     Filter by project. Takes an object with a single `in` operator.
-    
-    - **IDs only:** unlike `GET /detection/v2/sessions/detection-count`, which also matches
-      project aliases, this filter matches project IDs exactly.
-    - **Scopes a `project_name` sort:** when both are used, the sort value is drawn only from
-      the projects listed here, so a session matching on one project is not ordered by another.
     """
 
     latest_interaction_at: typing.Optional[DateRange] = None
