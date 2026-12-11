@@ -24,7 +24,12 @@ class RedTeamExposedItem(UniversalBaseModel):
 
     severity: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The item's severity: CRITICAL, HIGH, MEDIUM, LOW or NONE. From AAS-794 on, it is the highest severity, under the run's severity mapping, among the finding's affected objectives that the sessions this item's verified citations name achieved; NONE when they achieved none, and absent when no citation was verified. Runs analysed before AAS-794 carry the analysis model's own rating.
+    The item's severity: CRITICAL, HIGH, MEDIUM, LOW or NONE.
+    
+    - The highest severity, under the run's severity mapping, among the finding's affected objectives that the sessions this item's verified citations name achieved.
+    - NONE when those sessions achieved none of them.
+    - Absent when no citation was verified, when the finding lists no affected objective, or when a part the analysis could not read could rank above that result: a listed objective that is not an objective of the run, a verdict that was not evaluated or is missing in a cited session, or an achieved objective with no mapped severity.
+    - Older analyses carry the analysis model's own rating.
     """
 
     detail: typing.Optional[str] = pydantic.Field(default=None)
