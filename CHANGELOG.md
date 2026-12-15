@@ -1,5 +1,146 @@
 # Changelog
 
+## 7.0.0
+
+### Major Changes
+
+- [#322](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/322) [`810e165`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/810e165102a8f1e06b1b5470872078b7c8ec679e) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: client.compliance.projects.list query parameter alias
+  - added: client.compliance.projects.list query parameter risk_level
+  - added: client.compliance.projects.create body field is_default
+  - added: client.compliance.projects.update body field is_default
+  - added: client.compliance.rule_sets.create body field establish_as_baseline
+  - added: client.compliance.rule_sets.update body field establish_as_baseline
+  - added: client.compliance.rule_sets.settings.get header parameter If-None-Match
+  - added: client.compliance.rule_sets.settings.update header parameter If-Unmodified-Since
+  - added: response type GetProjectItem field is_default (`boolean`), returned by client.compliance.projects.get and 1 more
+  - removed: client.compliance.projects.list query parameter q
+  - removed: client.compliance.projects.create body field assets
+  - removed: client.compliance.projects.create body field tags
+  - removed: client.compliance.projects.update body field assets
+  - removed: client.compliance.projects.update body field tags
+  - removed: client.compliance.rule_sets.list query parameter q
+  - removed: client.compliance.rule_sets.create body field created_at
+  - removed: client.compliance.rule_sets.create body field created_by
+  - removed: client.compliance.rule_sets.create body field is_editable
+  - removed: client.compliance.rule_sets.create body field is_established
+  - removed: client.compliance.rule_sets.create body field modified_at
+  - removed: client.compliance.rule_sets.create body field modified_by
+  - removed: client.compliance.rule_sets.update body field created_at
+  - removed: client.compliance.rule_sets.update body field created_by
+  - removed: client.compliance.rule_sets.update body field is_editable
+  - removed: client.compliance.rule_sets.update body field is_established
+  - removed: client.compliance.rule_sets.update body field modified_at
+  - removed: client.compliance.rule_sets.update body field modified_by
+  - removed: client.compliance.rule_sets.settings.update header parameter If-Match
+  - removed: enum type TriageSeverity
+  - removed: response type GetProjectItem field assets, returned by client.compliance.projects.get and 1 more
+  - removed: response type GetProjectItem field tags, returned by client.compliance.projects.get and 1 more
+  - changed: client.compliance.projects.list query parameter limit type `Limit` → `integer`
+  - changed: client.compliance.projects.create body field risk_level type `union` → `ProjectRiskLevel`
+  - changed: client.compliance.projects.update body field risk_level type `union` → `ProjectRiskLevel`
+  - changed: client.compliance.projects.delete path parameter id type `string(uuid)` → `union`
+  - changed: client.compliance.rule_sets.create body field description no longer required
+  - changed: client.compliance.rule_sets.create request body type `RuleSetDetails` → `RuleSetRequest`
+  - changed: client.compliance.rule_sets.update body field description no longer required
+  - changed: client.compliance.rule_sets.update request body type `RuleSetDetails` → `RuleSetRequest`
+  - changed: client.compliance.rule_sets.settings.list query parameter overlay type `string` → `SettingsOverlay`
+  - changed: client.compliance.rule_sets.settings.get query parameter overlay type `string` → `SettingsOverlay`
+  - changed: client.triage.issues.list query parameter severity type `array<TriageSeverity>` → `array<ThreatLevel>` (beta)
+  - changed: client.triage.issues.update body field severity type `TriageSeverity` → `ThreatLevel` (beta)
+  - changed: client.compliance.projects.get returns `compliance/projects:GetProjectsResponse` → `GetProjectItem`
+  - changed: client.compliance.projects.delete returns `none` → `map<string, any>`
+  - changed: client.compliance.rule_sets.create returns `GetRuleSetItem` → `RuleSetId`
+  - changed: client.compliance.rule_sets.update returns `none` → `RuleSetId`
+  - changed: client.compliance.rule_sets.delete returns `none` → `map<string, any>`
+  - changed: client.compliance.rule_sets.settings.create returns `SettingsId` → `UpsertRuleSetSettingsResult`
+  - changed: client.compliance.rule_sets.settings.update returns `none` → `UpsertRuleSetSettingsResult`
+  - changed: client.compliance.rule_sets.settings.delete returns `none` → `map<string, any>`
+  - changed: response type GetProjectItem extended types ProjectAlias, ProjectId → ProjectId, returned by client.compliance.projects.get and 1 more
+  - changed: response type GetProjectItem field created_by type `optional<nullable<string>>` → `optional<string>`, returned by client.compliance.projects.get and 1 more
+  - changed: response type GetProjectItem field escalation_details type `optional<ProjectDetailsEscalationDetails>` → `ProjectDetailsEscalationDetails`, returned by client.compliance.projects.get and 1 more
+  - changed: response type GetProjectItem field modified_by type `optional<nullable<string>>` → `optional<string>`, returned by client.compliance.projects.get and 1 more
+  - changed: response type GetProjectItem field risk_level type `optional<ProjectDetailsRiskLevel>` → `optional<ProjectRiskLevel>`, returned by client.compliance.projects.get and 1 more
+  - changed: response type GetProjectItem field project_alias type `optional<string>` → `string`, returned by client.compliance.projects.get and 1 more
+  - changed: response type InteractionEvaluationDetection field risk_level type `TriageSeverity` → `ThreatLevel`, returned by client.runtime.evaluate_interaction
+  - changed: response type InteractionEvaluationOutcome field action type `InteractionEvaluationOutcomeAction` → `RuntimeAction`, returned by client.runtime.evaluate_interaction
+  - changed: response type PolicyPack field settings type `list<SettingsDetailsWithSchema>` → `list<SettingsDetails>`, returned by client.governance.policy_packs.create and 2 more (beta)
+  - changed: response type RuleSetDetails extended types Tags → none, returned by client.compliance.rule_sets.create and 2 more
+  - changed: response type RuleSetDetails field created_by type `optional<nullable<string>>` → `optional<string>`, returned by client.compliance.rule_sets.create and 2 more
+  - changed: response type RuleSetDetails field modified_by type `optional<nullable<string>>` → `optional<string>`, returned by client.compliance.rule_sets.create and 2 more
+  - changed: response type RuleSetDetails field tags type `optional<map<string, string>>` → `map<string, string>`, returned by client.compliance.rule_sets.create and 2 more
+  - changed: response type RuleSetSettingsIdCollection field settings type `optional<list<RuleSetSettingsIdCollectionSettingsItem>>` → `list<RuleSetSettingsIdCollectionSettingsItem>`, returned by client.compliance.rule_sets.create and 2 more
+  - changed: response type TriageIssue field severity type `TriageSeverity` → `ThreatLevel`, returned by client.triage.issues.get and 3 more (beta)
+  - changed: response type TriageSeverityCount field severity type `TriageSeverity` → `ThreatLevel`, returned by client.triage.reports.list (beta)
+
+### Minor Changes
+
+- [#321](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/321) [`49735de`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/49735dedf450d9c6d6d2c5a7fd527cbf2f4d2fbc) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - changed: client.scans.upload.start body field model_name no longer required
+  - changed: client.scans.upload.start body field model_version no longer required
+
+- [#323](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/323) [`e2e934f`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/e2e934fb9fd28585478e7c74f7024cfe66bd64ff) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: response type SsoIntegrationSamlV2 field request_signing (`SsoIntegrationRequestSigning`), returned by client.sso_integrations.create and 3 more
+
+- [#324](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/324) [`09a0d11`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/09a0d11b0b837a52a3b98d47fcf69d01b2f022d6) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: GET /supply-chain/v3/scans/{scan_id} parameter Accept member APPLICATION_JSON
+
+- [#326](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/326) [`d4a261d`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/d4a261d56993fbf25c5c13e5a1008a019418c76a) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: client.reporting.runtime_security.interactions.traffic.timeseries
+  - added: client.reporting.runtime_security.detections.by_rule
+  - added: client.reporting.runtime_security.detections.threat_levels.timeseries
+  - added: client.reporting.runtime_security.interactions.top_tools
+  - added: client.reporting.runtime_security.interactions.traffic.control_actions.timeseries
+  - added: client.reporting.runtime_security.interactions.top_requesters_by_detection
+  - added: client.reporting.runtime_security.interactions.top_models
+  - added: client.reporting.runtime_security.projects
+  - added: client.compliance.project_searches.create
+  - added: client.governance.detection_rules.list
+  - added: client.governance.detection_rules.create
+  - added: client.governance.detection_rules.get
+  - added: client.governance.detection_rules.update
+  - added: client.governance.detection_rules.delete
+  - added: client.detection.interactions.create
+  - added: client.detection.saved_queries.list
+  - added: client.detection.saved_queries.create
+  - added: client.detection.saved_queries.get
+  - added: client.detection.saved_queries.update
+  - added: client.detection.saved_queries.delete
+  - added: client.detection.interaction_searches.create
+  - added: client.detection.session_searches.create
+  - added: client.detection.sessions.get
+  - changed: client.compliance.rule_sets.settings.list no longer deprecated
+  - changed: client.governance.policy_packs.list no longer beta
+  - changed: client.governance.policy_packs.create no longer beta
+  - changed: client.governance.policy_packs.recommendations no longer beta
+  - changed: client.governance.policy_packs.get no longer beta
+  - changed: client.governance.policy_packs.update no longer beta
+  - changed: client.governance.policy_packs.delete no longer beta
+  - changed: client.governance.rule_packs.list no longer beta
+  - changed: client.interactions.analyze now deprecated
+  - changed: client.prompt_analyzer.create now deprecated
+
+- [#329](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/329) [`c0e4474`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/c0e4474fa02ac6396836c18e9381a8d8a650e343) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: response type InteractionEvaluationProjectContext field policy_pack_id (`string`), returned by client.runtime.evaluate_interaction
+
+### Patch Changes
+
+- [#319](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/319) [`ae806f0`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/ae806f05a169ae47494060c22e6d106cb553d0e5) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#320](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/320) [`4c81bb0`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/4c81bb04871b37208a0e15f85ff69bb81520059e) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#325](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/325) [`faa1bf6`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/faa1bf6bd9d21b839202b33672631ea65159ba35) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#327](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/327) [`13babf6`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/13babf68d3dba7944553ec3716f13563dcc6058a) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#328](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/pull/328) [`abea341`](https://github.com/hiddenlayerai/hiddenlayer-sdk-python/commit/abea3413af67f270de4d686a319d90f35d8115e2) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
 ## 6.0.0
 
 ### Major Changes
