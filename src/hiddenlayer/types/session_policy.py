@@ -13,7 +13,7 @@ class SessionPolicy(UniversalBaseModel):
 
     policy_id: str = pydantic.Field()
     """
-    The identifier of the policy that was applied.
+    Deprecated - Policy Packs replace Policies. The identifier of the policy that was applied.
     """
 
     policy_name: typing.Optional[str] = pydantic.Field(default=None)

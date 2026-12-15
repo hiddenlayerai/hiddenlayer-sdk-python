@@ -52,7 +52,7 @@ class RawInteractionSearchesClient:
         **Available CEL fields include:**
         - `metadata.session_id`, `metadata.model`, `metadata.provider`, `metadata.requester_id`
         - `message.message_id`, `message.role`
-        - `message.evaluation.action`, `message.evaluation.policy_id`
+        - `message.evaluation.action`, `message.evaluation.policy_id` (deprecated)
         - `message.timestamp.value`, `message.timestamp.origin`
 
         Parameters
@@ -228,7 +228,7 @@ class AsyncRawInteractionSearchesClient:
         **Available CEL fields include:**
         - `metadata.session_id`, `metadata.model`, `metadata.provider`, `metadata.requester_id`
         - `message.message_id`, `message.role`
-        - `message.evaluation.action`, `message.evaluation.policy_id`
+        - `message.evaluation.action`, `message.evaluation.policy_id` (deprecated)
         - `message.timestamp.value`, `message.timestamp.origin`
 
         Parameters

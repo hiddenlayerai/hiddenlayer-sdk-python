@@ -13708,6 +13708,7 @@
         "properties": {
           "configuration_id": "string",
           "policy_id": "string",
+          "policy_pack_id": "string",
           "project_alias": "optional<string>",
           "project_id": "string"
         },

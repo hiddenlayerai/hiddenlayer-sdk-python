@@ -21,14 +21,19 @@ class InteractionEvaluationProjectContext(UniversalBaseModel):
     A custom alias for the Project.
     """
 
+    policy_pack_id: str = pydantic.Field()
+    """
+    The unique identifier for the Policy Pack applied to this interaction.
+    """
+
     policy_id: str = pydantic.Field()
     """
-    The unique identifier for the Policy applied to this interaction.
+    Deprecated - use policy_pack_id. The unique identifier for the Policy applied to this interaction.
     """
 
     configuration_id: str = pydantic.Field()
     """
-    The unique identifier for the Configuration used during evaluation.
+    Deprecated - use policy_pack_id. The unique identifier for the Configuration used during evaluation.
     """
 
     if IS_PYDANTIC_V2:

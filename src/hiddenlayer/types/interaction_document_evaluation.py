@@ -37,7 +37,7 @@ class InteractionDocumentEvaluation(UniversalBaseModel):
 
     policy_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Identifier of the policy that was applied.
+    Deprecated - Policy Packs replace Policies. Identifier of the policy that was applied.
     """
 
     ruleset_id: typing.Optional[str] = pydantic.Field(default=None)
