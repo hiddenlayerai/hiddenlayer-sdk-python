@@ -9877,7 +9877,7 @@ Each item is one message. Do not send `anchor_interaction_id` together with `cur
 **Available CEL fields include:**
 - `metadata.session_id`, `metadata.model`, `metadata.provider`, `metadata.requester_id`
 - `message.message_id`, `message.role`
-- `message.evaluation.action`, `message.evaluation.policy_id`
+- `message.evaluation.action`, `message.evaluation.policy_id` (deprecated)
 - `message.timestamp.value`, `message.timestamp.origin`
 </dd>
 </dl>
