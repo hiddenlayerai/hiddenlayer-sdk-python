@@ -172,7 +172,7 @@ Every request and response type is importable from `hiddenlayer`:
 ```python
 from hiddenlayer import ScanReportSummaryResponseV3
 
-summary: ScanReportSummaryResponseV3 = client.scans.results.retrieve_summary("scan-id")
+summary: ScanReportSummaryResponseV3 = client.scans.results.retrieve_summary(scan_id)
 print(summary.status)
 ```
 
@@ -187,7 +187,7 @@ from hiddenlayer import NotFoundError
 from hiddenlayer.core import ApiError
 
 try:
-    client.scans.results.retrieve_summary("scan-id")
+    client.scans.results.retrieve_summary("00000000-0000-0000-0000-000000000000")  # no such scan
 except NotFoundError:
     print("no such scan")
 except ApiError as error:
@@ -214,13 +214,13 @@ for scan in client.scans.jobs.list():
 ```python
 client = HiddenLayer(max_retries=0, timeout=20.0)
 
-client.scans.results.retrieve_summary("scan-id", request_options={"max_retries": 5, "timeout": 5.0})
+client.scans.results.retrieve_summary(scan_id, request_options={"max_retries": 5, "timeout": 5.0})
 ```
 
 ## Raw responses
 
 ```python
-response = client.scans.results.with_raw_response.retrieve_summary("scan-id")
+response = client.scans.results.with_raw_response.retrieve_summary(scan_id)
 print(response.headers.get("x-request-id"))
 print(response.data.status)
 ```
