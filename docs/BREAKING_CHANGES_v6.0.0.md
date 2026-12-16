@@ -40,14 +40,14 @@ async with AsyncHiddenLayer() as async_client:
     await async_client.sensors.retrieve(sensor_id)
 ```
 
-With the `aiohttp` extra installed, a program that closes its `AsyncHiddenLayer` no longer ends with aiohttp's `Unclosed client session` and `Unclosed connector` errors.
+With the `aiohttp` extra installed, a program that closes its `AsyncHiddenLayer` no longer ends with aiohttp's `Unclosed client session` and `Unclosed connector` errors. Dropping a passed `httpx.AsyncClient` also moves every request to aiohttp, so a request that can't connect raises `httpx.ConnectTimeout` at once, not `httpx.ConnectError` after two retries.
 
 ## Token requests
 
-A client given a client ID and secret fetches its access tokens over the same connections as its other requests, where v5.x opened separate ones. With the `aiohttp` extra, `AsyncHiddenLayer` now sends its token requests through aiohttp too, so a token request that can't connect fails as the client's other requests already did: at once, with `httpx.ConnectTimeout`. v5.x raised `httpx.ConnectError` after two retries. `HiddenLayer`, and `AsyncHiddenLayer` without the extra, raise `httpx.ConnectError` as before. Catch `httpx.TransportError` to handle both.
+A client given a client ID and secret, and no `httpx_client`, fetches its access tokens over the same connections as its other requests, where v5.x opened separate ones. With the `aiohttp` extra, `AsyncHiddenLayer` now sends its token requests through aiohttp too, so a token request that can't connect fails as the client's other requests already did: at once, with `httpx.ConnectTimeout`. v5.x raised `httpx.ConnectError` after two retries. `HiddenLayer`, and `AsyncHiddenLayer` without the extra, raise `httpx.ConnectError` as before. Catch `httpx.TransportError` to handle both.
 
 ## Migration checklist
 
 - [ ] Handle `None` in `requested_scan_location`.
 - [ ] Optionally, replace an `httpx_client` passed only to close it with `with HiddenLayer() as client:` or `async with AsyncHiddenLayer() as client:`.
-- [ ] With the `aiohttp` extra and client credentials, catch `httpx.ConnectTimeout` or `httpx.TransportError` where `httpx.ConnectError` was caught.
+- [ ] For an `AsyncHiddenLayer` with client credentials, the `aiohttp` extra and no `httpx_client`, catch `httpx.ConnectTimeout` or `httpx.TransportError` where `httpx.ConnectError` was caught.

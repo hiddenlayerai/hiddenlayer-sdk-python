@@ -1,6 +1,6 @@
 # Breaking API Changes: v6.x → v7.0.0
 
-v7.0.0 is generated from an API specification that changes the types of Runtime Security evaluations, triage, compliance projects, rulesets, ruleset settings and policy packs. The clients, their options, the model and community scanners and every other method stay as in v6.0.0. Most code meets only the first change: two types in the result of `runtime.evaluate_interaction` are renamed, with the same values, so comparisons such as `outcome.action == "BLOCK"` keep working and only imports and annotations change. The other changes affect code that manages projects, rulesets or policy packs.
+v7.0.0 is generated from an API specification that changes the types of Runtime Security evaluations, triage, compliance projects, rulesets, ruleset settings and policy packs. The clients, their options, the model and community scanners and every other method stay as in v6.0.0. Most code meets only the first change: two types in the result of `runtime.evaluate_interaction` are renamed, with the same values, so comparisons such as `outcome.action == "BLOCK"` keep working and only imports and annotations change. `BLOCK` handling changes too: see [Runtime evaluation](#runtime-evaluation). The other changes affect code that manages projects, rulesets or policy packs.
 
 ## Contents
 
@@ -163,7 +163,12 @@ The API deprecates `interactions.analyze` (`POST /detection/v1/interactions`) an
 
 - `scans.upload.start` no longer requires `model_name` or `model_version`.
 - A 413 from the `evaluations.red_team_v2` methods (beta) raises `ContentTooLargeError` with the decoded JSON body, usually a `dict`, where v6.x parsed it as a `ProblemDetailsV2`.
+- `SsoIntegrationSamlV2`, which `sso_integrations.create`, `get` and `update` return, has a new required `request_signing`, an `SsoIntegrationRequestSigning`. Code that builds one, as in a test, must pass it, and against an API that doesn't return it yet, those methods raise `hiddenlayer.core.ParsingError`.
 - A 503 from `runtime.evaluate_interaction` raises `ServiceUnavailableError`, a subclass of `ApiError`, where v6.x raised `ApiError`.
+- Some compliance methods raise a different error class, so an `except` for the v6.x class no longer catches the error:
+  - `compliance.rule_sets.settings.update` answers an `if_unmodified_since` that isn't the settings' last modification time with a 409, which raises `ConflictError`. v6.x documented a 412 and raised `PreconditionFailedError`.
+  - A 422 from `compliance.rule_sets.create` raises `ApiError`, not `UnprocessableEntityError`.
+  - `compliance.rule_sets.delete` raises `ConflictError` for a 409, when a project uses the ruleset, and no longer raises `NotFoundError`: the v7.0.0 documentation says a ruleset ID that doesn't exist returns 200.
 
 ## New APIs
 
@@ -171,12 +176,13 @@ v7.0.0 adds `client.detection` (the v2 interactions endpoint, interaction and se
 
 ## Migration checklist
 
-- [ ] Replace `InteractionEvaluationOutcomeAction` with `RuntimeAction`, and `TriageSeverity` with `ThreatLevel`, in imports and annotations.
+- [ ] Replace `InteractionEvaluationOutcomeAction` with `RuntimeAction`, `TriageSeverity` with `ThreatLevel`, and `ProjectDetailsRiskLevel` with `ProjectRiskLevel`, in imports and annotations, and remove imports of the other types that [Compliance projects](#compliance-projects) lists as removed.
 - [ ] Stop forwarding `outcome.effective_interaction` when `outcome.action` is `BLOCK`.
 - [ ] Remove `q` from `compliance.projects.list` and `compliance.rule_sets.list`; search projects with `compliance.project_searches.create`.
 - [ ] Remove `tags` and `assets` from `compliance.projects.create` and `update`, and read `system_annotations` where a project's `tags` were read.
 - [ ] Read `compliance.projects.get` as a `GetProjectItem`, and treat an empty `project_alias` as no alias.
 - [ ] Pass only `name`, `description`, `tags` and `establish_as_baseline` to `compliance.rule_sets.create` and `update`, and read the new ruleset with `get`.
-- [ ] Pass `if_unmodified_since` instead of `if_match` to `compliance.rule_sets.settings.update`.
-- [ ] Read a policy pack's settings schemas from `compliance.rule_sets.settings.get`.
+- [ ] Pass `if_unmodified_since` instead of `if_match` to `compliance.rule_sets.settings.update`, and catch `ConflictError` there instead of `PreconditionFailedError`.
+- [ ] Catch `ConflictError` instead of `NotFoundError` from `compliance.rule_sets.delete`, and a 422 from `compliance.rule_sets.create` as an `ApiError`.
+- [ ] Read settings schemas from `compliance.rule_sets.settings.list` or `get` with an `overlay`, not from `PolicyPack.settings`.
 - [ ] Write new code with `runtime.evaluate_interaction` or `detection.interactions.create`, not `interactions.analyze` or `prompt_analyzer.create`.

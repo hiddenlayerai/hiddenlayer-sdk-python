@@ -35,7 +35,7 @@ The API leaves some fields out of a scan's results. These are now `Optional` and
 | Type | Fields | v4.0.0 |
 |---|---|---|
 | `ScanDetectionV3` | `risk`, `likelihood`, `impact`, `owasp`, `cve`, `cwe`, `cwe_href` | required; a scan with a detection that left one out raised `ParsingError` |
-| `ScanFileResultV3` | `end_time`, `None` while the file's scan is pending or running | required `datetime` |
+| `ScanFileResultV3` | `end_time` (`None` while the file's scan is pending or running) | required `datetime` |
 
 The change reaches the items of `scans.results.list_files`, whose `ScanFileResultWithComplianceV3` is a `ScanFileResultV3`, and the `file_results` of a scan report, such as the model scanner's. Check for `None` before using a value:
 
