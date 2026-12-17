@@ -4,7 +4,7 @@
 
 This library provides access to the HiddenLayer REST API from Python 3.10 or later, with synchronous and asynchronous clients built on [httpx](https://github.com/encode/httpx). The REST API documentation is on [dev.hiddenlayer.ai](https://dev.hiddenlayer.ai); every method of this library is in [reference.md](reference.md).
 
-Upgrading from 3.x? [docs/BREAKING_CHANGES_v4.0.0.md](docs/BREAKING_CHANGES_v4.0.0.md) lists every change.
+Upgrading from 6.x? [docs/BREAKING_CHANGES_v7.0.0.md](docs/BREAKING_CHANGES_v7.0.0.md) lists every change. The guides for each earlier major version, back to 3.x, are in [docs/](docs/).
 
 ## Installation
 
