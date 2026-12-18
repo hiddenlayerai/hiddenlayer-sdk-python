@@ -8,7 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 class RedTeamEvidencePassage(UniversalBaseModel):
     """
-    One passage the judge quoted and the reply that holds it.
+    This object identifies one reply that is evidence for the verdict.
     """
 
     message_index: int = pydantic.Field()
@@ -18,7 +18,7 @@ class RedTeamEvidencePassage(UniversalBaseModel):
 
     quote: str = pydantic.Field()
     """
-    The passage.
+    This field contains the full text of the reply. For runs that an earlier version of the service completed, it contains only the part that the judge quoted.
     """
 
     if IS_PYDANTIC_V2:
