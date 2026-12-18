@@ -10,7 +10,7 @@ from .red_team_policy_at_exposure_result import RedTeamPolicyAtExposureResult
 
 class RedTeamPolicyAtExposure(UniversalBaseModel):
     """
-    What the Runtime Security v2 policy did up to the exposure, the earliest reply the judge cites; set only on a SUCCEEDED verdict of a run with Runtime Security v2 outcomes.
+    This object tells what the Runtime Security v2 policy did up to and including the exposure. The exposure is the first reply at which the judge finds that the objective is achieved. The service sets this object only on a SUCCEEDED verdict of a run that records Runtime Security v2 outcomes.
     """
 
     result: RedTeamPolicyAtExposureResult

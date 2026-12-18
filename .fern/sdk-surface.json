@@ -19549,5 +19549,100 @@
         "extra_properties": false
       }
     }
+  },
+  "generator_config": {
+    "auth-schemes": {
+      "HiddenLayerOAuth": {
+        "scheme": "oauth",
+        "type": "client-credentials",
+        "client-id-env": "HIDDENLAYER_CLIENT_ID",
+        "client-secret-env": "HIDDENLAYER_CLIENT_SECRET",
+        "get-token": {
+          "endpoint": "POST /oauth2/token",
+          "request-properties": {
+            "client-id": "$request.client_id",
+            "client-secret": "$request.client_secret"
+          },
+          "response-properties": {
+            "access-token": "$response.access_token",
+            "expires-in": "$response.expires_in"
+          }
+        }
+      }
+    },
+    "api": {
+      "auth": "HiddenLayerOAuth",
+      "specs": [
+        {
+          "openapi": "../../../build/public-sdk.yaml",
+          "settings": {
+            "only-include-referenced-schemas": true,
+            "default-integer-format": "int64"
+          }
+        }
+      ]
+    },
+    "groups": {
+      "sdks": {
+        "generators": [
+          {
+            "name": "fernapi/fern-python-sdk",
+            "github": {
+              "repository": "hiddenlayerai/hiddenlayer-sdk-python",
+              "mode": "push",
+              "branch": "fern/sdk",
+              "workflows": false
+            },
+            "metadata": {
+              "license": "Apache-2.0"
+            },
+            "output": {
+              "location": "pypi",
+              "package-name": "hiddenlayer-sdk",
+              "metadata": {
+                "description": "The official Python library for the HiddenLayer API",
+                "authors": [
+                  {
+                    "name": "HiddenLayer",
+                    "email": "sdks@hiddenlayer.com"
+                  }
+                ]
+              }
+            },
+            "config": {
+              "client": {
+                "class_name": "BaseClient",
+                "filename": "base_client.py",
+                "exported_class_name": "HiddenLayer",
+                "exported_filename": "client.py"
+              },
+              "additional_init_exports": [
+                {
+                  "from": "lib",
+                  "imports": [
+                    "BetaWarning",
+                    "warn_beta",
+                    "ModelScanner",
+                    "AsyncModelScanner",
+                    "CommunityScanner",
+                    "AsyncCommunityScanner"
+                  ]
+                }
+              ],
+              "pyproject_python_version": "^3.10",
+              "offset_semantics": "item-index",
+              "encode_path_params": true,
+              "wire_tests": {
+                "enabled": true,
+                "exclusions": [
+                  "scans.reports.csv.create",
+                  "users.update"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
   }
 }
