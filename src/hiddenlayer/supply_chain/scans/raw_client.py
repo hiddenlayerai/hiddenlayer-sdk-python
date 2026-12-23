@@ -39,7 +39,7 @@ class RawScansClient:
             A Model Scan ID
 
         include_threat_types : typing.Optional[IncludeThreatTypes]
-            With true, returns the AIBOM that keeps threat types and rates advisories with their own severity, or the usual AIBOM for a scan saved without one. Without it, the AIBOM leaves threat types out and rates advisories `info`, as it did before threat types. Ignored when threat types are disabled. Any value other than true or false returns 400.
+            With true, returns the AIBOM that keeps threat types and rates advisories with their own severity, or the usual AIBOM for a scan saved without one. Without it, the AIBOM leaves threat types out and rates advisories `info`, as it did before threat types. Applies to both the CycloneDX and the SPDX AIBOM. Ignored when threat types are disabled. Any value other than true or false returns 400.
 
         accept : typing.Optional[GetScansRequestAccept]
 
@@ -49,7 +49,7 @@ class RawScansClient:
         Returns
         -------
         HttpResponse[typing.Optional[typing.Dict[str, typing.Any]]]
-            The scan result as an AIBOM, which may contain scan failures, or with `application/json`, the model genealogy of each file in the scan.
+            The scan result as an AIBOM, which may contain scan failures: CycloneDX with `application/vnd.cyclonedx+json`, SPDX 3.0.1 with `application/spdx3+json`. With `application/json`, the model genealogy of each file in the scan.
         """
         _response = self._client_wrapper.httpx_client.request(
             f"supply-chain/v3/scans/{quote_path_param(scan_id)}",
@@ -215,7 +215,7 @@ class AsyncRawScansClient:
             A Model Scan ID
 
         include_threat_types : typing.Optional[IncludeThreatTypes]
-            With true, returns the AIBOM that keeps threat types and rates advisories with their own severity, or the usual AIBOM for a scan saved without one. Without it, the AIBOM leaves threat types out and rates advisories `info`, as it did before threat types. Ignored when threat types are disabled. Any value other than true or false returns 400.
+            With true, returns the AIBOM that keeps threat types and rates advisories with their own severity, or the usual AIBOM for a scan saved without one. Without it, the AIBOM leaves threat types out and rates advisories `info`, as it did before threat types. Applies to both the CycloneDX and the SPDX AIBOM. Ignored when threat types are disabled. Any value other than true or false returns 400.
 
         accept : typing.Optional[GetScansRequestAccept]
 
@@ -225,7 +225,7 @@ class AsyncRawScansClient:
         Returns
         -------
         AsyncHttpResponse[typing.Optional[typing.Dict[str, typing.Any]]]
-            The scan result as an AIBOM, which may contain scan failures, or with `application/json`, the model genealogy of each file in the scan.
+            The scan result as an AIBOM, which may contain scan failures: CycloneDX with `application/vnd.cyclonedx+json`, SPDX 3.0.1 with `application/spdx3+json`. With `application/json`, the model genealogy of each file in the scan.
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"supply-chain/v3/scans/{quote_path_param(scan_id)}",
