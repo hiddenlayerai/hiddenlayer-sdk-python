@@ -2,4 +2,6 @@
 
 import typing
 
-GetScansRequestAccept = typing.Union[typing.Literal["application/vnd.cyclonedx+json", "application/json"], typing.Any]
+GetScansRequestAccept = typing.Union[
+    typing.Literal["application/vnd.cyclonedx+json", "application/spdx3+json", "application/json"], typing.Any
+]
