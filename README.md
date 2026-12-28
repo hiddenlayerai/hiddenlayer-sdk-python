@@ -15,17 +15,29 @@ pip install hiddenlayer-sdk
 ## Usage
 
 ```python
-from hiddenlayer import HiddenLayer, InteractionsInput, InteractionsMetadata, InteractionsTextContent
+from hiddenlayer import (
+    CanonicalInteraction,
+    CanonicalInteractionMessage,
+    ContentPart_Text,
+    HiddenLayer,
+    InteractionEvaluationRequestMetadata,
+)
 
 client = HiddenLayer(
     environment="prod-eu",  # defaults to "prod-us"
 )
 
-response = client.interactions.analyze(
-    metadata=InteractionsMetadata(model="gpt-5", requester_id="user-1234", provider="openai"),
-    input=InteractionsInput(messages=[InteractionsTextContent(role="user", content="Hello")]),
+result = client.runtime.evaluate_interaction(
+    metadata=InteractionEvaluationRequestMetadata(
+        model="gpt-5", requester_id="user-1234", provider="openai"
+    ),
+    interaction=CanonicalInteraction(
+        messages=[
+            CanonicalInteractionMessage(role="user", content=[ContentPart_Text(text="Hello")]),
+        ],
+    ),
 )
-print(response.analysis)
+print(result.outcome.action)
 ```
 
 `AsyncHiddenLayer` has the same methods, as coroutines:
@@ -33,15 +45,28 @@ print(response.analysis)
 ```python
 import asyncio
 
-from hiddenlayer import AsyncHiddenLayer, InteractionsMetadata
+from hiddenlayer import (
+    AsyncHiddenLayer,
+    CanonicalInteraction,
+    CanonicalInteractionMessage,
+    ContentPart_Text,
+    InteractionEvaluationRequestMetadata,
+)
 
 
 async def main() -> None:
     async with AsyncHiddenLayer() as client:
-        response = await client.interactions.analyze(
-            metadata=InteractionsMetadata(model="gpt-5", requester_id="user-1234"),
+        result = await client.runtime.evaluate_interaction(
+            metadata=InteractionEvaluationRequestMetadata(
+                model="gpt-5", requester_id="user-1234", provider="openai"
+            ),
+            interaction=CanonicalInteraction(
+                messages=[
+                    CanonicalInteractionMessage(role="user", content=[ContentPart_Text(text="Hello")]),
+                ],
+            ),
         )
-        print(response.analysis)
+        print(result.outcome.action)
 
 
 asyncio.run(main())
@@ -145,13 +170,13 @@ asyncio.run(main())
 Every request and response type is importable from `hiddenlayer`:
 
 ```python
-from hiddenlayer import EnrichedResponse, InteractionsMetadata
+from hiddenlayer import ScanReportSummaryResponseV3
 
-metadata = InteractionsMetadata(model="gpt-5", requester_id="user-1234")
-response: EnrichedResponse = client.interactions.analyze(metadata=metadata)
+summary: ScanReportSummaryResponseV3 = client.scans.results.retrieve_summary(scan_id)
+print(summary.status)
 ```
 
-Responses are pydantic models: `response.dict()` gives a plain dict, and a field the API adds after this release is still readable as an attribute.
+Responses are pydantic models: `summary.dict()` gives a plain dict, and a field the API adds after this release is still readable as an attribute.
 
 ## Handling errors
 
@@ -162,9 +187,9 @@ from hiddenlayer import NotFoundError
 from hiddenlayer.core import ApiError
 
 try:
-    client.sensors.retrieve("unknown")
+    client.scans.results.retrieve_summary("00000000-0000-0000-0000-000000000000")  # no such scan
 except NotFoundError:
-    print("no such sensor")
+    print("no such scan")
 except ApiError as error:
     print(error.status_code, error.body)
 ```
@@ -176,13 +201,11 @@ A request that times out raises `httpx.TimeoutException`, and one that can't con
 List methods return a pager. Iterating it walks every item across pages:
 
 ```python
-from hiddenlayer import SensorSorQueryFilter
-
-for sensor in client.sensors.query(filter=SensorSorQueryFilter(active=True)):
-    print(sensor.sensor_id)
+for scan in client.scans.jobs.list():
+    print(scan.scan_id, scan.inventory.model_name)
 ```
 
-`page.items` holds the current page's items, `page.response` the whole response, and `page.has_next` and `page.next_page()` move through pages by hand. Call `page.next_page()` only while `page.has_next` is true: after the last page it sends another request instead of returning `None`. The async client's pager is awaited first: `async for sensor in await client.sensors.query()`.
+`page.items` holds the current page's items, `page.response` the whole response, and `page.has_next` and `page.next_page()` move through pages by hand. Call `page.next_page()` only while `page.has_next` is true: after the last page it sends another request instead of returning `None`. The async client's pager is awaited first: `async for scan in await client.scans.jobs.list()`.
 
 ## Retries and timeouts
 
@@ -191,15 +214,15 @@ for sensor in client.sensors.query(filter=SensorSorQueryFilter(active=True)):
 ```python
 client = HiddenLayer(max_retries=0, timeout=20.0)
 
-client.sensors.retrieve("sensor-id", request_options={"max_retries": 5, "timeout": 5.0})
+client.scans.results.retrieve_summary(scan_id, request_options={"max_retries": 5, "timeout": 5.0})
 ```
 
 ## Raw responses
 
 ```python
-response = client.sensors.with_raw_response.retrieve("sensor-id")
+response = client.scans.results.with_raw_response.retrieve_summary(scan_id)
 print(response.headers.get("x-request-id"))
-print(response.data.sensor_id)
+print(response.data.status)
 ```
 
 ## Beta APIs
