@@ -15,9 +15,19 @@ def test_supplyChain_scans_get() -> None:
     verify_request_count(test_id, "GET", "/supply-chain/v3/scans/00000000-0000-0000-0000-000000000000", None, 1)
 
 
+def test_supplyChain_scans_get_cyclone_dx_aibom_with_threat_types() -> None:
+    """Test get endpoint (CycloneDX AIBOM with threat types example) with WireMock"""
+    test_id = "supply_chain.scans.get.1"
+    client = get_client(test_id)
+    client.supply_chain.scans.get(
+        scan_id="00000000-0000-0000-0000-000000000000",
+    )
+    verify_request_count(test_id, "GET", "/supply-chain/v3/scans/00000000-0000-0000-0000-000000000000", None, 1)
+
+
 def test_supplyChain_scans_get_throws_bad_request_error() -> None:
     """Test get endpoint error response (BadRequestError) with WireMock"""
-    test_id = "supply_chain.scans.get.1"
+    test_id = "supply_chain.scans.get.2"
     client = get_client(test_id)
     with pytest.raises(BadRequestError) as exc_info:
         client.supply_chain.scans.get(
@@ -30,7 +40,7 @@ def test_supplyChain_scans_get_throws_bad_request_error() -> None:
 
 def test_supplyChain_scans_get_throws_not_found_error() -> None:
     """Test get endpoint error response (NotFoundError) with WireMock"""
-    test_id = "supply_chain.scans.get.2"
+    test_id = "supply_chain.scans.get.3"
     client = get_client(test_id)
     with pytest.raises(NotFoundError) as exc_info:
         client.supply_chain.scans.get(
@@ -43,7 +53,7 @@ def test_supplyChain_scans_get_throws_not_found_error() -> None:
 
 def test_supplyChain_scans_get_throws_unsupported_media_type_error() -> None:
     """Test get endpoint error response (UnsupportedMediaTypeError) with WireMock"""
-    test_id = "supply_chain.scans.get.3"
+    test_id = "supply_chain.scans.get.4"
     client = get_client(test_id)
     with pytest.raises(UnsupportedMediaTypeError) as exc_info:
         client.supply_chain.scans.get(

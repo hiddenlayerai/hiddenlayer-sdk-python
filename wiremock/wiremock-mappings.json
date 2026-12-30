@@ -51732,8 +51732,8 @@
       }
     },
     {
-      "id": "fdb2ac8b-62db-4635-8f15-0e2566211a59",
-      "name": "Get scan results (AIBOM) - default",
+      "id": "bcffc966-e12b-40fb-97c5-0e275b327736",
+      "name": "Get scan results (AIBOM) - CycloneDX AIBOM",
       "request": {
         "urlPathTemplate": "/supply-chain/v3/scans/{scan_id}",
         "method": "GET",
@@ -51750,12 +51750,12 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"key\": \"value\"\n}",
+        "body": "{\n  \"bomFormat\": \"CycloneDX\",\n  \"specVersion\": \"1.6\",\n  \"serialNumber\": \"urn:uuid:9b0c4f7e-6d2a-4f3b-8a1e-2c5d7e9f0a13\",\n  \"version\": 1,\n  \"metadata\": {\n    \"timestamp\": \"2026-12-01T17:02:19Z\",\n    \"tools\": {\n      \"components\": [\n        {\n          \"type\": \"application\",\n          \"supplier\": {\n            \"name\": \"HiddenLayer\",\n            \"url\": [\n              \"https://hiddenlayer.com\"\n            ]\n          },\n          \"name\": \"Model Scanner\",\n          \"version\": \"26.12.0\",\n          \"properties\": [\n            {\n              \"name\": \"schemaVersion\",\n              \"value\": \"3.2.0\"\n            }\n          ]\n        }\n      ]\n    },\n    \"component\": {\n      \"type\": \"machine-learning-model\",\n      \"name\": \"fraud-classifier\",\n      \"version\": \"1\",\n      \"properties\": [\n        {\n          \"name\": \"requestedScanLocation\",\n          \"value\": \"Local Model Upload\"\n        },\n        {\n          \"name\": \"hiddenlayer:scan:fileLocation\",\n          \"value\": \"file://model.pkl\"\n        }\n      ]\n    },\n    \"properties\": [\n      {\n        \"name\": \"status\",\n        \"value\": \"done\"\n      },\n      {\n        \"name\": \"scanStartTime\",\n        \"value\": \"2026-12-01T17:02:08Z\"\n      },\n      {\n        \"name\": \"scanEndTime\",\n        \"value\": \"2026-12-01T17:02:19Z\"\n      },\n      {\n        \"name\": \"hiddenlayer:scan:severity\",\n        \"value\": \"high\"\n      }\n    ]\n  },\n  \"components\": [\n    {\n      \"type\": \"file\",\n      \"name\": \"model.pkl\",\n      \"bom-ref\": \"model.pkl\",\n      \"properties\": [\n        {\n          \"name\": \"fileType\",\n          \"value\": \"pickle\"\n        },\n        {\n          \"name\": \"status\",\n          \"value\": \"done\"\n        },\n        {\n          \"name\": \"hiddenlayer:file:sizeBytes\",\n          \"value\": \"2048\"\n        }\n      ],\n      \"hashes\": [\n        {\n          \"alg\": \"SHA-256\",\n          \"content\": \"1b3ec237f020dd312ebf05a7f5db668eebac942d13c9c40e885e09805c35cff5\"\n        }\n      ]\n    }\n  ],\n  \"vulnerabilities\": [\n    {\n      \"id\": \"PICKLE_0055_202408\",\n      \"bom-ref\": \"3b6fa25a-1af4-450f-90ee-402c3a826f5a\",\n      \"detail\": \"This detection rule was triggered by the presence of a function or library that can be used to execute code\",\n      \"description\": \"Arbitrary Code Execution\",\n      \"ratings\": [\n        {\n          \"severity\": \"high\"\n        }\n      ],\n      \"cwes\": [\n        502\n      ],\n      \"references\": [\n        {\n          \"id\": \"AML.T0010\",\n          \"source\": {\n            \"url\": \"https://atlas.mitre.org/techniques/AML.T0010\",\n            \"name\": \"MITRE\"\n          }\n        },\n        {\n          \"id\": \"AML.TA0004\",\n          \"source\": {\n            \"url\": \"https://atlas.mitre.org/tactics/AML.TA0004\",\n            \"name\": \"MITRE\"\n          }\n        }\n      ],\n      \"affects\": [\n        {\n          \"ref\": \"model.pkl\"\n        }\n      ]\n    },\n    {\n      \"id\": \"PICKLE_ADVISORY_0001\",\n      \"bom-ref\": \"aaaaaa00-0000-0000-0000-000000000001\",\n      \"detail\": \"Pickle files can run code when they are loaded\",\n      \"description\": \"Unsafe Format\",\n      \"ratings\": [\n        {\n          \"severity\": \"info\"\n        }\n      ],\n      \"affects\": [\n        {\n          \"ref\": \"model.pkl\"\n        }\n      ]\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
-      "uuid": "fdb2ac8b-62db-4635-8f15-0e2566211a59",
+      "uuid": "bcffc966-e12b-40fb-97c5-0e275b327736",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -51768,8 +51768,8 @@
       }
     },
     {
-      "id": "6088b97a-6568-474a-a114-992cbe2e817e",
-      "name": "Get scan results (AIBOM) - default - supply_chain.scans.get.0",
+      "id": "a613023b-5a8f-4458-a420-9275ca516f80",
+      "name": "Get scan results (AIBOM) - CycloneDX AIBOM - supply_chain.scans.get.0",
       "request": {
         "urlPathTemplate": "/supply-chain/v3/scans/{scan_id}",
         "method": "GET",
@@ -51789,12 +51789,12 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"key\": \"value\"\n}",
+        "body": "{\n  \"bomFormat\": \"CycloneDX\",\n  \"specVersion\": \"1.6\",\n  \"serialNumber\": \"urn:uuid:9b0c4f7e-6d2a-4f3b-8a1e-2c5d7e9f0a13\",\n  \"version\": 1,\n  \"metadata\": {\n    \"timestamp\": \"2026-12-01T17:02:19Z\",\n    \"tools\": {\n      \"components\": [\n        {\n          \"type\": \"application\",\n          \"supplier\": {\n            \"name\": \"HiddenLayer\",\n            \"url\": [\n              \"https://hiddenlayer.com\"\n            ]\n          },\n          \"name\": \"Model Scanner\",\n          \"version\": \"26.12.0\",\n          \"properties\": [\n            {\n              \"name\": \"schemaVersion\",\n              \"value\": \"3.2.0\"\n            }\n          ]\n        }\n      ]\n    },\n    \"component\": {\n      \"type\": \"machine-learning-model\",\n      \"name\": \"fraud-classifier\",\n      \"version\": \"1\",\n      \"properties\": [\n        {\n          \"name\": \"requestedScanLocation\",\n          \"value\": \"Local Model Upload\"\n        },\n        {\n          \"name\": \"hiddenlayer:scan:fileLocation\",\n          \"value\": \"file://model.pkl\"\n        }\n      ]\n    },\n    \"properties\": [\n      {\n        \"name\": \"status\",\n        \"value\": \"done\"\n      },\n      {\n        \"name\": \"scanStartTime\",\n        \"value\": \"2026-12-01T17:02:08Z\"\n      },\n      {\n        \"name\": \"scanEndTime\",\n        \"value\": \"2026-12-01T17:02:19Z\"\n      },\n      {\n        \"name\": \"hiddenlayer:scan:severity\",\n        \"value\": \"high\"\n      }\n    ]\n  },\n  \"components\": [\n    {\n      \"type\": \"file\",\n      \"name\": \"model.pkl\",\n      \"bom-ref\": \"model.pkl\",\n      \"properties\": [\n        {\n          \"name\": \"fileType\",\n          \"value\": \"pickle\"\n        },\n        {\n          \"name\": \"status\",\n          \"value\": \"done\"\n        },\n        {\n          \"name\": \"hiddenlayer:file:sizeBytes\",\n          \"value\": \"2048\"\n        }\n      ],\n      \"hashes\": [\n        {\n          \"alg\": \"SHA-256\",\n          \"content\": \"1b3ec237f020dd312ebf05a7f5db668eebac942d13c9c40e885e09805c35cff5\"\n        }\n      ]\n    }\n  ],\n  \"vulnerabilities\": [\n    {\n      \"id\": \"PICKLE_0055_202408\",\n      \"bom-ref\": \"3b6fa25a-1af4-450f-90ee-402c3a826f5a\",\n      \"detail\": \"This detection rule was triggered by the presence of a function or library that can be used to execute code\",\n      \"description\": \"Arbitrary Code Execution\",\n      \"ratings\": [\n        {\n          \"severity\": \"high\"\n        }\n      ],\n      \"cwes\": [\n        502\n      ],\n      \"references\": [\n        {\n          \"id\": \"AML.T0010\",\n          \"source\": {\n            \"url\": \"https://atlas.mitre.org/techniques/AML.T0010\",\n            \"name\": \"MITRE\"\n          }\n        },\n        {\n          \"id\": \"AML.TA0004\",\n          \"source\": {\n            \"url\": \"https://atlas.mitre.org/tactics/AML.TA0004\",\n            \"name\": \"MITRE\"\n          }\n        }\n      ],\n      \"affects\": [\n        {\n          \"ref\": \"model.pkl\"\n        }\n      ]\n    },\n    {\n      \"id\": \"PICKLE_ADVISORY_0001\",\n      \"bom-ref\": \"aaaaaa00-0000-0000-0000-000000000001\",\n      \"detail\": \"Pickle files can run code when they are loaded\",\n      \"description\": \"Unsafe Format\",\n      \"ratings\": [\n        {\n          \"severity\": \"info\"\n        }\n      ],\n      \"affects\": [\n        {\n          \"ref\": \"model.pkl\"\n        }\n      ]\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
-      "uuid": "6088b97a-6568-474a-a114-992cbe2e817e",
+      "uuid": "a613023b-5a8f-4458-a420-9275ca516f80",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -51807,8 +51807,8 @@
       }
     },
     {
-      "id": "1a7087a8-e468-4241-9293-6adc693e7d5d",
-      "name": "Get scan results (AIBOM) - default - supply_chain.scans.get.1",
+      "id": "6f853677-3845-4fb0-9486-a614bce91b13",
+      "name": "Get scan results (AIBOM) - CycloneDX AIBOM with threat types - supply_chain.scans.get.1",
       "request": {
         "urlPathTemplate": "/supply-chain/v3/scans/{scan_id}",
         "method": "GET",
@@ -51822,18 +51822,18 @@
         },
         "pathParameters": {
           "scan_id": {
-            "equalTo": "scan_id"
+            "equalTo": "00000000-0000-0000-0000-000000000000"
           }
         }
       },
       "response": {
-        "status": 400,
-        "body": "{\n  \"key\": \"value\"\n}",
+        "status": 200,
+        "body": "{\n  \"bomFormat\": \"CycloneDX\",\n  \"specVersion\": \"1.6\",\n  \"serialNumber\": \"urn:uuid:9b0c4f7e-6d2a-4f3b-8a1e-2c5d7e9f0a13\",\n  \"version\": 1,\n  \"metadata\": {\n    \"timestamp\": \"2026-12-01T17:02:19Z\",\n    \"tools\": {\n      \"components\": [\n        {\n          \"type\": \"application\",\n          \"supplier\": {\n            \"name\": \"HiddenLayer\",\n            \"url\": [\n              \"https://hiddenlayer.com\"\n            ]\n          },\n          \"name\": \"Model Scanner\",\n          \"version\": \"26.12.0\",\n          \"properties\": [\n            {\n              \"name\": \"schemaVersion\",\n              \"value\": \"3.2.0\"\n            }\n          ]\n        }\n      ]\n    },\n    \"component\": {\n      \"type\": \"machine-learning-model\",\n      \"name\": \"fraud-classifier\",\n      \"version\": \"1\",\n      \"properties\": [\n        {\n          \"name\": \"requestedScanLocation\",\n          \"value\": \"Local Model Upload\"\n        },\n        {\n          \"name\": \"hiddenlayer:scan:fileLocation\",\n          \"value\": \"file://model.pkl\"\n        }\n      ]\n    },\n    \"properties\": [\n      {\n        \"name\": \"status\",\n        \"value\": \"done\"\n      },\n      {\n        \"name\": \"scanStartTime\",\n        \"value\": \"2026-12-01T17:02:08Z\"\n      },\n      {\n        \"name\": \"scanEndTime\",\n        \"value\": \"2026-12-01T17:02:19Z\"\n      },\n      {\n        \"name\": \"hiddenlayer:scan:severity\",\n        \"value\": \"high\"\n      }\n    ]\n  },\n  \"components\": [\n    {\n      \"type\": \"file\",\n      \"name\": \"model.pkl\",\n      \"bom-ref\": \"model.pkl\",\n      \"properties\": [\n        {\n          \"name\": \"fileType\",\n          \"value\": \"pickle\"\n        },\n        {\n          \"name\": \"status\",\n          \"value\": \"done\"\n        },\n        {\n          \"name\": \"hiddenlayer:file:sizeBytes\",\n          \"value\": \"2048\"\n        }\n      ],\n      \"hashes\": [\n        {\n          \"alg\": \"SHA-256\",\n          \"content\": \"1b3ec237f020dd312ebf05a7f5db668eebac942d13c9c40e885e09805c35cff5\"\n        }\n      ]\n    }\n  ],\n  \"vulnerabilities\": [\n    {\n      \"id\": \"PICKLE_0055_202408\",\n      \"bom-ref\": \"3b6fa25a-1af4-450f-90ee-402c3a826f5a\",\n      \"detail\": \"This detection rule was triggered by the presence of a function or library that can be used to execute code\",\n      \"description\": \"Arbitrary Code Execution\",\n      \"ratings\": [\n        {\n          \"severity\": \"high\"\n        }\n      ],\n      \"cwes\": [\n        502\n      ],\n      \"references\": [\n        {\n          \"id\": \"AML.T0010\",\n          \"source\": {\n            \"url\": \"https://atlas.mitre.org/techniques/AML.T0010\",\n            \"name\": \"MITRE\"\n          }\n        },\n        {\n          \"id\": \"AML.TA0004\",\n          \"source\": {\n            \"url\": \"https://atlas.mitre.org/tactics/AML.TA0004\",\n            \"name\": \"MITRE\"\n          }\n        }\n      ],\n      \"affects\": [\n        {\n          \"ref\": \"model.pkl\"\n        }\n      ],\n      \"properties\": [\n        {\n          \"name\": \"hiddenlayer:threatType\",\n          \"value\": \"malicious\"\n        }\n      ]\n    },\n    {\n      \"id\": \"PICKLE_ADVISORY_0001\",\n      \"bom-ref\": \"aaaaaa00-0000-0000-0000-000000000001\",\n      \"detail\": \"Pickle files can run code when they are loaded\",\n      \"description\": \"Unsafe Format\",\n      \"ratings\": [\n        {\n          \"severity\": \"low\"\n        }\n      ],\n      \"affects\": [\n        {\n          \"ref\": \"model.pkl\"\n        }\n      ],\n      \"properties\": [\n        {\n          \"name\": \"hiddenlayer:threatType\",\n          \"value\": \"advisory\"\n        }\n      ]\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
-      "uuid": "1a7087a8-e468-4241-9293-6adc693e7d5d",
+      "uuid": "6f853677-3845-4fb0-9486-a614bce91b13",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -51866,7 +51866,7 @@
         }
       },
       "response": {
-        "status": 404,
+        "status": 400,
         "body": "{\n  \"key\": \"value\"\n}",
         "headers": {
           "Content-Type": "application/json"
@@ -51905,13 +51905,52 @@
         }
       },
       "response": {
-        "status": 415,
+        "status": 404,
         "body": "{\n  \"key\": \"value\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "46467f5a-a397-40b4-a7fa-db109628f3da",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "5856900c-8aef-41fc-99db-803f2dd9d7b2",
+      "name": "Get scan results (AIBOM) - default - supply_chain.scans.get.4",
+      "request": {
+        "urlPathTemplate": "/supply-chain/v3/scans/{scan_id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "supply_chain.scans.get.4"
+          }
+        },
+        "pathParameters": {
+          "scan_id": {
+            "equalTo": "scan_id"
+          }
+        }
+      },
+      "response": {
+        "status": 415,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5856900c-8aef-41fc-99db-803f2dd9d7b2",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -54327,6 +54366,6 @@
     }
   ],
   "meta": {
-    "total": 1451
+    "total": 1452
   }
 }
